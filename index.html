@@ -38,6 +38,8 @@ h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;tex
 .tod button.on{background:#fff;color:var(--ink)}
 .tod svg{width:22px;height:22px}
 .hide{display:none!important}
+#refresh{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));z-index:2}
+#upd{position:fixed;top:calc(10px + var(--st));left:50%;transform:translateX(-50%);z-index:3;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sun);color:var(--ink);font:18px 'Lilita One',system-ui;box-shadow:0 5px 0 rgba(0,0,0,.3);white-space:nowrap;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis}
 .modes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
 .pill{min-height:56px;padding:0 20px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .pill svg{width:24px;height:24px}
@@ -59,6 +61,24 @@ h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;tex
 #mpMsg{margin:0;min-height:1.4em;font-weight:800;color:#c0392b}
 #mpMsg.ok{color:#1b7a43}
 .x{background:#e8eef5;border-radius:999px;font-weight:800;min-height:44px;padding:0 16px}
+.colA,.colB{display:grid;gap:8px;align-content:start}
+.lab{font-weight:800}
+#swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #cfdbe7;position:relative}
+.sw[aria-checked=true]{box-shadow:0 0 0 4px var(--ink)}
+.sw.taken{opacity:.25}
+.sw.taken::after{content:'';position:absolute;left:50%;top:4px;bottom:4px;width:4px;margin-left:-2px;background:#0d2236;transform:rotate(45deg);border-radius:2px}
+#wList{display:grid;gap:6px;max-height:min(34vh,260px);overflow-y:auto;touch-action:pan-y;padding:2px}
+.wr{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:14px;background:#eef5fb;text-align:left;font-weight:800;touch-action:pan-y}
+.wr:active{background:#d9eafa}
+.wr .nm2{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr .ct{flex:none;color:#4b6178;font-size:14px}
+.wr .ds{display:flex;gap:3px;flex:none}.wr .ds i{width:12px;height:12px;border-radius:50%}
+.wr.full{opacity:.55}.wr.full .ct{color:#c0392b}
+.wr.sel{box-shadow:inset 0 0 0 3px var(--sea)}
+.empty{color:#4b6178;font-weight:700;padding:10px 4px}
+.newW{display:flex;gap:8px}.newW input{flex:1}.newW .big{flex:none;padding:0 18px}
+#menu button,#mp button{touch-action:pan-y}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;width:100%;max-width:1100px}
 .card{background:#fff;border-radius:22px;padding:10px 10px 14px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .08s}
 .card:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
@@ -115,7 +135,8 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
  h1{font-size:30px}
  .tod button{min-height:40px}
  .pill,#mpChip{min-height:46px}.modes{gap:8px}
- .hint{display:none}.sheet{gap:8px;padding:12px 16px 14px}.sheet h2{font-size:22px}.sheet input{padding:8px 12px}.big{min-height:46px}
+ .hint{display:none}.sheet{gap:8px 16px;padding:12px 16px 14px;width:min(760px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.sh,#mpMsg{grid-column:1/-1}.sheet h2{font-size:22px}.sheet input{padding:8px 12px}.big{min-height:46px}
+ #wList{max-height:calc(100vh - 210px)}.sw{width:40px;height:40px}
  #cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
  .card{padding:6px 6px 10px;border-radius:18px}
  .nm{font-size:18px;margin:6px 2px 2px}
@@ -130,6 +151,8 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 }
 /* phones and tablets held upright: buttons sit above wheel and pedals */
 @media (orientation:portrait){
+ #tip{top:calc(190px + var(--st));white-space:normal;max-width:calc(100vw - 32px);text-align:center}
+ #rot{top:calc(296px + var(--st))!important}
  #acts{left:calc(12px + var(--sl));right:calc(12px + var(--sr));justify-content:center;bottom:calc(30px + var(--sb) + max(clamp(140px,34vmin,250px),clamp(70px,14vmin,115px)*1.55))}
 }
 @media (prefers-reduced-motion:reduce){.card,.pedal{transition:none}}
@@ -139,6 +162,8 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 <canvas id="c"></canvas>
 
 <div id="menu">
+  <button id="refresh" class="rb" aria-label="Refresh game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="upd" class="hide">New version ready! Tap to update</button>
   <div class="brand">Leo's Boat Game</div>
   <h1>Pick your boat!</h1>
   <p id="sub">Tap a boat to drive it on the ocean</p>
@@ -156,10 +181,16 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 <div id="mp" class="hide" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
   <form class="sheet" id="mpForm">
     <div class="sh"><h2 id="mpTitle">Play together</h2><button type="button" id="mpClose" class="x">Close</button></div>
-    <label>Your name<input id="pName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Leo"></label>
-    <label>World name<input id="wName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Leo's Ocean"></label>
-    <p class="hint">Worlds are secret. Tell your friends the exact world name so they can join you.</p>
-    <div class="row"><button type="submit" id="wJoin" class="big">Join world</button><button type="button" id="wCreate" class="big alt">Create world</button></div>
+    <div class="colA">
+      <label>Your name<input id="pName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Leo"></label>
+      <div class="lab" id="colLab">Your colour</div>
+      <div id="swatches" role="radiogroup" aria-labelledby="colLab"></div>
+    </div>
+    <div class="colB">
+      <div class="lab">Tap a world to join <span class="hint">· up to 4 boats</span></div>
+      <div id="wList" aria-live="polite"></div>
+      <div class="newW"><input id="wName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="New world name" aria-label="New world name"><button type="submit" id="wCreate" class="big alt">Create</button></div>
+    </div>
     <p id="mpMsg" role="status"></p>
   </form>
 </div>
@@ -225,6 +256,12 @@ siren:'<svg viewBox="0 0 24 24"><path d="M6 18v-6a6 6 0 0 1 12 0v6z" fill="#ff2b
 water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" fill="#2a8fe0"/></svg><span>Water</span>'};
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
+const BUILD='2026.12.02-6';
+async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
+const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
+$('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
+checkUpdate();setInterval(()=>{if(S.mode==='menu'&&!document.hidden)checkUpdate();},180000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 function main(){
 if(!window.THREE){$('#sub').textContent='The 3D ocean could not load. Check the internet and reload the page.';return;}
 const renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true});
@@ -272,7 +309,7 @@ function island(x,z,r){const g=new THREE.Group();g.position.set(x,0,z);scene.add
  const R=r*.75,sy=.45+rnd()*.5,hill=add(g,new THREE.Mesh(new THREE.SphereGeometry(R,14,8,0,Math.PI*2,0,Math.PI/2),grassM),0,.85,0);hill.scale.y=sy;
  for(let i=0,n=1+Math.floor(r/5);i<n;i++){const a=rnd()*6.28,d=R*.55*rnd();palm(g,Math.cos(a)*d,.6+sy*Math.sqrt(Math.max(0,R*R-d*d)),Math.sin(a)*d);}
  for(let i=0;i<4;i++){const a=rnd()*6.28,k=add(g,new THREE.Mesh(new THREE.DodecahedronGeometry(.8+rnd()*1.2),rockM),Math.cos(a)*r*1.02,.2,Math.sin(a)*r*1.02);k.rotation.set(rnd(),rnd(),rnd());}
- col.push({x,z,r:r*1.08});return g;}
+ col.push({x,z,r:r*1.08});g.userData.top=.85+R*sy;return g;}
 // lighthouse island
 const lh=island(34,-78,9);
 [0,1,2,3].forEach(i=>add(lh,new THREE.Mesh(new THREE.CylinderGeometry(1.9-i*.25,2.1-i*.25,3,14),M(i%2?0xffffff:0xe8342a)),0,2.2+i*3,0));
@@ -283,7 +320,7 @@ beam.geometry.translate(0,-20,0);beam.geometry.rotateZ(Math.PI/2);beam.visible=f
 const beamPivot=add(lh,new THREE.Group(),0,14.4,0);lh.remove(beam);beam.position.set(0,0,0);beamPivot.add(beam);
 // islands
 const isles=[{x:34,z:-78,r:9,lh:true}];
-for(let k=0,tries=0;k<13&&tries<400;tries++){const a=rnd()*6.28,d=60+rnd()*250,x=Math.cos(a)*d,z=Math.sin(a)*d,r=6+rnd()*12;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r+22))continue;island(x,z,r);isles.push({x,z,r});k++;}
+for(let k=0,tries=0;k<13&&tries<400;tries++){const a=rnd()*6.28,d=60+rnd()*250,x=Math.cos(a)*d,z=Math.sin(a)*d,r=6+rnd()*12;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r+22))continue;const ig=island(x,z,r);isles.push({x,z,r,top:ig.userData.top});k++;}
 // dock
 const dock=new THREE.Group();dock.position.set(7,0,2);scene.add(dock);
 add(dock,box(3.4,.4,18,M(0xb98652)),0,1.1,0);
@@ -399,57 +436,95 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;S.keys[e.key
 addEventListener('keyup',e=>{S.keys[e.key.toLowerCase()]=false;});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
-/* play together: secret-name worlds over Supabase Realtime (positions are broadcast, never stored) */
+/* island fires: the same island burns for everyone at the same time; any fire-boat water puts it out */
+const fireM1=new THREE.MeshBasicMaterial({color:0xff5a1f}),fireM2=new THREE.MeshBasicMaterial({color:0xffc400});
+const smokeM=new THREE.MeshBasicMaterial({color:0x7d7d7d,transparent:true,opacity:.45,depthWrite:false,fog:false});
+const fireG=new THREE.Group();fireG.visible=false;fireG.scale.setScalar(1.7);scene.add(fireG);const flames=[],puffs=[];
+for(let i=0;i<9;i++){const g=new THREE.ConeGeometry(1,3.2,6);g.translate(0,1.6,0);const f=new THREE.Mesh(g,i%2?fireM2:fireM1),a=i/9*6.28,d=i?1+(i%3)*.8:0;f.position.set(Math.cos(a)*d,0,Math.sin(a)*d);fireG.add(f);flames.push(f);}
+const puffGeo=new THREE.SphereGeometry(1.6,8,6);for(let i=0;i<22;i++){const m=new THREE.Mesh(puffGeo,smokeM);fireG.add(m);puffs.push({m,t:i/22});}
+const FIRE={cycle:-1,isle:null,hp:0,max:420,out:new Set(),count:0};
+const fireIsles=isles.filter(I=>!I.lh&&!I.fuel&&I.top);
+const hashN=n=>{n=Math.imul(n^61^(n>>>16),9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);return(n^(n>>>15))>>>0;};
+function fireTick(dt,t){const cy=Math.floor(Date.now()/75000);
+ if(cy!==FIRE.cycle){FIRE.cycle=cy;FIRE.isle=fireIsles.length?fireIsles[hashN(cy)%fireIsles.length]:null;FIRE.hp=FIRE.max;const on=!!FIRE.isle&&!FIRE.out.has(cy);fireG.visible=on;
+  if(on){fireG.position.set(FIRE.isle.x,FIRE.isle.top+.2,FIRE.isle.z);if(S.mode==='drive')tip(S.b.id==='fire'?'Fire on an island! Fire boat to the rescue!':'Fire on an island! Get the Fire boat!',3.5);}}
+ if(!fireG.visible)return;const k=.35+.65*FIRE.hp/FIRE.max;
+ flames.forEach((f,i)=>{const s=k*(.8+.35*Math.sin(t*(9+i)+i*2));f.scale.set(k*(.9+.2*Math.sin(t*7+i)),s*(i?1:1.5),k);});
+ puffs.forEach((p,i)=>{p.t=(p.t+dt*.12)%1;p.m.position.set(Math.sin(i*2.1+t*.3)*(1+p.t*4),3+p.t*36*k,Math.cos(i*1.7)*(1+p.t*3));const sc=(1+p.t*4)*(.5+.5*k);p.m.scale.set(sc,sc,sc);});}
+function fireOut(cy,byFriend){if(cy!==FIRE.cycle||!fireG.visible)return;fireG.visible=false;FIRE.out.add(cy);
+ if(byFriend){tip('A friend put out the fire!',3);return;}FIRE.count++;tip(`You put out the fire! (${FIRE.count})`,3);tone([880],'sine',.25,.06,4000);
+ if(NET.ch)NET.ch.send({type:'broadcast',event:'out',payload:{c:cy}});}
+function dropHitsFire(p){if(!fireG.visible)return false;const I=FIRE.isle,dx=p.m.position.x-I.x,dz=p.m.position.z-I.z,R=I.r*.9+4;
+ if(dx*dx+dz*dz<R*R&&p.m.position.y<I.top+7){if(--FIRE.hp<=0)fireOut(FIRE.cycle,false);return true;}return false;}
+
+/* play together: public world list, 4 seats per world (enforced in Supabase), chosen colours; positions are broadcast, never stored */
 const SB_URL='https://nqolhekdpssvvivlssky.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xb2xoZWtkcHNzdnZpdmxzc2t5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTA3OTYsImV4cCI6MjExMTgyNjc5Nn0.awJNM-Ed7bqTnJ0P5DgEW20JtUGvGLtfcdydztN2U_c';
-let sb=null;const NET={ch:null,world:null,me:Math.random().toString(36).slice(2,10),name:'',peers:new Map(),sendT:0,idle:0,last:''};
+const rid=n=>Array.from({length:n},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.random()*36|0]).join('');
+let sb=null;const NET={ch:null,world:null,me:rid(8),token:rid(20),name:'',color:0,peers:new Map(),sendT:0,idle:0,last:'',hb:null,listT:null,worlds:[],busy:false};
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-$('#pName').value=store.get('boatName');$('#wName').value=store.get('boatWorld');
-const PCOL=[0xff5a4e,0x14b8a6,0xffc93c,0xa855f7,0x22c55e,0xf97316,0x3b82f6,0xec4899];
-const colorFor=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return PCOL[h%PCOL.length];};
+const PCOL=[0xff3b30,0x14b8a6,0xffc400,0xa855f7,0x22c55e,0xff8a00,0x2f6bff,0xff4fa3],PNAME=['Red','Teal','Yellow','Purple','Green','Orange','Blue','Pink'];
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
+$('#pName').value=store.get('boatName');NET.color=clamp(parseInt(store.get('boatColor'))||0,0,7);
+const getSb=()=>{if(!window.supabase)throw new Error('offline');return sb=sb||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mpMsg=(t,ok)=>{$('#mpMsg').textContent=t||'';$('#mpMsg').classList.toggle('ok',!!ok);};
+let takenHint=[];
+function renderSwatches(){$('#swatches').innerHTML=PCOL.map((c,i)=>`<button type="button" class="sw${takenHint.includes(i)?' taken':''}" role="radio" aria-checked="${i===NET.color}" aria-label="${PNAME[i]}${takenHint.includes(i)?' (taken)':''}" data-c="${i}" style="background:${hex(c)}"></button>`).join('');}
+$('#swatches').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;NET.color=+b.dataset.c;store.set('boatColor',NET.color);renderSwatches();};
+renderSwatches();
+function renderList(){const L=$('#wList');if(!NET.worlds.length){L.innerHTML='<div class="empty">No worlds yet. Create the first one below!</div>';return;}
+ L.innerHTML=NET.worlds.map((w,i)=>{const full=w.players>=4;return `<button type="button" class="wr${full?' full':''}" data-i="${i}" ${full?'aria-disabled="true"':''}><span class="nm2">${esc(w.name)}</span><span class="ds">${(w.colors||[]).map(c=>`<i style="background:${hex(PCOL[c]||0x888888)}"></i>`).join('')}</span><span class="ct">${full?'Full':w.players+'/4'}</span></button>`;}).join('');}
+async function loadWorlds(first){if(first)$('#wList').innerHTML='<div class="empty">Loading worlds...</div>';
+ try{const{data,error}=await getSb().rpc('list_worlds');if(error)throw error;NET.worlds=(data||[]).map(w=>({id:String(w.id),name:String(w.name),players:+w.players||0,colors:(w.colors||[]).map(Number)}));renderList();}
+ catch(e){if(first)$('#wList').innerHTML='<div class="empty">Could not load worlds. Check the internet.</div>';}}
+$('#wList').onclick=e=>{const r=e.target.closest('.wr');if(!r)return;const w=NET.worlds[+r.dataset.i];if(!w)return;if(w.players>=4)return mpMsg(`${w.name} is full (4/4). Try another world.`);enter(w,false);};
 function nameTag(txt,col){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='bold 32px Arial,sans-serif';const w=Math.min(250,x.measureText(txt).width+34),l=(256-w)/2;
  x.fillStyle=hex(col);x.beginPath();x.moveTo(l+24,6);x.lineTo(l+w-24,6);x.arc(l+w-24,32,26,-Math.PI/2,Math.PI/2);x.lineTo(l+24,58);x.arc(l+24,32,26,Math.PI/2,Math.PI*1.5);x.fill();
- x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,34);
+ x.fillStyle='#fff';x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=4;x.textAlign='center';x.textBaseline='middle';x.strokeText(txt,128,34);x.fillText(txt,128,34);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,fog:false}));s.scale.set(6,1.5,1);s.renderOrder=10;return s;}
 function peer(id){let p=NET.peers.get(id);if(p)return p;const root=new THREE.Group(),tl=new THREE.Group();root.add(tl);root.visible=false;scene.add(root);
- p={id,root,tl,model:null,b:null,name:null,tagS:null,x:0,z:0,h:0,tx:0,tz:0,th:0,v:0,seen:-99,s:0,l:0,w:0,placed:false,color:colorFor(id)};NET.peers.set(id,p);return p;}
-function peerLook(p,boatId,name){if(boatId!==(p.b&&p.b.id)){const b=BOATS.find(q=>q.id===boatId);if(!b)return false;if(p.model)p.tl.remove(p.model);p.model=MK[b.id](b);p.b=b;p.tl.add(p.model);if(p.tagS)p.tagS.position.y=b.len*.4+3.5;}
- if(name!==p.name){if(p.tagS)p.root.remove(p.tagS);p.name=name;p.tagS=nameTag(name||'Captain',p.color);p.tagS.position.y=p.b.len*.4+3.5;p.root.add(p.tagS);}return true;}
+ p={id,root,tl,model:null,b:null,name:null,ci:-1,color:0xffffff,tagS:null,x:0,z:0,h:0,tx:0,tz:0,th:0,v:0,seen:-99,s:0,l:0,w:0,placed:false};NET.peers.set(id,p);return p;}
+function peerLook(p,boatId,name,ci){if(boatId!==(p.b&&p.b.id)){const b=BOATS.find(q=>q.id===boatId);if(!b)return false;if(p.model)p.tl.remove(p.model);p.model=MK[b.id](b);p.b=b;p.tl.add(p.model);if(p.tagS)p.tagS.position.y=b.len*.4+3.5;}
+ if(name!==p.name||ci!==p.ci){if(p.tagS)p.root.remove(p.tagS);p.name=name;p.ci=ci;p.color=PCOL[ci];p.tagS=nameTag(name||'Captain',p.color);p.tagS.position.y=p.b.len*.4+3.5;p.root.add(p.tagS);}return true;}
 function dropPeer(id){const p=NET.peers.get(id);if(p){scene.remove(p.root);NET.peers.delete(id);}}
 function updChip(){const on=!!NET.world;$('#mpChip').classList.toggle('hide',!on);$('#mpOpen').classList.toggle('hide',on);
- if(on){const n=NET.ch?Math.max(1,Object.keys(NET.ch.presenceState()).length):1;$('#mpInfo').textContent=`${NET.world.name} · ${n} ${n===1?'boat':'boats'}`;}}
-function leaveWorld(){if(NET.ch&&sb)sb.removeChannel(NET.ch);NET.ch=null;NET.world=null;for(const id of[...NET.peers.keys()])dropPeer(id);updChip();}
-async function joinWorld(w){leaveWorld();NET.world=w;
- const ch=sb.channel('world-'+w.id,{config:{broadcast:{self:false},presence:{key:NET.me}}});NET.ch=ch;
+ if(on){const n=NET.ch?Math.min(4,Math.max(1,Object.keys(NET.ch.presenceState()).length)):1;$('#mpInfo').textContent=`${NET.world.name} · ${n}/4`;$('#mpInfo').style.color=hex(PCOL[NET.color]);}}
+function leaveWorld(){if(NET.world&&sb)sb.rpc('leave_world',{p_token:NET.token}).then(()=>{},()=>{});if(NET.ch&&sb)sb.removeChannel(NET.ch);clearInterval(NET.hb);NET.hb=null;NET.ch=null;NET.world=null;for(const id of[...NET.peers.keys()])dropPeer(id);updChip();}
+addEventListener('pagehide',()=>{if(!NET.world)return;try{fetch(SB_URL+'/rest/v1/rpc/leave_world',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:NET.token})});}catch(e){}});
+async function seat(w){const{data,error}=await getSb().rpc('join_world',{p_world:w.id,p_token:NET.token,p_color:NET.color});if(error)throw error;return data&&data[0]||{ok:false,reason:'missing',colors:[]};}
+async function heartbeat(){if(!NET.world||!sb)return;const w=NET.world;try{const{data}=await sb.rpc('heartbeat_world',{p_token:NET.token});if(data===false&&NET.world===w){const r=await seat(w);if(!r.ok&&NET.world===w){leaveWorld();tip(r.reason==='full'?'Your world filled up. Join again later':'Pick a new colour and join again',3.5);}}}catch(e){}}
+async function subscribe(w){const ch=sb.channel('world-'+w.id,{config:{broadcast:{self:false},presence:{key:NET.me}}});NET.ch=ch;
  ch.on('broadcast',{event:'p'},({payload:d})=>{if(!d||typeof d.i!=='string'||d.i===NET.me||NET.ch!==ch)return;const p=peer(d.i.slice(0,12));
-  if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12)))return;
+  if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12),clamp(d.c|0,0,7)))return;
   Object.assign(p,{tx:clamp(+d.x||0,-400,400),tz:clamp(+d.z||0,-400,400),th:+d.h||0,v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t});
   if(!p.placed){p.x=p.tx;p.z=p.tz;p.h=p.th;p.placed=true;}});
+ ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
  ch.on('presence',{event:'sync'},()=>{const ids=new Set(Object.keys(ch.presenceState()));for(const id of[...NET.peers.keys()])if(!ids.has(id))dropPeer(id);updChip();});
  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),12000);
-  ch.subscribe(async st=>{if(st==='SUBSCRIBED'){clearTimeout(to);try{await ch.track({n:NET.name});}catch(e){}res();}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(to);rej(new Error(st));}});});
- if(S.mode==='menu'&&Math.hypot(S.x,S.z)<25){S.x=-4-Math.random()*16;S.z=-4+Math.random()*18;S.h=0;S.v=0;}
- NET.idle=0;updChip();}
-async function go(create){const msg=(t,ok)=>{$('#mpMsg').textContent=t;$('#mpMsg').classList.toggle('ok',!!ok);};
- const pn=$('#pName').value.trim().replace(/\s+/g,' '),wn=$('#wName').value.trim().replace(/\s+/g,' ');
- if(!pn)return msg('Type your name first');if(wn.length<2)return msg('The world name needs at least 2 letters');
- if(!window.supabase)return msg('Could not connect. Check the internet and reload.');
- $('#wJoin').disabled=$('#wCreate').disabled=true;msg(create?'Making your world...':'Looking for that world...',true);
- try{sb=sb||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-  const{data,error}=await sb.rpc(create?'create_world':'find_world',{p_name:wn});if(error)throw error;const w=data&&data[0];
-  if(!w){msg('No world with that name yet. Check the spelling, or tap Create world.');return;}
-  NET.name=pn;store.set('boatName',pn);store.set('boatWorld',w.name);await joinWorld(w);msg('');$('#mp').classList.add('hide');tip(`You're in ${w.name}!`,2.5);
- }catch(e){const m=String(e&&e.message||e);leaveWorld();msg(m.includes('taken')?'That world name is taken. Tap Join world, or pick a new name.':m.includes('bad_name')?'World names need 2 to 24 letters':'Could not connect. Check the internet and try again.');}
- finally{$('#wJoin').disabled=$('#wCreate').disabled=false;}}
-$('#mpOpen').onclick=()=>{$('#mpMsg').textContent='';$('#mp').classList.remove('hide');};
-$('#mpClose').onclick=()=>$('#mp').classList.add('hide');
-$('#mpForm').onsubmit=e=>{e.preventDefault();go(false);};
-$('#wCreate').onclick=()=>go(true);
+  ch.subscribe(async st=>{if(st==='SUBSCRIBED'){clearTimeout(to);try{await ch.track({n:NET.name,c:NET.color});}catch(e){}res();}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(to);rej(new Error(st));}});});}
+async function enter(w,create){if(NET.busy)return;const pn=$('#pName').value.trim().replace(/\s+/g,' ');if(!pn){mpMsg('Type your name first');$('#pName').focus();return;}
+ NET.busy=true;$('#wCreate').disabled=true;mpMsg(create?'Making your world...':`Joining ${w.name}...`,true);
+ try{getSb();if(NET.world)leaveWorld();
+  if(create){const{data,error}=await sb.rpc('create_world',{p_name:w.name});if(error)throw error;w=data&&data[0];if(!w)throw new Error('create');w={id:String(w.id),name:String(w.name)};}
+  const r=await seat(w);
+  if(!r.ok){takenHint=(r.colors||[]).map(Number);renderSwatches();loadWorlds();
+   mpMsg(r.reason==='full'?`${w.name} is full (4/4). Try another world.`:r.reason==='color'?`${PNAME[NET.color]} is taken in ${w.name}. Pick another colour, then tap the world again.`:'That world is gone. Pick another one.');return;}
+  NET.world=w;NET.name=pn;store.set('boatName',pn);takenHint=[];renderSwatches();await subscribe(w);
+  NET.hb=setInterval(heartbeat,8000);
+  if(S.mode==='menu'&&Math.hypot(S.x,S.z)<25){S.x=-4-Math.random()*16;S.z=-4+Math.random()*18;S.h=0;S.v=0;}
+  NET.idle=0;updChip();closeSheet();mpMsg('');tip(`You're in ${w.name}!`,2.5);
+ }catch(e){const m=String(e&&e.message||e);if(NET.world)leaveWorld();mpMsg(m.includes('taken')?'That world name is already used. Find it in the list above.':m.includes('bad_name')?'World names need 2 to 24 letters':'Could not connect. Check the internet and try again.');}
+ finally{NET.busy=false;$('#wCreate').disabled=false;}}
+function closeSheet(){$('#mp').classList.add('hide');clearInterval(NET.listT);NET.listT=null;}
+$('#mpOpen').onclick=()=>{mpMsg('');takenHint=[];renderSwatches();$('#mp').classList.remove('hide');loadWorlds(true);clearInterval(NET.listT);NET.listT=setInterval(loadWorlds,5000);};
+$('#mpClose').onclick=closeSheet;
+$('#mpForm').onsubmit=e=>{e.preventDefault();const wn=$('#wName').value.trim().replace(/\s+/g,' ');if(wn.length<2){mpMsg('Type a new world name (2 or more letters)');$('#wName').focus();return;}
+ const ex=NET.worlds.find(w=>w.name.toLowerCase()===wn.toLowerCase());if(ex)return enter(ex,false);enter({name:wn},true);};
 $('#mpLeave').onclick=()=>{leaveWorld();tip('Back to your own ocean',2);};
 function spray(noz,fx,fz,v,n){noz.getWorldPosition(tmp);for(let k=0;k<n;k++){const p=drops[di++%drops.length];p.on=true;p.m.visible=true;p.m.position.copy(tmp);p.vx=fx*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vz=fz*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vy=9+Math.random()*2.5;}}
 function netTick(dt,t){
  if(NET.ch&&S.mode==='drive'){NET.sendT-=dt;NET.idle-=dt;if(NET.sendT<=0){NET.sendT=.15;
-  const d={i:NET.me,n:NET.name,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0},k=JSON.stringify(d);
+  const d={i:NET.me,n:NET.name,c:NET.color,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0},k=JSON.stringify(d);
   if(Math.abs(S.v)>.05||S.spray||k!==NET.last||NET.idle<=0){NET.ch.send({type:'broadcast',event:'p',payload:d});NET.last=k;NET.idle=2;}}}
  for(const p of NET.peers.values()){if(!p.model)continue;const vis=t-p.seen<6;p.root.visible=vis;if(!vis)continue;
   p.tx+=-Math.sin(p.th)*p.v*dt;p.tz+=-Math.cos(p.th)*p.v*dt;const k=1-Math.exp(-dt*8);p.x+=(p.tx-p.x)*k;p.z+=(p.tz-p.z)*k;p.h+=Math.atan2(Math.sin(p.th-p.h),Math.cos(p.th-p.h))*k;
@@ -474,8 +549,10 @@ function drawMap(){const c=mx,k=(MR-6)/RANGE,ch=Math.cos(S.h),sh=Math.sin(S.h);
  for(const z of zones){const[x,y]=edge(P(z.x,z.z),18);
   if(z.home){c.fillStyle='#ff5a4e';c.beginPath();c.arc(x,y,15,0,7);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();c.fillStyle='#fff';c.beginPath();c.moveTo(x-8,y);c.lineTo(x,y-8);c.lineTo(x+8,y);c.lineTo(x+6,y);c.lineTo(x+6,y+7);c.lineTo(x-6,y+7);c.lineTo(x-6,y);c.closePath();c.fill();}
   else{c.fillStyle='#ffc93c';c.beginPath();c.arc(x,y,14+pulse,0,7);c.fill();c.lineWidth=3;c.strokeStyle='#0d2236';c.stroke();c.fillStyle='#0d2236';c.fillRect(x-6,y-8,8,15);c.fillStyle='#ffc93c';c.fillRect(x-4,y-6,4,4);c.strokeStyle='#0d2236';c.beginPath();c.moveTo(x+2,y-4);c.lineTo(x+6,y-4);c.lineTo(x+6,y+5);c.stroke();}}
+ if(fireG.visible){const[x,y]=edge(P(FIRE.isle.x,FIRE.isle.z),18),pr=15+Math.sin(S.t*8)*2.5;c.fillStyle='#ff5a1f';c.beginPath();c.arc(x,y,pr,0,7);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
+  c.fillStyle='#ffc400';c.beginPath();c.moveTo(x,y-10);c.quadraticCurveTo(x+9,y,x+6,y+6);c.quadraticCurveTo(x,y+11,x-6,y+6);c.quadraticCurveTo(x-9,y,x,y-10);c.fill();}
  for(const p of NET.peers.values()){if(!p.root.visible)continue;const[x,y]=edge(P(p.x,p.z),12);c.fillStyle=hex(p.color);c.beginPath();c.arc(x,y,10,0,7);c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();}
- c.fillStyle='#fff';c.strokeStyle='#0d2236';c.lineWidth=3;c.beginPath();c.moveTo(MR,MR-14);c.lineTo(MR+10,MR+11);c.lineTo(MR,MR+6);c.lineTo(MR-10,MR+11);c.closePath();c.fill();c.stroke();
+ c.fillStyle=NET.world?hex(PCOL[NET.color]):'#fff';c.strokeStyle=NET.world?'#fff':'#0d2236';c.lineWidth=3;c.beginPath();c.moveTo(MR,MR-14);c.lineTo(MR+10,MR+11);c.lineTo(MR,MR+6);c.lineTo(MR-10,MR+11);c.closePath();c.fill();c.stroke();
  c.lineWidth=7;c.strokeStyle='#fff';c.beginPath();c.arc(MR,MR,MR-4,0,7);c.stroke();}
 
 /* loop */
@@ -492,7 +569,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;const
   S.v+=a*dt;S.v-=S.v*(gas||brake?.15:.55)*dt;S.v=clamp(S.v,-b.max*.35,b.max);if(S.v>vmax)S.v-=(S.v-vmax)*Math.min(1,dt*1.5);if(!gas&&!brake&&Math.abs(S.v)<.25)S.v=0;
   const pf=b.fuel;b.fuel=Math.max(0,b.fuel-(gas?b.burn*(.5+.5*Math.abs(S.v)/b.max):.02)*dt);
   let zone=null;for(const z of zones)if(Math.hypot(S.x-z.x,S.z-z.z)<10.5){zone=z;break;}
-  if(zone&&b.fuel<100){if(Math.abs(S.v)<4){b.fuel=Math.min(100,b.fuel+30*dt);if(b.fuel>=100){tip('Full tank!',2);tone([523,659,784],'triangle',.6,.1,3000);}else tip('Filling up... '+Math.round(b.fuel)+'%',1);}else tip('Slow down to fill up',1);}
+  if(!zone)S.filling=false;else if(b.fuel<97)S.filling=true;
+  if(S.filling){if(Math.abs(S.v)<4){b.fuel=Math.min(100,b.fuel+30*dt);if(b.fuel>=100){S.filling=false;tip('Full tank!',1.5);tone([1046],'sine',.18,.05,4000);}else tip('Filling up... '+Math.round(b.fuel)+'%',1);}else tip('Slow down to fill up',1);}
   if(pf>25&&b.fuel<=25)tip('Low fuel! Find a yellow fuel dock',3.5);
   if(pf>0&&b.fuel<=0){tip('Out of fuel! Drive slow to a fuel dock',4);tone([196,147],'triangle',.6,.1,1200);}
   $('#fuelFill').style.width=b.fuel+'%';$('#fuelFill').style.background=b.fuel>50?'#2fd06b':b.fuel>25?'#ffc93c':'';$('#fuel').classList.toggle('low',b.fuel<=25);
@@ -525,15 +603,16 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;const
   if(AC){engG.gain.setTargetAtTime(0,AC.currentTime,.2);waterG.gain.setTargetAtTime(0,AC.currentTime,.1);}
   if(boatRoot.visible){boatRoot.position.y=waveH(S.x,S.z,t);}
  }
- netTick(dt,t);
+ netTick(dt,t);fireTick(dt,t);
  if(S.tipT>0){S.tipT-=dt;if(S.tipT<=0)$('#tip').classList.remove('show');}
  for(const w of wakes)if(w.life>0){w.life-=dt*.75;if(w.life<=0){w.m.visible=false;continue;}const s=w.s*(.7+(1-w.life)*1.8);w.m.scale.set(s,1,s);w.m.material.opacity=w.life*.32;w.m.position.set(w.x,waveH(w.x,w.z,t)+.08,w.z);}
- for(const p of drops)if(p.on){p.vy-=18*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;const wy=waveH(p.m.position.x,p.m.position.z,t);if(p.m.position.y<wy){p.on=false;p.m.visible=false;if(Math.random()<.25)spawnWake(p.m.position.x,p.m.position.z,.5);}}
+ for(const p of drops)if(p.on){p.vy-=18*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;if(dropHitsFire(p)){p.on=false;p.m.visible=false;continue;}const wy=waveH(p.m.position.x,p.m.position.z,t);if(p.m.position.y<wy){p.on=false;p.m.visible=false;if(Math.random()<.25)spawnWake(p.m.position.x,p.m.position.z,.5);}}
  buoys.forEach((g,i)=>{g.position.y=waveH(g.position.x,g.position.z,t)-.2;g.rotation.z=Math.sin(t*1.3+i)*.08;});
  if(S.night){lamp.material.emissive.setHex(0xffe27a);beamPivot.rotation.y=t*.8;}
  markers.forEach((m,i)=>{m.position.y=6.5+Math.sin(t*3+i)*.45;m.rotation.y=t*2;});
  updOcean(camera.position.x,camera.position.z,t);sky.position.set(camera.position.x,0,camera.position.z);clouds.rotation.y=t*.004;
  renderer.render(scene,camera);requestAnimationFrame(loop);}
+if(location.hash==='#debug')window.__dbg={S,FIRE,NET,fireIsles,fireG,drops};
 setNight(false);requestAnimationFrame(loop);
 }
 main();
