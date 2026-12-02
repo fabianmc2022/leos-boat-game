@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6cc8ff"/>
+      <stop offset="1" stop-color="#bfe9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="392" cy="118" r="64" fill="#ffc93c"/>
+  <path d="M0 330 Q64 300 128 330 T256 330 T384 330 T512 330 V512 H0Z" fill="#2a8fe0"/>
+  <!-- boat -->
+  <rect x="62" y="232" width="34" height="78" rx="8" fill="#333"/>
+  <path d="M90 262 H400 L456 236 Q410 352 290 358 L96 358 Z" fill="#fff" stroke="#0d2236" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M94 290 H436 L420 312 H96 Z" fill="#ff5a4e"/>
+  <rect x="214" y="196" width="40" height="66" rx="14" fill="#ff8a1f"/>
+  <circle cx="234" cy="170" r="27" fill="#f2c29b"/>
+  <path d="M207 166 a27 27 0 0 1 54 0 z" fill="#ff5a4e"/>
+  <path d="M286 262 L330 200 H352 L322 262 Z" fill="#9fd8ff" stroke="#0d2236" stroke-width="9" stroke-linejoin="round"/>
+  <!-- front wave + spray -->
+  <path d="M0 380 Q64 350 128 380 T256 380 T384 380 T512 380 V512 H0Z" fill="#0b5fa5"/>
+  <path d="M30 352 Q60 330 92 346 M440 330 Q470 300 500 318" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+</svg>
