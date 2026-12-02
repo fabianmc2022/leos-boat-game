@@ -37,7 +37,7 @@ h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;tex
 .tod button{min-height:44px;padding:0 20px;border-radius:999px;background:transparent;color:#fff;font-weight:800;display:flex;align-items:center;gap:8px}
 .tod button.on{background:#fff;color:var(--ink)}
 .tod svg{width:22px;height:22px}
-#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;width:100%;max-width:1100px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;width:100%;max-width:1100px}
 .card{background:#fff;border-radius:22px;padding:10px 10px 14px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .08s}
 .card:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .pic{border-radius:14px;background:linear-gradient(#bfe9ff,#eaf8ff);aspect-ratio:200/120;overflow:hidden}
@@ -84,7 +84,30 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 #acts .hide{display:none}
 #rot{display:none;bottom:calc(20px + var(--sb));left:50%;transform:translateX(-50%);color:#fff;font-weight:800;background:rgba(6,47,87,.7);padding:6px 14px;border-radius:999px;pointer-events:none;font-size:14px;white-space:nowrap}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:block;bottom:auto;top:calc(178px + var(--st))}}
-@media (max-height:430px){#acts .rb span{display:none}#spd b{font-size:26px}}
+@media (max-height:430px){#acts .rb span{display:none}}
+@media (max-width:420px){.st{gap:5px}.st span:first-child{width:58px}.pip{width:12px;height:12px}}
+/* phones held sideways: everything on one screen */
+@media (orientation:landscape) and (max-height:500px){
+ #menu{gap:8px;padding-top:calc(10px + var(--st));justify-content:center}
+ .brand,#sub,.tag{display:none}
+ h1{font-size:30px}
+ .tod button{min-height:40px}
+ #cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .card{padding:6px 6px 10px;border-radius:18px}
+ .nm{font-size:18px;margin:6px 2px 2px}
+ .st{font-size:12px;gap:4px;margin:2px}.st span:first-child{width:52px}.pip{width:10px;height:10px}
+ .rb{width:48px;height:48px;border-radius:15px}
+ #back{top:calc(8px + var(--st))}#topR{top:calc(8px + var(--st))}
+ #spd{top:calc(8px + var(--st));padding:2px 16px}#spd b{font-size:26px}
+ #fuel{top:calc(14px + var(--st));left:calc(50% + 52px);transform:none;padding:6px 10px}
+ #fuelBar{width:56px}
+ #map{top:calc(68px + var(--st));width:84px;height:84px}
+ #tip{top:calc(70px + var(--st));font-size:18px;padding:6px 16px}
+}
+/* phones and tablets held upright: buttons sit above wheel and pedals */
+@media (orientation:portrait){
+ #acts{left:calc(12px + var(--sl));right:calc(12px + var(--sr));justify-content:center;bottom:calc(30px + var(--sb) + max(clamp(140px,34vmin,250px),clamp(70px,14vmin,115px)*1.55))}
+}
 @media (prefers-reduced-motion:reduce){.card,.pedal{transition:none}}
 </style>
 </head>
