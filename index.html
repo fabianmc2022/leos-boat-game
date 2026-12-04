@@ -87,7 +87,14 @@ h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;tex
 .card.cur::after,.card.locked::after{position:absolute;top:14px;left:14px;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
 .card.cur::after{content:'Driving';background:var(--sun);color:var(--ink)}
 .card.locked{opacity:.55}
-.card.locked::after{content:'At home only';background:#0d2236;color:#fff}
+.card.locked::after{content:none}
+#menu h1,#menu .brand{display:none}
+.ibtns{display:flex;gap:14px;align-items:flex-start}
+.ib{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;color:#fff;font-weight:800;font-size:13px;min-width:56px}
+.ib .ic{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ib .ic svg{width:28px;height:28px}
+body.night #todMenu .ic{background:#fff3c4}
+#menu #sub{display:block;font-size:15px;margin:2px 0 -2px}
 #sub.nudge{animation:nudge .45s;color:var(--sun)}
 @keyframes nudge{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
 #homePick{position:fixed;inset:0;background:rgba(3,20,40,.65);display:grid;place-items:center;padding:calc(12px + var(--st)) 12px calc(12px + var(--sb));z-index:6;overflow:auto;touch-action:pan-y}
@@ -215,7 +222,7 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
  .brand,#sub,.tag{display:none}
  h1{font-size:30px}
  .tod button{min-height:40px}
- .pill,#mpChip{min-height:46px}.modes{gap:8px}
+ .pill,#mpChip{min-height:46px}.modes{gap:8px}.ib .ic{width:46px;height:46px}.ib .ic svg{width:24px;height:24px}.ibtns{gap:10px}#menu #sub{font-size:13px}
  .hpm{width:min(250px,56vh)}.hpm .hb i{width:46px;height:46px}.hpm .hb svg{width:26px;height:26px}
  .dots{min-height:20px}.dots i{height:6px;width:26px}.step{gap:8px}.panel{padding:10px 14px;gap:6px}.panel input{padding:8px 12px}.solo{min-height:84px;padding:10px}.solo svg{width:44px;height:44px}.solo b{font-size:22px}.cont{min-height:44px;padding:6px 18px 6px 12px}.cont b{font-size:18px}
  .cprev{min-height:0}.cd{width:25px;height:25px;border-width:2px}.cdots{flex-wrap:nowrap;gap:4px}.crow .lab{width:42px;font-size:12px}.seg button{min-height:32px}.seg{padding:3px}#wiz .charbox{gap:8px;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.copts{gap:4px}.copts .big{min-height:40px}#wiz .step[data-s="2"] h1{margin:0 0 4px}
@@ -235,6 +242,7 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
  #tip{top:calc(70px + var(--st));font-size:18px;padding:6px 16px}
 }
 /* phones and tablets held upright: buttons sit above wheel and pedals */
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){.st{gap:3px;font-size:11px}.st span:first-child{width:auto;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.pip{width:8px;height:8px}}
 @media (orientation:portrait){
  body.walking #acts{bottom:calc(30px + var(--sb) + clamp(140px,34vmin,230px))}
  #tip{top:calc(232px + var(--st));white-space:normal;max-width:calc(100vw - 32px);text-align:center}
@@ -305,18 +313,17 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 <div id="menu" class="hide">
   <div class="brand">Leo's Boat Game</div>
   <h1>Menu</h1>
-  <p id="sub"></p>
   <div class="modes">
   <button id="resume" class="pill go hide"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg>Keep driving</button>
-  <div class="tod" role="group" aria-label="Time of day">
-    <button id="dayBtn" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffc93c"/><g stroke="#ffb000" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>Day</button>
-    <button id="nightBtn"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#8fb4ff"/></svg>Night</button>
+  <div class="ibtns">
+    <button id="todMenu" class="ib" aria-label="Switch to night"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#8fb4ff"/></svg></span><span class="il">Night</span></button>
+    <button id="mpOpen" class="ib" aria-label="Change world"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0d2236" stroke-width="2.4"/><path d="M3.5 12h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0d2236" stroke-width="2"/></svg></span><span class="il">World</span></button>
+    <button id="homeBtn" class="ib" aria-label="My home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#0d2236"/></svg></span><span class="il">Home</span></button>
+    <button id="charBtn" class="ib" aria-label="My character"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#0d2236"/><path d="M4 21c.6-5 4-7.5 8-7.5s7.4 2.5 8 7.5z" fill="#0d2236"/></svg></span><span class="il">Me</span></button>
   </div>
-  <button id="mpOpen" class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0d2236" stroke-width="2.4"/><path d="M3.5 12h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0d2236" stroke-width="2"/></svg>Change world</button>
-  <button id="homeBtn" class="pill alt2"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#0d2236"/></svg>My home</button>
-  <button id="charBtn" class="pill alt2"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#0d2236"/><path d="M4 21c.6-5 4-7.5 8-7.5s7.4 2.5 8 7.5z" fill="#0d2236"/></svg>My character</button>
   <div id="mpChip" class="hide"><span id="mpInfo"></span><button id="mpLeave">Leave</button></div>
   </div>
+  <p id="sub"></p>
   <div id="cards"></div>
 </div>
 
@@ -405,7 +412,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.03-12';
+const BUILD='2026.12.03-13';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -714,7 +721,8 @@ function setSiren(on){S.siren=on;$('#special').classList.toggle('on',on&&S.b.spe
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume();});
 
 /* day / night */
-function setNight(n){S.night=n;document.body.classList.toggle('night',n);$('#dayBtn').classList.toggle('on',!n);$('#nightBtn').classList.toggle('on',n);$('#todBtn').innerHTML=n?ICON.sun:ICON.moon;
+const SUN_SVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffc93c"/><g stroke="#ffb000" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>',MOON_SVG='<svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#8fb4ff"/></svg>';
+function setNight(n){S.night=n;document.body.classList.toggle('night',n);$('#todMenu .ic').innerHTML=n?SUN_SVG:MOON_SVG;$('#todMenu .il').textContent=n?'Day':'Night';$('#todMenu').setAttribute('aria-label',n?'Switch to day':'Switch to night');$('#todBtn').innerHTML=n?ICON.sun:ICON.moon;
  const hz=n?0x1a2a50:0xcfeafa;scene.background.setHex(hz);scene.fog.color.setHex(hz);scene.fog.near=n?40:70;scene.fog.far=n?150:200;
  domeG.attributes.color.array.set(n?domeNight:domeDay);domeG.attributes.color.needsUpdate=true;buildEnv(n);
  hemi.intensity=n?.25:.75;hemi.color.setHex(n?0x8fa8ff:0xffffff);sunL.intensity=n?.3:1;sunL.color.setHex(n?0x9fb8ff:0xfff4e0);
@@ -723,7 +731,7 @@ function setNight(n){S.night=n;document.body.classList.toggle('night',n);$('#day
  lamp.material.emissive.setHex(n?0xffe27a:0);beam.visible=n;glow.forEach(([m,c])=>m.material.emissive.setHex(n?c:0));
  $('#lightsBtn').classList.toggle('hide',!n);if(!n)setLights(false);}
 function setLights(on){S.lights=on&&S.night;$('#lightsBtn').classList.toggle('on',S.lights);}
-$('#dayBtn').onclick=()=>setNight(false);$('#nightBtn').onclick=()=>setNight(true);
+$('#todMenu').onclick=()=>setNight(!S.night);
 $('#todBtn').onclick=()=>{setNight(!S.night);tip(S.night?'Night time! Tap Lights':'Good morning!');};
 $('#lightsBtn').onclick=()=>setLights(!S.lights);
 
@@ -903,7 +911,7 @@ function goHome(){const H=myHome();S.x=H.spot.x;S.z=H.spot.z;S.h=H.spot.h;S.v=0;
 function renderMenu(){const lock=S.started&&!S.unlock;
  document.querySelectorAll('.card').forEach((c,i)=>{c.classList.toggle('locked',lock&&BOATS[i]!==S.b);c.classList.toggle('cur',S.started&&BOATS[i]===S.b);});
  $('#menu').appendChild($('#cards'));$('#menu h1').textContent=lock?'Menu':'Change your boat';
- $('#sub').textContent=!S.started?'Tap a boat to drive it on the ocean':lock?`Boats unlock at your home dock (${myHome().name} Island)`:'Tap a boat to switch';
+ $('#sub').textContent=!S.started?'Tap a boat to drive it on the ocean':lock?`Go home to change boat (${myHome().name} Island)`:'Tap a boat to switch';
  $('#resume').classList.toggle('hide',!S.started);}
 function openMenu(atHome){S.mode='menu';setSiren(false);S.spray=false;S.unlock=!!atHome;WZ.on=false;renderMenu();$('#wiz').classList.add('hide');$('#menu').classList.remove('hide');$('#hud').classList.add('hide');}
 function drive(){S.mode='drive';WZ.on=false;WZ.charOnly=false;clearInterval(NET.listT);NET.listT=null;$('#wiz').classList.add('hide');$('#menu').classList.add('hide');$('#hud').classList.remove('hide');}
