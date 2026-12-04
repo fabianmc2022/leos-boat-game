@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* menu */
-#menu{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;background:linear-gradient(180deg,rgba(6,47,87,.9),rgba(11,95,165,.78));padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl));display:flex;flex-direction:column;align-items:center;gap:14px}
+#menu,#wiz{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;background:linear-gradient(180deg,rgba(6,47,87,.9),rgba(11,95,165,.78));padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl));display:flex;flex-direction:column;align-items:center;gap:14px}
 #menu.hide,#hud.hide{display:none}
 .brand{font:15px Nunito;font-weight:800;color:var(--sun);letter-spacing:.02em}
 h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;text-align:center;text-shadow:0 4px 0 rgba(0,0,0,.25);text-wrap:balance}
@@ -78,7 +78,7 @@ h1{margin:0;font:clamp(32px,6vw,52px)/1.05 'Lilita One',system-ui;color:#fff;tex
 .wr.sel{box-shadow:inset 0 0 0 3px var(--sea)}
 .empty{color:#4b6178;font-weight:700;padding:10px 4px}
 .newW{display:flex;gap:8px}.newW input{flex:1}.newW .big{flex:none;padding:0 18px}
-#menu button,#mp button{touch-action:pan-y}
+#menu button,#wiz button,#mp button{touch-action:pan-y}
 #resume.pill.go,#acts .rb.go{background:#21a35a;color:#fff}#resume svg{width:22px;height:22px}
 #acts .rb.go svg path{stroke:#fff}#acts .rb.go svg path:first-child{fill:#fff}
 .pill.alt2{background:#fff}
@@ -121,6 +121,25 @@ body.walking #acts{bottom:calc(36px + var(--sb) + clamp(92px,20vmin,130px))}
 #big{position:fixed;inset:0;z-index:7;background:rgba(3,20,40,.82);display:grid;place-items:center;align-content:center;gap:8px;padding:calc(10px + var(--st)) 12px calc(10px + var(--sb))}
 .bigh{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:760px;color:#fff;font:24px 'Lilita One',system-ui}
 #bigc{display:block;border-radius:50%;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+#wBack{position:fixed;top:calc(10px + var(--st));left:calc(12px + var(--sl));z-index:2}
+.wtr{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));display:flex;gap:8px;z-index:2}.wtr #refresh{position:static}
+.dots{display:flex;gap:8px;justify-content:center;min-height:30px;align-items:center}.dots i{width:34px;height:8px;border-radius:99px;background:rgba(255,255,255,.28)}.dots i.on{background:var(--sun)}
+.step{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:1100px}
+.panel{background:#fff;border-radius:22px;padding:16px 18px;width:min(460px,100%);display:grid;gap:10px;box-shadow:0 8px 0 rgba(0,0,0,.28);align-content:start}
+.panel label{display:grid;gap:4px;font-weight:800}
+.panel input{font:700 16px Nunito,system-ui;color:var(--ink);padding:12px 14px;border:3px solid #cfdbe7;border-radius:14px;background:#fff;user-select:text;-webkit-user-select:text;touch-action:manipulation;width:100%}
+.panel input:focus{outline:none;border-color:var(--sea)}
+.msg{margin:0;min-height:1.3em;font-weight:800;color:#ffd6cf;text-align:center}.msg.ok{color:#c6f6d5}.panel .msg,.msg.dark{color:#c0392b}
+.sub2{margin:0;color:#d6ecff;font-weight:700;text-align:center;text-wrap:balance}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;width:min(900px,100%)}
+.opts .panel{width:100%}
+.solo{background:#21a35a;color:#fff;border-radius:22px;padding:18px;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 8px 0 rgba(0,0,0,.28);min-height:130px}
+.solo:active,.cont:active{transform:translateY(4px)}
+.solo b{font:28px/1.1 'Lilita One',system-ui}.solo small{font-weight:700;font-size:15px;opacity:.92}.solo svg{width:72px;height:72px}
+.cont{background:var(--sun);color:var(--ink);border-radius:999px;padding:10px 22px 10px 16px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;max-width:min(640px,100%);min-height:56px}
+.cont svg{width:26px;height:26px;flex:none}.cont b{font:22px 'Lilita One',system-ui;flex:none}.cont span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hpm .hb.taken i{background:#e8eef5;box-shadow:none}.hpm .hb.taken{opacity:.85}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.solo{min-height:96px;grid-template-columns:auto 1fr;justify-items:start;column-gap:12px}.solo svg{grid-row:span 2;width:56px;height:56px}}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;width:100%;max-width:1100px}
 .card{background:#fff;border-radius:22px;padding:10px 10px 14px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .08s}
 .card:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
@@ -172,12 +191,13 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 @media (max-width:420px){.st{gap:5px}.st span:first-child{width:58px}.pip{width:12px;height:12px}}
 /* phones held sideways: everything on one screen */
 @media (orientation:landscape) and (max-height:500px){
- #menu{gap:8px;padding-top:calc(10px + var(--st));justify-content:center}
+ #menu,#wiz{gap:8px;padding-top:calc(10px + var(--st));justify-content:center}
  .brand,#sub,.tag{display:none}
  h1{font-size:30px}
  .tod button{min-height:40px}
  .pill,#mpChip{min-height:46px}.modes{gap:8px}
  .hpm{width:min(250px,56vh)}.hpm .hb i{width:46px;height:46px}.hpm .hb svg{width:26px;height:26px}
+ .dots{min-height:20px}.dots i{height:6px;width:26px}.step{gap:8px}.panel{padding:10px 14px;gap:6px}.panel input{padding:8px 12px}.solo{min-height:84px;padding:10px}.solo svg{width:44px;height:44px}.solo b{font-size:22px}.cont{min-height:44px;padding:6px 18px 6px 12px}.cont b{font-size:18px}
  .hint{display:none}.sheet{gap:8px 16px;padding:12px 16px 14px;width:min(760px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.sh,#mpMsg{grid-column:1/-1}.sheet h2{font-size:22px}.sheet input{padding:8px 12px}.big{min-height:46px}
  #wList{max-height:calc(100vh - 210px)}
  #plist{top:calc(62px + var(--st))}.ps{display:none}.pr{min-height:34px;font-size:13px}.sw{width:40px;height:40px}
@@ -206,40 +226,64 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 <body>
 <canvas id="c"></canvas>
 
-<div id="menu">
-  <button id="refresh" class="rb" aria-label="Refresh game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button id="upd" class="hide">New version ready! Tap to update</button>
+<button id="upd" class="hide">New version ready! Tap to update</button>
+
+<div id="wiz">
+  <button id="wBack" class="rb hide" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0d2236" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="wtr"><button id="wClose" class="rb hide" aria-label="Back to the game"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="#0d2236" stroke-width="3" stroke-linecap="round"/></svg></button><button id="refresh" class="rb" aria-label="Refresh game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="step" data-s="1">
+    <div class="brand">Leo's Boat Game</div>
+    <h1>Who's playing?</h1>
+    <form class="panel" id="w1Form">
+      <label>Your name<input id="pName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Leo"></label>
+      <div class="lab" id="colLab">Your colour</div>
+      <div id="swatches" role="radiogroup" aria-labelledby="colLab"></div>
+      <p id="pMsg" class="msg" role="status"></p>
+      <button type="submit" class="big">Next</button>
+    </form>
+  </section>
+  <section class="step hide" data-s="2">
+    <h1>Where do you want to play?</h1>
+    <button id="wCont" class="cont hide"></button>
+    <div class="opts">
+      <button id="wSolo" class="solo"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="26" ry="8" fill="#f3d98b"/><path d="M12 46c4-12 36-12 40 0z" fill="#4fb84d"/><path d="M33 44V22" stroke="#8c6239" stroke-width="3"/><path d="M33 22c-8-6-16-2-18 2 6-3 12-2 18-2zm0 0c8-6 16-2 18 2-6-3-12-2-18-2zm0 0c-2-8 2-13 6-14-3 4-4 9-6 14z" fill="#2f9e44"/></svg><b>Play alone</b><small>Your own ocean</small></button>
+      <form class="panel" id="mpForm">
+        <div class="lab">Join a world <span class="hint">· up to 4 boats</span></div>
+        <div id="wList" aria-live="polite"></div>
+        <div class="newW"><input id="wName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="New world name" aria-label="New world name"><button type="submit" id="wCreate" class="big alt">Create</button></div>
+      </form>
+    </div>
+    <p id="mpMsg" class="msg" role="status"></p>
+  </section>
+  <section class="step hide" data-s="3">
+    <h1>Pick your home island</h1>
+    <p class="sub2" id="w3Sub"></p>
+    <div id="wzMap" class="hpm"></div>
+    <p id="w3Msg" class="msg" role="status"></p>
+  </section>
+  <section class="step hide" data-s="4">
+    <h1>Pick your boat</h1>
+    <p class="sub2" id="w4Sub"></p>
+    <div id="cardsSlot"></div>
+  </section>
+</div>
+
+<div id="menu" class="hide">
   <div class="brand">Leo's Boat Game</div>
-  <h1>Pick your boat!</h1>
-  <p id="sub">Tap a boat to drive it on the ocean</p>
+  <h1>Menu</h1>
+  <p id="sub"></p>
   <div class="modes">
   <button id="resume" class="pill go hide"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg>Keep driving</button>
   <div class="tod" role="group" aria-label="Time of day">
     <button id="dayBtn" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ffc93c"/><g stroke="#ffb000" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>Day</button>
     <button id="nightBtn"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#8fb4ff"/></svg>Night</button>
   </div>
-  <button id="mpOpen" class="pill"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5" fill="#0d2236"/><circle cx="16.5" cy="9" r="3" fill="#0d2236"/><path d="M1.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6zM13.5 14.6c1-.7 2-1 3-1 2.8 0 5 1.7 5.5 5.4h-7" fill="#0d2236"/></svg>Play together</button>
+  <button id="mpOpen" class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0d2236" stroke-width="2.4"/><path d="M3.5 12h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0d2236" stroke-width="2"/></svg>Change world</button>
   <button id="homeBtn" class="pill alt2"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#0d2236"/></svg>My home</button>
   <div id="mpChip" class="hide"><span id="mpInfo"></span><button id="mpLeave">Leave</button></div>
   </div>
   <div id="cards"></div>
-</div>
-
-<div id="mp" class="hide" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
-  <form class="sheet" id="mpForm">
-    <div class="sh"><h2 id="mpTitle">Play together</h2><button type="button" id="mpClose" class="x">Close</button></div>
-    <div class="colA">
-      <label>Your name<input id="pName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Leo"></label>
-      <div class="lab" id="colLab">Your colour</div>
-      <div id="swatches" role="radiogroup" aria-labelledby="colLab"></div>
-    </div>
-    <div class="colB">
-      <div class="lab">Tap a world to join <span class="hint">· up to 4 boats</span></div>
-      <div id="wList" aria-live="polite"></div>
-      <div class="newW"><input id="wName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="New world name" aria-label="New world name"><button type="submit" id="wCreate" class="big alt">Create</button></div>
-    </div>
-    <p id="mpMsg" role="status"></p>
-  </form>
 </div>
 
 <div id="homePick" class="hide" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
@@ -247,6 +291,7 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
     <div class="sh"><h2 id="hpTitle">Pick your home island</h2><button type="button" id="hpClose" class="x">Close</button></div>
     <p class="hint">You start here, refuel here, and come back here to change boats.</p>
     <div id="hpMap" class="hpm"></div>
+    <p id="hpMsg" class="msg dark" role="status"></p>
   </div>
 </div>
 
@@ -321,7 +366,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.03-8';
+const BUILD='2026.12.03-9';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -650,11 +695,11 @@ const rid=n=>Array.from({length:n},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Ma
 let sb=null;const NET={ch:null,world:null,me:rid(8),token:rid(20),name:'',color:0,slot:0,peers:new Map(),known:new Map(),synced:false,sendT:0,idle:0,last:'',hb:null,listT:null,worlds:[],busy:false};
 const PCOL=[0xff3b30,0x14b8a6,0xffc400,0xa855f7,0x22c55e,0xff8a00,0x2f6bff,0xff4fa3],PNAME=['Red','Teal','Yellow','Purple','Green','Orange','Blue','Pink'];
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
-$('#pName').value=store.get('boatName');NET.color=clamp(parseInt(store.get('boatColor'))||0,0,7);
+$('#pName').value=store.get('boatName');NET.name=store.get('boatName');NET.color=clamp(parseInt(store.get('boatColor'))||0,0,7);
 let soloSlot=store.get('homeSlot')===''?-1:clamp(parseInt(store.get('homeSlot'))||0,0,3);
 const mySlot=()=>NET.world?NET.slot:Math.max(0,soloSlot),myHome=()=>homes[mySlot()];
 function paintHomes(){const own={};if(NET.world){own[NET.slot]=NET.color;for(const p of NET.peers.values())if(p.slot>=0&&p.root.visible)own[p.slot]=p.ci;}else if(soloSlot>=0)own[soloSlot]=NET.color;
- homes.forEach(h=>{const c=own[h.slot];h.owner=c===undefined?null:c;h.roofM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.flagM.color.setHex(c===undefined?0xf2f2f2:PCOL[c]);h.blanketM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.doorP.rotation.y=h.slot===mySlot()?-1.75:0;});
+ homes.forEach(h=>{const c=own[h.slot];h.owner=c===undefined?null:c;h.roofM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.flagM.color.setHex(c===undefined?0xf2f2f2:PCOL[c]);h.blanketM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.doorP.rotation.y=-1.75;});
  if(window.__meV)__meV.color.setHex(PCOL[NET.color]);}
 const getSb=()=>{if(!window.supabase)throw new Error('offline');return sb=sb||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -679,7 +724,7 @@ function peerLook(p,boatId,name,ci,slot){if(boatId!==(p.b&&p.b.id)){const b=BOAT
  if(name!==p.name||ci!==p.ci){p.name=name;p.ci=ci;p.color=PCOL[ci];if(!p.tagS){p.tagS=makeTag(p.color);scene.add(p.tagS);}p.tagS.userData.col=p.color;p.tagS.userData.txt='';p.tagT=0;if(p.wk)p.wk.userData.vest.color.setHex(p.color);}
  if(slot!==p.slot){p.slot=slot;p.repaint=true;}return true;}
 function dropPeer(id){const p=NET.peers.get(id);if(p){scene.remove(p.root);if(p.tagS)scene.remove(p.tagS);if(p.wk)scene.remove(p.wk);NET.peers.delete(id);if(S.focus&&S.focus.id===id)S.focus=null;paintHomes();}}
-function updChip(){const on=!!NET.world;$('#mpChip').classList.toggle('hide',!on);$('#mpOpen').classList.toggle('hide',on);
+function updChip(){const on=!!NET.world;$('#mpChip').classList.toggle('hide',!on);
  if(on){const n=NET.ch?Math.min(4,Math.max(1,Object.keys(NET.ch.presenceState()).length)):1;$('#mpInfo').textContent=`${NET.world.name} · ${n}/4`;$('#mpInfo').style.color=hex(PCOL[NET.color]);}}
 function leaveWorld(){if(NET.world&&sb)sb.rpc('leave_world',{p_token:NET.token}).then(()=>{},()=>{});if(NET.ch&&sb)sb.removeChannel(NET.ch);clearInterval(NET.hb);NET.hb=null;NET.ch=null;NET.world=null;for(const id of[...NET.peers.keys()])dropPeer(id);updChip();paintHomes();renderMenu();}
 addEventListener('pagehide',()=>{if(!NET.world)return;try{fetch(SB_URL+'/rest/v1/rpc/leave_world',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:NET.token})});}catch(e){}});
@@ -695,24 +740,25 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState(),ids=new Set(Object.keys(st));
   for(const id of ids)if(id!==NET.me&&!NET.known.has(id)){const n=String(((st[id]||[])[0]||{}).n||'Someone').slice(0,12);NET.known.set(id,n);if(NET.synced)tip(`${n} joined your world`,3);}
-  for(const[id,n]of[...NET.known])if(!ids.has(id)){NET.known.delete(id);tip(`${n} left the world`,2.5);}NET.synced=true;for(const id of[...NET.peers.keys()])if(!ids.has(id))dropPeer(id);updChip();});
+  for(const[id,n]of[...NET.known])if(!ids.has(id)){NET.known.delete(id);tip(`${n} left the world`,2.5);}NET.synced=true;
+  if(WZ.on&&WZ.step===3)renderHomeMap($('#wzMap'));for(const id of[...NET.peers.keys()])if(!ids.has(id))dropPeer(id);updChip();});
  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),12000);
   ch.subscribe(async st=>{if(st==='SUBSCRIBED'){clearTimeout(to);try{await ch.track({n:NET.name,c:NET.color,o:NET.slot});}catch(e){}res();}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(to);rej(new Error(st));}});});}
-async function enter(w,create){if(NET.busy)return;const pn=$('#pName').value.trim().replace(/\s+/g,' ');if(!pn){mpMsg('Type your name first');$('#pName').focus();return;}
+async function enter(w,create,cont){if(NET.busy)return;const pn=NET.name||$('#pName').value.trim().replace(/\s+/g,' ');
  NET.busy=true;$('#wCreate').disabled=true;mpMsg(create?'Making your world...':`Joining ${w.name}...`,true);
  try{getSb();if(NET.world)leaveWorld();
   if(create){const{data,error}=await sb.rpc('create_world',{p_name:w.name});if(error)throw error;w=data&&data[0];if(!w)throw new Error('create');w={id:String(w.id),name:String(w.name)};}
   const r=await seat(w);
   if(!r.ok){takenHint=(r.colors||[]).map(Number);renderSwatches();loadWorlds();
-   mpMsg(r.reason==='full'?`${w.name} is full (4/4). Try another world.`:r.reason==='color'?`${PNAME[NET.color]} is taken in ${w.name}. Pick another colour, then tap the world again.`:'That world is gone. Pick another one.');return;}
-  NET.world=w;NET.slot=clamp(r.slot|0,0,3);NET.name=pn;store.set('boatName',pn);takenHint=[];renderSwatches();await subscribe(w);
-  NET.hb=setInterval(heartbeat,8000);goHome();paintHomes();
-  NET.idle=0;updChip();closeSheet();mpMsg('');renderMenu();tip(`You're in ${w.name}! Your home is ${myHome().name} Island`,3.5);
+   if(r.reason==='color'){mpMsg('');wizShow(1);$('#pMsg').textContent=`${PNAME[NET.color]} is taken in ${w.name}. Pick another colour, then Next.`;return;}
+   mpMsg(r.reason==='full'?`${w.name} is full (4/4). Try another world.`:'That world is gone. Pick another one.');return;}
+  NET.world=w;NET.slot=clamp(r.slot|0,0,3);NET.name=pn;takenHint=[];renderSwatches();await subscribe(w);
+  NET.hb=setInterval(heartbeat,8000);paintHomes();NET.idle=0;updChip();mpMsg('');store.set('lastWorld',JSON.stringify({id:w.id,name:w.name}));
+  wizShow(cont&&NET.slot===soloSlot?4:3);
  }catch(e){const m=String(e&&e.message||e);if(NET.world)leaveWorld();mpMsg(m.includes('taken')?'That world name is already used. Find it in the list above.':m.includes('bad_name')?'World names need 2 to 24 letters':'Could not connect. Check the internet and try again.');}
  finally{NET.busy=false;$('#wCreate').disabled=false;}}
-function closeSheet(){$('#mp').classList.add('hide');clearInterval(NET.listT);NET.listT=null;}
-$('#mpOpen').onclick=()=>{mpMsg('');takenHint=[];renderSwatches();$('#mp').classList.remove('hide');loadWorlds(true);clearInterval(NET.listT);NET.listT=setInterval(loadWorlds,5000);};
-$('#mpClose').onclick=closeSheet;
+function closeSheet(){}
+$('#mpOpen').onclick=()=>wizShow(2);
 $('#mpForm').onsubmit=e=>{e.preventDefault();const wn=$('#wName').value.trim().replace(/\s+/g,' ');if(wn.length<2){mpMsg('Type a new world name (2 or more letters)');$('#wName').focus();return;}
  const ex=NET.worlds.find(w=>w.name.toLowerCase()===wn.toLowerCase());if(ex)return enter(ex,false);enter({name:wn},true);};
 $('#mpLeave').onclick=()=>{leaveWorld();tip('Back to your own ocean',2);};
@@ -740,17 +786,24 @@ function netTick(dt,t){
   if(S.mode==='drive'&&!W.on){const dx=S.x-p.x,dz=S.z-p.z,d=Math.hypot(dx,dz)||1,m=S.b.rad+p.b.rad;if(d<m){S.x=p.x+dx/d*m;S.z=p.z+dz/d*m;S.v*=-.3;if(Math.abs(S.v)>1)tone([90,120],'sine',.25,.18,500);}}}
  if(repaint)paintHomes();}
 
-/* home picker (solo): tap one of the 4 home islands */
+/* home island picker: used by start step 3 and by "My home" in the menu; in a world, islands of other players are taken */
 const HOUSE=c=>`<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="${c}"/><rect x="10" y="13.5" width="4" height="6" fill="#fff"/></svg>`;
-let hpCb=null;
-function renderHomePick(){const pc=v=>50+v/340*50;
- $('#hpMap').innerHTML=isles.filter(I=>!I.home).map(I=>`<span class="dot${I.lh?' lh':''}" style="left:${pc(I.x)}%;top:${pc(I.z)}%"></span>`).join('')+`<span class="dot hb2" style="left:${pc(7)}%;top:${pc(2)}%"></span>`+
-  homes.map(h=>`<button type="button" class="hb${h.slot===soloSlot?' sel':''}" data-s="${h.slot}" style="left:${pc(h.x)}%;top:${pc(h.z)}%"><i>${HOUSE(h.slot===soloSlot?hex(PCOL[NET.color]):'#0d2236')}</i>${h.name}</button>`).join('');}
-function openHomePick(cb){if(NET.world){$('#sub').textContent=`In a world your seat picks your home: ${myHome().name} Island`;return;}hpCb=cb;renderHomePick();$('#homePick').classList.remove('hide');}
-$('#hpMap').onclick=e=>{const b=e.target.closest('.hb');if(!b)return;soloSlot=+b.dataset.s;store.set('homeSlot',soloSlot);paintHomes();renderHomePick();
- setTimeout(()=>{$('#homePick').classList.add('hide');const cb=hpCb;hpCb=null;if(cb)cb();else if(S.started){goHome();renderMenu();$('#sub').textContent=`Moved to ${myHome().name} Island!`;}},250);};
-$('#hpClose').onclick=()=>{$('#homePick').classList.add('hide');hpCb=null;};
-$('#homeBtn').onclick=()=>openHomePick(null);
+function seatsTaken(){const out={};if(!NET.world)return out;const st=NET.ch?NET.ch.presenceState():{};
+ for(const k in st){if(k===NET.me)continue;const v=(st[k]||[])[0]||{};if(v.o!==undefined&&v.o!==null&&v.o>=0&&v.o<4)out[v.o]={c:clamp(v.c|0,0,7),name:String(v.n||'').slice(0,12),k};}
+ for(const p of NET.peers.values())if(p.root.visible&&p.slot>=0){for(const sl in out)if(out[sl].k===p.id&&+sl!==p.slot)delete out[sl];out[p.slot]={c:p.ci,name:p.name,k:p.id};}
+ delete out[NET.slot];return out;}
+function renderHomeMap(el){const pc=v=>50+v/340*50,tk=seatsTaken(),cur=NET.world?NET.slot:soloSlot;
+ el.innerHTML=isles.filter(I=>!I.home).map(I=>`<span class="dot${I.lh?' lh':''}" style="left:${pc(I.x)}%;top:${pc(I.z)}%"></span>`).join('')+`<span class="dot hb2" style="left:${pc(7)}%;top:${pc(2)}%"></span>`+
+  homes.map(h=>{const t=tk[h.slot],sel=!t&&h.slot===cur;return `<button type="button" class="hb${sel?' sel':''}${t?' taken':''}" data-s="${h.slot}" ${t?'aria-disabled="true"':''} style="left:${pc(h.x)}%;top:${pc(h.z)}%"><i>${HOUSE(t?hex(PCOL[t.c]):sel?hex(PCOL[NET.color]):'#0d2236')}</i>${t?esc((t.name||'Someone')+"'s"):h.name}</button>`;}).join('');}
+async function chooseHome(slot,el,msgEl,after){const t=seatsTaken()[slot];if(t){msgEl.textContent=`${t.name||'Someone'} lives on ${homes[slot].name} Island. Pick another one`;return;}
+ if(NET.world&&slot!==NET.slot){msgEl.textContent='Moving in...';try{const{data,error}=await sb.rpc('join_world',{p_world:NET.world.id,p_token:NET.token,p_color:NET.color,p_slot:slot});const r=data&&data[0];if(error||!r||!r.ok){msgEl.textContent='Could not move. Try again';return;}NET.slot=clamp(r.slot|0,0,3);if(NET.slot!==slot){try{await NET.ch.track({n:NET.name,c:NET.color,o:NET.slot});}catch(e){}paintHomes();msgEl.textContent='Someone just took that island. Pick another one';renderHomeMap(el);return;}}catch(e){msgEl.textContent='Could not connect. Try again';return;}
+  NET.slot=slot;try{await NET.ch.track({n:NET.name,c:NET.color,o:slot});}catch(e){}}
+ soloSlot=slot;store.set('homeSlot',slot);msgEl.textContent='';paintHomes();renderHomeMap(el);setTimeout(after,250);}
+$('#wzMap').onclick=e=>{const b=e.target.closest('.hb');if(b)chooseHome(+b.dataset.s,$('#wzMap'),$('#w3Msg'),()=>wizShow(4));};
+function openHomePick(){renderHomeMap($('#hpMap'));$('#hpMsg').textContent='';$('#homePick').classList.remove('hide');}
+$('#hpMap').onclick=e=>{const b=e.target.closest('.hb');if(b)chooseHome(+b.dataset.s,$('#hpMap'),$('#hpMsg'),()=>{$('#homePick').classList.add('hide');if(S.started){goHome();renderMenu();$('#sub').textContent=`Moved to ${myHome().name} Island!`;}});};
+$('#hpClose').onclick=()=>$('#homePick').classList.add('hide');
+$('#homeBtn').onclick=openHomePick;
 
 /* menu + hud: boats change only at your home dock */
 const tip=(t,s=2.5)=>{$('#tip').textContent=t;$('#tip').classList.add('show');S.tipT=s;};
@@ -759,20 +812,39 @@ function snapCam(){const fx=-Math.sin(S.h),fz=-Math.cos(S.h);camPos.set(S.x-fx*S
 function goHome(){const H=myHome();S.x=H.spot.x;S.z=H.spot.z;S.h=H.spot.h;S.v=0;S.pitch=S.roll=0;snapCam();}
 function renderMenu(){const lock=S.started&&!S.unlock;
  document.querySelectorAll('.card').forEach((c,i)=>{c.classList.toggle('locked',lock&&BOATS[i]!==S.b);c.classList.toggle('cur',S.started&&BOATS[i]===S.b);});
- $('h1').textContent=!S.started?'Pick your boat!':lock?'Menu':'Change your boat';
+ $('#menu').appendChild($('#cards'));$('#menu h1').textContent=lock?'Menu':'Change your boat';
  $('#sub').textContent=!S.started?'Tap a boat to drive it on the ocean':lock?`Boats unlock at your home dock (${myHome().name} Island)`:'Tap a boat to switch';
- $('#resume').classList.toggle('hide',!S.started);$('#homeBtn').classList.toggle('hide',!!NET.world);}
-function openMenu(atHome){S.mode='menu';setSiren(false);S.spray=false;S.unlock=!!atHome;renderMenu();$('#menu').classList.remove('hide');$('#hud').classList.add('hide');}
-function drive(){S.mode='drive';$('#menu').classList.add('hide');$('#hud').classList.remove('hide');}
-function cardTap(i){if(S.started&&!S.unlock&&BOATS[i]!==S.b){S.wantHome=true;const s=$('#sub');s.textContent=`Drive to your home dock first (${myHome().name} Island)`;s.classList.remove('nudge');void s.offsetWidth;s.classList.add('nudge');return;}
- if(!S.started&&!NET.world&&soloSlot<0){openHomePick(()=>pick(i));return;}pick(i);}
+ $('#resume').classList.toggle('hide',!S.started);}
+function openMenu(atHome){S.mode='menu';setSiren(false);S.spray=false;S.unlock=!!atHome;WZ.on=false;renderMenu();$('#wiz').classList.add('hide');$('#menu').classList.remove('hide');$('#hud').classList.add('hide');}
+function drive(){S.mode='drive';WZ.on=false;clearInterval(NET.listT);NET.listT=null;$('#wiz').classList.add('hide');$('#menu').classList.add('hide');$('#hud').classList.remove('hide');}
+function cardTap(i){if(WZ.on){pick(i,true);return;}if(S.started&&!S.unlock&&BOATS[i]!==S.b){S.wantHome=true;const s=$('#sub');s.textContent=`Drive to your home dock first (${myHome().name} Island)`;s.classList.remove('nudge');void s.offsetWidth;s.classList.add('nudge');return;}
+ pick(i);}
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>cardTap(+c.dataset.i));
-function pick(i){initAudio();if(W.on)getIn();const first=!S.started;S.b=BOATS[i];BOATS.forEach(b=>models[b.id].visible=b.id===S.b.id);boatRoot.visible=true;S.v=0;setSiren(false);S.spray=false;
+function pick(i,wiz){initAudio();if(W.on)getIn();const first=!S.started||!!wiz;S.b=BOATS[i];BOATS.forEach(b=>models[b.id].visible=b.id===S.b.id);boatRoot.visible=true;S.v=0;setSiren(false);S.spray=false;
  const sp=$('#special');sp.classList.toggle('hide',!S.b.special);sp.classList.remove('on');sp.innerHTML=S.b.special?ICON[S.b.special]:'';
  head.position.set(0,models[S.b.id].userData.lightY,-S.b.len/2+.3);headT.position.set(0,-1.5,-S.b.len/2-25);
- if(first){S.started=true;goHome();paintHomes();}else snapCam();
+ if(first){S.started=true;goHome();paintHomes();}else snapCam();if(soloSlot<0){soloSlot=mySlot();store.set('homeSlot',soloSlot);}
  drive();tip(first?`Welcome to ${myHome().name} Island! Hold Gas to go`:(S.night?'Tap Lights, then hold Gas!':'Hold Gas to go!'),3);}
 $('#resume').onclick=()=>{if(S.started)drive();};
+/* start steps: 1 name & colour, 2 world, 3 home island, 4 boat */
+const WZ={on:true,step:1};
+function wizShow(n){WZ.on=true;WZ.step=n;S.mode='menu';setSiren(false);S.spray=false;
+ $('#wiz').classList.remove('hide');$('#menu').classList.add('hide');$('#hud').classList.add('hide');$('#homePick').classList.add('hide');$('#big').classList.add('hide');bigOn=false;
+ document.querySelectorAll('#wiz .step').forEach(st=>st.classList.toggle('hide',+st.dataset.s!==n));document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
+ $('#wBack').classList.toggle('hide',n===1);$('#wClose').classList.toggle('hide',!S.started);clearInterval(NET.listT);NET.listT=null;$('#wiz').scrollTop=0;
+ if(n===1)renderSwatches();
+ if(n===2){renderCont();loadWorlds(true);NET.listT=setInterval(()=>{if(WZ.on&&WZ.step===2)loadWorlds();},5000);}
+ if(n===3){$('#w3Sub').textContent=NET.world?`World: ${NET.world.name}. Islands with a name already have someone living there.`:'You start here, refuel here, and change boats here.';$('#w3Msg').textContent='';renderHomeMap($('#wzMap'));}
+ if(n===4){$('#cardsSlot').appendChild($('#cards'));document.querySelectorAll('.card').forEach(c=>c.classList.remove('locked','cur'));$('#w4Sub').textContent=`You start at ${myHome().name} Island${NET.world?' in '+NET.world.name:''}`;}}
+function renderCont(){const b=$('#wCont');let lw=null;try{lw=JSON.parse(store.get('lastWorld')||'null');}catch(e){}
+ if(!store.get('boatName')||store.get('homeSlot')===''||S.started){b.classList.add('hide');return;}
+ b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#0d2236"/></svg><b>Continue</b><span>${esc(NET.name)} · ${esc(lw?lw.name:'Play alone')} · ${homes[Math.max(0,soloSlot)].name} Island</span>`;b.classList.remove('hide');
+ b.onclick=()=>{if(lw&&lw.id)enter({id:String(lw.id),name:String(lw.name)},false,true);else{if(NET.world)leaveWorld();wizShow(4);}};}
+$('#w1Form').onsubmit=e=>{e.preventDefault();const pn=$('#pName').value.trim().replace(/\s+/g,' ');if(!pn){$('#pMsg').textContent='Type your name first';$('#pName').focus();return;}
+ NET.name=pn;store.set('boatName',pn);store.set('boatColor',NET.color);$('#pMsg').textContent='';$('#pName').blur();wizShow(2);};
+$('#wSolo').onclick=()=>{if(NET.world)leaveWorld();store.set('lastWorld','');wizShow(3);};
+$('#wBack').onclick=()=>{if(WZ.step===3&&NET.world)leaveWorld();wizShow(Math.max(1,WZ.step-1));};
+$('#wClose').onclick=()=>{if(S.started)drive();};
 $('#back').onclick=()=>openMenu(S.atHome);
 $('#chgBoat').onclick=()=>openMenu(true);
 $('#mute').onclick=()=>{S.muted=!S.muted;$('#mute').innerHTML=S.muted?ICON.off:ICON.snd;if(master)master.gain.value=S.muted?0:.8;};
@@ -808,7 +880,7 @@ function groundAt(x,z){for(const h of homes){const[lx,lz]=houseLocal(h,x,z);if(M
  for(const D of walkDocks){const dx=x-D.cx,dz=z-D.cz,lz=dx*D.ux+dz*D.uz,lx=-dx*D.uz+dz*D.ux;if(Math.abs(lx)<1.6&&lz>-D.in0&&lz<D.half)return{y:1.28,D};}
  return null;}
 function blockedAt(x,z,rad){for(const h of homes){const[lx,lz]=houseLocal(h,x,z);if(Math.abs(lx)>h.HW/2+1.2||Math.abs(lz)>h.HD/2+1.2)continue;
-  for(const b of h.cols){if(b[4]&&h.slot===mySlot())continue;if(lx>b[0]-rad&&lx<b[1]+rad&&lz>b[2]-rad&&lz<b[3]+rad)return b[4]?'door':true;}}
+  for(const b of h.cols){if(b[4])continue;if(lx>b[0]-rad&&lx<b[1]+rad&&lz>b[2]-rad&&lz<b[3]+rad)return b[4]?'door':true;}}
  for(const I of isles){const d=Math.hypot(x-I.x,z-I.z);if(d>I.r+2)continue;if(I.tower&&d<2.3+rad)return true;for(const pl of I.palms||[])if(Math.hypot(x-pl[0],z-pl[1])<.45+rad)return true;}
  return false;}
 function nearShore(){let best=null,bd=1e9;
@@ -833,11 +905,11 @@ function walkStep(dt,t){const K=S.keys;let jx=J.x,jy=J.y;if(K.arrowup||K.w)jy=-1
  if(moving){let mx=-fx*jy+rx*jx,mz=-fz*jy+rz*jx;const l=Math.hypot(mx,mz)||1;mx/=l;mz/=l;const sp=(mag>.85||K.shift?6.5:3.8)*Math.max(.35,mag);
   const th=Math.atan2(-mx,-mz);W.h+=Math.atan2(Math.sin(th-W.h),Math.cos(th-W.h))*Math.min(1,dt*10);
   let why=null;const tryMove=(nx,nz)=>{const g=groundAt(nx,nz);if(!g){why='sea';return false;}const b=blockedAt(nx,nz,.35);if(b){why=b;return false;}if(W.ground&&g.y-W.y>.8){why='step';return false;}W.x=nx;W.z=nz;return true;};
-  const nx=W.x+mx*sp*dt,nz=W.z+mz*sp*dt;if(!tryMove(nx,nz)&&!tryMove(nx,W.z)&&!tryMove(W.x,nz)&&S.tipT<=0){if(why==='sea')tip('That is the sea! Go back to your boat to sail there',1.8);else if(why==='door')tip('The door is locked. This is not your house',1.8);}
+  const nx=W.x+mx*sp*dt,nz=W.z+mz*sp*dt;if(!tryMove(nx,nz)&&!tryMove(nx,W.z)&&!tryMove(W.x,nz)&&S.tipT<=0){if(why==='sea')tip('That is the sea! Go back to your boat to sail there',1.8);}
   W.spd=sp;W.ph+=dt*sp*2.4;}else W.spd=0;
  if(J.jump&&W.ground){W.vy=6.2;W.ground=false;tone([520,700],'sine',.15,.04,3000);}J.jump=false;
  const g=groundAt(W.x,W.z),gy=g?g.y:.9;W.vy-=18*dt;W.y+=W.vy*dt;if(W.y<=gy){W.y=gy;W.vy=0;W.ground=true;}
- const inH=g&&g.h?g.h:null;if(inH!==W.inHouse){if(W.inHouse)W.inHouse.roof.visible=true;W.inHouse=inH;if(inH){inH.roof.visible=false;if(inH.slot===mySlot())tip('Welcome home!',1.8);}}
+ const inH=g&&g.h?g.h:null;if(inH!==W.inHouse){if(W.inHouse)W.inHouse.roof.visible=true;W.inHouse=inH;if(inH){inH.roof.visible=false;const ow=[...NET.peers.values()].find(p=>p.slot===inH.slot&&p.root.visible);tip(inH.slot===mySlot()?'Welcome home!':ow?`Visiting ${ow.name||'a friend'}'s house`:`Visiting ${inH.name} Island house`,1.8);}}
  me.position.set(W.x,W.y,W.z);me.rotation.y=W.h;animWalker(me,W.ph,W.spd?Math.min(1,W.spd/4):0);if(!W.ground){me.userData.legs[0].rotation.x=.55;me.userData.legs[1].rotation.x=-.35;}
  if(moving)W.camYaw+=Math.atan2(Math.sin(W.h-W.camYaw),Math.cos(W.h-W.camYaw))*Math.min(1,dt*1.8);
  const back=W.inHouse?3:6.5,up=W.inHouse?7.5:3.2;tmp.set(W.x+Math.sin(W.camYaw)*back,W.y+up,W.z+Math.cos(W.camYaw)*back);camPos.lerp(tmp,1-Math.exp(-dt*5));camera.position.copy(camPos);camera.lookAt(W.x,W.y+1.1,W.z);
@@ -965,8 +1037,8 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
  markers.forEach((m,i)=>{m.position.y=6.5+Math.sin(t*3+i)*.45;m.rotation.y=t*2;});
  updOcean(camera.position.x,camera.position.z,t);sky.position.set(camera.position.x,0,camera.position.z);clouds.rotation.y=t*.004;
  renderer.render(scene,camera);requestAnimationFrame(loop);}
-if(location.hash==='#debug')window.__dbg={S,FIRE,NET,fireIsles,drops,homes,setQuality,goHome,FL,SM,GL,W,J,getOut,getIn,nearShore,groundAt,isles};
-paintHomes();setNight(false);renderMenu();requestAnimationFrame(loop);
+if(location.hash==='#debug')window.__dbg={WZ,wizShow,S,FIRE,NET,fireIsles,drops,homes,setQuality,goHome,FL,SM,GL,W,J,getOut,getIn,nearShore,groundAt,isles};
+paintHomes();setNight(false);renderMenu();wizShow(1);requestAnimationFrame(loop);
 }
 main();
 }
