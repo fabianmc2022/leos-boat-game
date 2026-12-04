@@ -412,7 +412,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.03-14';
+const BUILD='2026.12.03-15';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -493,12 +493,13 @@ const sandM=M(0xf0d791),trunkM=M(0x8c6239),rockM=M(0x878d95);
 const GRASS=0x58b84f,LEAF=0x2f9e44,CHAR=new THREE.Color(0x2a2622),CHARL=new THREE.Color(0x3b2c1e);
 const leafGeo=new THREE.ConeGeometry(.7,4.2,4);leafGeo.translate(0,2.1,0);
 function palm(g,x,y,z,mats){add(g,new THREE.Mesh(new THREE.CylinderGeometry(.22,.38,6,6),trunkM),x,y+3,z);for(let i=0;i<6;i++){const pv=add(g,new THREE.Group(),x,y+6,z);pv.rotation.y=i*Math.PI/3+rnd();const l=new THREE.Mesh(leafGeo,mats.leaf);l.rotation.z=-Math.PI/2-.45;l.scale.z=.35;pv.add(l);}}
+const ISK=Math.sqrt(1.25);/* islands are 25% bigger in area than the first version */
 function island(x,z,r,o){o=o||{};const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  const mats={grass:M(GRASS),leaf:M(LEAF)};mats.g0=mats.grass.color.clone();mats.l0=mats.leaf.color.clone();
  add(g,new THREE.Mesh(new THREE.CylinderGeometry(r*.92,r*1.08,3,18),sandM),0,-.6,0);
- const R=r*.75,sy=o.flat?.22:.45+rnd()*.5,hill=add(g,new THREE.Mesh(new THREE.SphereGeometry(R,16,8,0,Math.PI*2,0,Math.PI/2),mats.grass),0,.85,0);hill.scale.y=sy;
+ const R=r*.8,sy=(o.flat?1.1:1.5+rnd())/R,hill=add(g,new THREE.Mesh(new THREE.SphereGeometry(R,16,8,0,Math.PI*2,0,Math.PI/2),mats.grass),0,.85,0);hill.scale.y=sy;
  const hy=d=>.6+sy*Math.sqrt(Math.max(0,R*R-d*d));
- const palms=[],n=o.palms!==undefined?o.palms:1+Math.floor(r/5);for(let i=0;i<n;i++){const a=o.flat?i*2.4+1:rnd()*6.28,d=o.flat?R*.78:R*.55*rnd(),px=Math.cos(a)*d,pz=Math.sin(a)*d;palm(g,px,hy(d),pz,mats);palms.push([x+px,z+pz]);}
+ const palms=[],n=o.palms!==undefined?o.palms:1+Math.floor(r/ISK/5);for(let i=0;i<n;i++){const a=o.flat?i*2.4+1:rnd()*6.28,d=o.flat?R*.78:R*.55*rnd(),px=Math.cos(a)*d,pz=Math.sin(a)*d;palm(g,px,hy(d),pz,mats);palms.push([x+px,z+pz]);}
  for(let i=0;i<4;i++){const a=rnd()*6.28,k=add(g,new THREE.Mesh(new THREE.DodecahedronGeometry(.8+rnd()*1.2),rockM),Math.cos(a)*r*1.02,.2,Math.sin(a)*r*1.02);k.rotation.set(rnd(),rnd(),rnd());}
  col.push({x,z,r:r*1.08});Object.assign(g.userData,{top:.85+R*sy,R,sy,mats,palms});return g;}
 function label(txt,bg,fg,w){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,256,64);x.fillStyle=fg;x.font='bold 44px Arial Black,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,34);return new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));}
@@ -509,16 +510,16 @@ function dockAt(I,len){const d=Math.hypot(I.x,I.z),ux=-I.x/d,uz=-I.z/d,dist=I.r*
  for(let k=-len/2+2;k<=len/2-1;k+=4)col.push({x:cx+ux*k,z:cz+uz*k,r:2});walkDocks.push({cx,cz,ux,uz,half:len/2,in0:len/2+3});
  const px=-uz,pz=ux;return{g,cx,cz,ux,uz,spot:{x:cx+px*4.9+ux*len*.72,z:cz+pz*4.9+uz*len*.72,h:Math.atan2(-ux,-uz)}};}
 // lighthouse island
-const lh=island(34,-78,9);
+const lh=island(34,-78,9*ISK);
 [0,1,2,3].forEach(i=>add(lh,new THREE.Mesh(new THREE.CylinderGeometry(1.9-i*.25,2.1-i*.25,3,14),M(i%2?0xffffff:0xe8342a)),0,2.2+i*3,0));
 const lamp=add(lh,new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1.6,12),G(0xfff3b0,0x000000)),0,14.4,0);
 add(lh,new THREE.Mesh(new THREE.ConeGeometry(1.6,1.8,12),M(0xe8342a)),0,16.1,0);
 const beam=new THREE.Mesh(new THREE.ConeGeometry(4,40,16,1,true),new THREE.MeshBasicMaterial({color:0xfff3b0,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));
 beam.geometry.translate(0,-20,0);beam.geometry.rotateZ(Math.PI/2);beam.visible=false;const beamPivot=add(lh,new THREE.Group(),0,14.4,0);beamPivot.add(beam);
-const isles=[{x:34,z:-78,r:9,lh:true,tower:true,R:lh.userData.R,sy:lh.userData.sy,top:lh.userData.top,palms:lh.userData.palms}];
+const isles=[{x:34,z:-78,r:9*ISK,lh:true,tower:true,R:lh.userData.R,sy:lh.userData.sy,top:lh.userData.top,palms:lh.userData.palms}];
 // home islands: one per player seat; you start here, refuel here, and only here can you change boats
 const HOME_POS=[[128,-128,'Sunny'],[-128,-128,'Coral'],[-128,128,'Turtle'],[128,128,'Shell']];
-const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12,g=island(x,z,r,{flat:true,palms:3}),top=g.userData.top;
+const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK,g=island(x,z,r,{flat:true,palms:3}),top=g.userData.top;
  const roofM=STD(0x8a8f98,.65),flagM=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.8,side:THREE.DoubleSide});
  const HW=7,HD=6,HH=3.4,hy0=top+.05,ang=Math.atan2(-x,-z),hs=add(g,new THREE.Group(),0,hy0,0);hs.rotation.y=ang;
  const wallM=STD(0xf4efe4,.85),woodM=STD(0x8a5a33,.7),blanketM=STD(0x8a8f98,.8),winM=STD(0x9fd3f0,.05,.4,{emissive:0});
@@ -545,7 +546,8 @@ const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12,g=island(x,z,r,{flat:tru
  const zone={x:dk.cx,z:dk.cz,kind:'home',slot,r:14};Object.assign(I,{R:g.userData.R,sy:g.userData.sy,top,palms:g.userData.palms});isles.push(I);
  return{slot,name,x,z,r,roofM,flagM,flag,zone,spot:dk.spot,owner:null,roof,doorP,blanketM,cols,HW,HD,ang,floorY:hy0+.1};});
 // other islands
-for(let k=0,tries=0;k<13&&tries<500;tries++){const a=rnd()*6.28,d=60+rnd()*250,x=Math.cos(a)*d,z=Math.sin(a)*d,r=6+rnd()*12;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r+22))continue;const ig=island(x,z,r);isles.push({x,z,r,top:ig.userData.top,R:ig.userData.R,sy:ig.userData.sy,mats:ig.userData.mats,palms:ig.userData.palms});k++;}
+const col0=col.map(c=>c.r>3?{x:c.x,z:c.z,r:c.r/ISK}:c);/* place islands where they were before they grew */
+for(let k=0,tries=0;k<13&&tries<500;tries++){const a=rnd()*6.28,d=60+rnd()*250,x=Math.cos(a)*d,z=Math.sin(a)*d,r0=6+rnd()*12,r=r0*ISK;if(col0.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r0+22))continue;col0.push({x,z,r:r0*1.08});const ig=island(x,z,r);isles.push({x,z,r,top:ig.userData.top,R:ig.userData.R,sy:ig.userData.sy,mats:ig.userData.mats,palms:ig.userData.palms});k++;}
 // harbour in the middle (fuel only)
 const dock=new THREE.Group();dock.position.set(7,0,2);scene.add(dock);
 add(dock,box(3.4,.35,18,M(0xb98652)),0,1.1,0);
