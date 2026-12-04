@@ -366,7 +366,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.03-9';
+const BUILD='2026.12.03-10';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -735,7 +735,7 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
   if(NET.known.has(p.id)&&d.n)NET.known.set(p.id,String(d.n).slice(0,12));
   if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12),clamp(d.c|0,0,7),d.o===undefined?-1:clamp(d.o|0,0,3)))return;
   Object.assign(p,{tx:clamp(+d.x||0,-400,400),tz:clamp(+d.z||0,-400,400),th:+d.h||0,v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,walk:!!d.f});
-  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-400,400),twz:clamp(+d.pz||0,-400,400),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10)});
+  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-400,400),twz:clamp(+d.pz||0,-400,400),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw});
   if(!p.placed){p.x=p.tx;p.z=p.tz;p.h=p.th;p.placed=true;}});
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState(),ids=new Set(Object.keys(st));
@@ -765,7 +765,7 @@ $('#mpLeave').onclick=()=>{leaveWorld();tip('Back to your own ocean',2);};
 function spray(noz,fx,fz,v,n){noz.getWorldPosition(tmp);for(let k=0;k<n;k++){const p=drops[di++%drops.length];p.on=true;p.m.visible=true;p.m.position.copy(tmp);p.vx=fx*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vz=fz*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vy=9+Math.random()*2.5;}}
 function netTick(dt,t){
  if(NET.ch&&S.mode==='drive'){NET.sendT-=dt;NET.idle-=dt;if(NET.sendT<=0){NET.sendT=.15;
-  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0};if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1)});const k=JSON.stringify(d);
+  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0};if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1),sw:W.swim?1:0});const k=JSON.stringify(d);
   if(Math.abs(S.v)>.05||S.spray||k!==NET.last||NET.idle<=0){NET.ch.send({type:'broadcast',event:'p',payload:d});NET.last=k;NET.idle=2;}}}
  let repaint=false;
  for(const p of NET.peers.values()){if(!p.model)continue;const vis=t-p.seen<6;if(vis!==p.root.visible||p.repaint){repaint=true;p.repaint=false;}p.root.visible=vis;if(!vis){if(p.tagS)p.tagS.visible=false;if(p.wk)p.wk.visible=false;continue;}
@@ -779,7 +779,7 @@ function netTick(dt,t){
   if(p.w&&ud.nozzle)spray(ud.nozzle,fx,fz,Math.max(0,p.v),2);
   if(p.walk&&p.twx!==undefined){if(!p.wk){p.wk=walkerModel(p.color);scene.add(p.wk);p.wx=p.twx;p.wz=p.twz;p.wy=p.twy;p.wh=p.twh;}p.wk.visible=true;
    p.wx+=(p.twx-p.wx)*k;p.wz+=(p.twz-p.wz)*k;p.wy+=(p.twy-p.wy)*k;p.wh+=Math.atan2(Math.sin(p.twh-p.wh),Math.cos(p.twh-p.wh))*k;p.wph=(p.wph||0)+dt*p.wm*2.4;
-   p.wk.position.set(p.wx,p.wy,p.wz);p.wk.rotation.y=p.wh;animWalker(p.wk,p.wph,p.wm?Math.min(1,p.wm/4):0);}else if(p.wk)p.wk.visible=false;
+   p.wk.position.set(p.wx,p.wy,p.wz);p.wk.rotation.y=p.wh;poseWalker(p.wk,p.sw,p.wm>.3,dt);if(p.sw)animSwim(p.wk,p.wph+(p.wm>.3?0:S.t*3),p.wm>.3);else animWalker(p.wk,p.wph,p.wm?Math.min(1,p.wm/4):0);}else if(p.wk)p.wk.visible=false;
   if(ud.driver)ud.driver.visible=!p.walk;
   if(p.tagS){const tw=p.walk&&p.wk,tx2=tw?p.wx:p.x,tz2=tw?p.wz:p.z;p.tagS.visible=true;p.tagS.position.set(tx2,tw?p.wy+2.7:waveH(p.x,p.z,t)+p.b.len*.35+4,tz2);
    if((p.tagT=(p.tagT||0)-dt)<=0){p.tagT=.5;const[vx,vz]=viewPos();setTag(p.tagS,`${p.name||'Captain'} · ${Math.round(Math.hypot(tx2-vx,tz2-vz))} m`);}}
@@ -871,7 +871,7 @@ function walkerModel(colHex){const g=new THREE.Group(),vest=STD(colHex,.7),legs=
   const ap=add(g,new THREE.Group(),sd*.31,1.44,0);add(ap,new THREE.Mesh(new THREE.CylinderGeometry(.065,.055,.62,8),vest),0,-.3,0);add(ap,new THREE.Mesh(new THREE.SphereGeometry(.075,8,6),MAT.skin),0,-.64,0);arms.push(ap);}
  add(g,new THREE.Mesh(new THREE.CylinderGeometry(.23,.25,.68,12),vest),0,1.2,0);add(g,new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),MAT.skin),0,1.74,0);
  add(g,new THREE.Mesh(new THREE.SphereGeometry(.21,14,8,0,Math.PI*2,0,Math.PI/2),vest),0,1.78,0);add(g,box(.3,.03,.2,vest),0,1.78,-.2);
- g.userData={legs,arms,vest};return g;}
+ g.rotation.order='YXZ';g.userData={legs,arms,vest};return g;}
 function animWalker(m,ph,amt){const{legs,arms}=m.userData,s=Math.sin(ph);legs[0].rotation.x=s*.7*amt;legs[1].rotation.x=-s*.7*amt;arms[0].rotation.x=-s*.6*amt;arms[1].rotation.x=s*.6*amt;}
 const me=walkerModel(PCOL[NET.color]);me.visible=false;scene.add(me);window.__meV=me.userData.vest;
 function houseLocal(h,x,z){const dx=x-h.x,dz=z-h.z,c=Math.cos(h.ang),sn=Math.sin(h.ang);return[dx*c-dz*sn,dx*sn+dz*c];}
@@ -889,10 +889,10 @@ function nearShore(){let best=null,bd=1e9;
  return bd<S.b.rad+5.5?best:null;}
 function setDriver(v){const d=models[S.b.id].userData.driver;if(d)d.visible=v;}
 function getOut(){const sh=nearShore();if(!sh)return;if(sh.I&&FIRE.on&&FIRE.isle===sh.I){tip('Too hot! Put the fire out first',2.5);return;}
- Object.assign(W,{on:true,x:sh.x,z:sh.z,vy:3.5,ground:false,spd:0});const g=groundAt(W.x,W.z);W.y=(g?g.y:1)+.6;W.h=Math.atan2(-(sh.x-S.x),-(sh.z-S.z));W.camYaw=W.h;
+ Object.assign(W,{on:true,x:sh.x,z:sh.z,vy:3.5,ground:false,spd:0,swim:false,dive:0});const g=groundAt(W.x,W.z);W.y=(g?g.y:1)+.6;W.h=Math.atan2(-(sh.x-S.x),-(sh.z-S.z));W.camYaw=W.h;
  S.v=0;setSiren(false);S.spray=false;me.visible=true;setDriver(false);document.body.classList.add('walking');$('#outBtn').classList.add('hide');
  tip(sh.I&&sh.I.home?(sh.I.slot===mySlot()?'Home! Your house door is open':`${homes[sh.I.slot].name} Island`):'Explore the island!',2.5);}
-function getIn(){if(W.inHouse){W.inHouse.roof.visible=true;W.inHouse=null;}hemi.intensity=S.night?.25:.75;W.on=false;me.visible=false;setDriver(true);document.body.classList.remove('walking');$('#inBtn').classList.add('hide');snapCam();}
+function getIn(){if(W.inHouse){W.inHouse.roof.visible=true;W.inHouse=null;}if(W.swim)splash(W.x,W.z,false);W.swim=false;W.dive=0;me.rotation.x=0;swimRing.visible=false;$('#jump').textContent='Jump';hemi.intensity=S.night?.25:.75;W.on=false;me.visible=false;setDriver(true);document.body.classList.remove('walking');$('#inBtn').classList.add('hide');snapCam();}
 const J={x:0,y:0,jump:false,id:null},joy=$('#joy'),knob=$('#knob');
 function jmove(e){const r=joy.getBoundingClientRect(),R=r.width/2,dx=e.clientX-r.left-R,dy=e.clientY-r.top-R,l=Math.hypot(dx,dy)||1,k=Math.min(1,l/(R*.7));J.x=dx/l*k;J.y=dy/l*k;knob.style.transform=`translate(${J.x*R*.55}px,${J.y*R*.55}px)`;}
 joy.addEventListener('pointerdown',e=>{e.preventDefault();J.id=e.pointerId;try{joy.setPointerCapture(e.pointerId);}catch(_){}jmove(e);});
@@ -900,24 +900,48 @@ joy.addEventListener('pointermove',e=>{if(e.pointerId===J.id)jmove(e);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>joy.addEventListener(t,e=>{if(e.pointerId===J.id){J.id=null;J.x=J.y=0;knob.style.transform='';}}));
 $('#jump').addEventListener('pointerdown',e=>{e.preventDefault();J.jump=true;});
 $('#outBtn').onclick=getOut;$('#inBtn').onclick=getIn;
+function splash(x,z,big){for(let i=0;i<(big?7:3);i++){const a=Math.random()*6.28,r=Math.random()*(big?1.2:.5);spawnWake(x+Math.cos(a)*r,z+Math.sin(a)*r,big?.9:.5,{rate:1.3,grow:2.6,op:.8});}
+ if(AC){const tt=AC.currentTime;waterG.gain.cancelScheduledValues(tt);waterG.gain.setValueAtTime(big?.22:.1,tt);waterG.gain.setTargetAtTime(0,tt+.05,big?.18:.08);}}
+const swimRing=new THREE.Mesh(new THREE.RingGeometry(.9,1.35,28),new THREE.MeshBasicMaterial({color:0xfff2a0,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+swimRing.rotation.x=-Math.PI/2;swimRing.visible=false;scene.add(swimRing);
+function animSwim(m,ph,moving){const{legs,arms}=m.userData;if(moving){arms[0].rotation.x=-(ph%6.2832);arms[1].rotation.x=-((ph+Math.PI)%6.2832);legs[0].rotation.x=Math.sin(ph*3)*.35;legs[1].rotation.x=-Math.sin(ph*3)*.35;}
+ else{arms[0].rotation.x=-1.4+Math.sin(ph)*.5;arms[1].rotation.x=-1.4-Math.sin(ph)*.5;arms[0].rotation.z=.5;arms[1].rotation.z=-.5;legs[0].rotation.x=Math.sin(ph*1.5)*.3;legs[1].rotation.x=-Math.sin(ph*1.5)*.3;}
+ if(moving){arms[0].rotation.z=arms[1].rotation.z=0;}}
+function poseWalker(m,swim,moving,dt){const tx=swim&&moving?-1.3:0;m.rotation.x+=(tx-m.rotation.x)*Math.min(1,dt*6);if(!swim){m.userData.arms[0].rotation.z=m.userData.arms[1].rotation.z=0;}}
 function walkStep(dt,t){const K=S.keys;let jx=J.x,jy=J.y;if(K.arrowup||K.w)jy=-1;if(K.arrowdown||K.s)jy=1;if(K.arrowleft||K.a)jx=-1;if(K.arrowright||K.d)jx=1;
  const mag=Math.min(1,Math.hypot(jx,jy)),moving=mag>.12,cy=W.camYaw,fx=-Math.sin(cy),fz=-Math.cos(cy),rx=Math.cos(cy),rz=-Math.sin(cy);
- if(moving){let mx=-fx*jy+rx*jx,mz=-fz*jy+rz*jx;const l=Math.hypot(mx,mz)||1;mx/=l;mz/=l;const sp=(mag>.85||K.shift?6.5:3.8)*Math.max(.35,mag);
-  const th=Math.atan2(-mx,-mz);W.h+=Math.atan2(Math.sin(th-W.h),Math.cos(th-W.h))*Math.min(1,dt*10);
-  let why=null;const tryMove=(nx,nz)=>{const g=groundAt(nx,nz);if(!g){why='sea';return false;}const b=blockedAt(nx,nz,.35);if(b){why=b;return false;}if(W.ground&&g.y-W.y>.8){why='step';return false;}W.x=nx;W.z=nz;return true;};
-  const nx=W.x+mx*sp*dt,nz=W.z+mz*sp*dt;if(!tryMove(nx,nz)&&!tryMove(nx,W.z)&&!tryMove(W.x,nz)&&S.tipT<=0){if(why==='sea')tip('That is the sea! Go back to your boat to sail there',1.8);}
-  W.spd=sp;W.ph+=dt*sp*2.4;}else W.spd=0;
- if(J.jump&&W.ground){W.vy=6.2;W.ground=false;tone([520,700],'sine',.15,.04,3000);}J.jump=false;
- const g=groundAt(W.x,W.z),gy=g?g.y:.9;W.vy-=18*dt;W.y+=W.vy*dt;if(W.y<=gy){W.y=gy;W.vy=0;W.ground=true;}
+ if(moving){let mx=-fx*jy+rx*jx,mz=-fz*jy+rz*jx;const l=Math.hypot(mx,mz)||1;mx/=l;mz/=l;const sp=(W.swim?2.6:(mag>.85||K.shift?6.5:3.8))*Math.max(.35,mag);
+  const th=Math.atan2(-mx,-mz);W.h+=Math.atan2(Math.sin(th-W.h),Math.cos(th-W.h))*Math.min(1,dt*(W.swim?5:10));
+  let why=null;const tryMove=(nx,nz)=>{const g=groundAt(nx,nz);
+   if(g){const b=blockedAt(nx,nz,.35);if(b){why=b;return false;}if(W.swim){if(g.y-waveH(nx,nz,t)>1.5){why='high';return false;}}else if(W.ground&&g.y-W.y>.8){why='step';return false;}}
+   else if(Math.hypot(nx,nz)>318){why='edge';return false;}
+   W.x=nx;W.z=nz;return true;};
+  const nx=W.x+mx*sp*dt,nz=W.z+mz*sp*dt;if(!tryMove(nx,nz)&&!tryMove(nx,W.z)&&!tryMove(W.x,nz)&&S.tipT<=0){if(why==='edge')tip('Too far! Swim back',1.8);else if(why==='high')tip('Too high to climb here. Swim to a beach',1.8);}
+  W.spd=sp;W.ph+=dt*sp*2.4;}else{W.spd=0;if(W.swim)W.ph+=dt*3;}
+ const g=groundAt(W.x,W.z),wy=waveH(W.x,W.z,t);
+ if(g){if(W.swim){W.swim=false;W.dive=0;W.y=Math.max(W.y,g.y-.3);W.vy=0;splash(W.x,W.z,false);$('#jump').textContent='Jump';if(S.tipT<=0)tip('Back on land!',1.5);}
+  if(J.jump&&W.ground){W.vy=6.2;W.ground=false;tone([520,700],'sine',.15,.04,3000);}
+  W.vy-=18*dt;W.y+=W.vy*dt;if(W.y<=g.y){W.y=g.y;W.vy=0;W.ground=true;}}
+ else{if(!W.swim){W.vy-=18*dt;W.y+=W.vy*dt;W.ground=false;if(W.y<=wy-.4){W.swim=true;W.vy=0;W.dive=0;splash(W.x,W.z,true);$('#jump').textContent='Dive';if(!S.swamOnce){S.swamOnce=true;tip('Swimming! Swim to your boat or to an island',3);}}}
+  if(W.swim){if(J.jump&&!(W.dive>0)){W.dive=1;W.diveUp=false;splash(W.x,W.z,true);}
+   if(W.dive>0){W.dive-=dt/1.2;if(W.dive<.2&&!W.diveUp){W.diveUp=true;splash(W.x,W.z,false);}}
+   const target=wy-(W.spd?.35:1.35)-(W.dive>0?1.9*Math.sin(Math.PI*(1-W.dive)):0);W.y+=(target-W.y)*Math.min(1,dt*6);
+   if((W.ripT=(W.ripT||0)-dt)<=0){W.ripT=W.spd?.22:.8;spawnWake(W.x-Math.sin(W.h)*.6,W.z-Math.cos(W.h)*.6,W.spd?.45:.7,{rate:1,grow:2.2,op:.5});}
+   const push=(bx,bz,r)=>{const dx=W.x-bx,dz=W.z-bz,d=Math.hypot(dx,dz)||1;if(d<r){W.x=bx+dx/d*r;W.z=bz+dz/d*r;}};
+   push(S.x,S.z,S.b.rad*.85+.5);for(const p of NET.peers.values())if(p.root.visible&&p.b)push(p.x,p.z,p.b.rad+.9);}}
+ J.jump=false;
  const inH=g&&g.h?g.h:null;if(inH!==W.inHouse){if(W.inHouse)W.inHouse.roof.visible=true;W.inHouse=inH;if(inH){inH.roof.visible=false;const ow=[...NET.peers.values()].find(p=>p.slot===inH.slot&&p.root.visible);tip(inH.slot===mySlot()?'Welcome home!':ow?`Visiting ${ow.name||'a friend'}'s house`:`Visiting ${inH.name} Island house`,1.8);}}
- me.position.set(W.x,W.y,W.z);me.rotation.y=W.h;animWalker(me,W.ph,W.spd?Math.min(1,W.spd/4):0);if(!W.ground){me.userData.legs[0].rotation.x=.55;me.userData.legs[1].rotation.x=-.35;}
+ me.position.set(W.x,W.y,W.z);me.rotation.y=W.h;poseWalker(me,W.swim,!!W.spd,dt);
+ if(W.swim)animSwim(me,W.ph,!!W.spd);else{animWalker(me,W.ph,W.spd?Math.min(1,W.spd/4):0);if(!W.ground){me.userData.legs[0].rotation.x=.55;me.userData.legs[1].rotation.x=-.35;}}
+ swimRing.visible=W.swim&&S.night;if(swimRing.visible){swimRing.position.set(W.x,wy+.05,W.z);const sc=1+Math.sin(t*3)*.08;swimRing.scale.set(sc,sc,1);}
  if(moving)W.camYaw+=Math.atan2(Math.sin(W.h-W.camYaw),Math.cos(W.h-W.camYaw))*Math.min(1,dt*1.8);
- const back=W.inHouse?3:6.5,up=W.inHouse?7.5:3.2;tmp.set(W.x+Math.sin(W.camYaw)*back,W.y+up,W.z+Math.cos(W.camYaw)*back);camPos.lerp(tmp,1-Math.exp(-dt*5));camera.position.copy(camPos);camera.lookAt(W.x,W.y+1.1,W.z);
+ const back=W.inHouse?3:W.swim?6:6.5,up=W.inHouse?7.5:W.swim?3.6:3.2,ly=W.swim?Math.max(W.y+1,wy+.6):W.y+1.1;
+ tmp.set(W.x+Math.sin(W.camYaw)*back,Math.max(ly+up-1.1,wy+1.6),W.z+Math.cos(W.camYaw)*back);camPos.lerp(tmp,1-Math.exp(-dt*5));camera.position.copy(camPos);camera.lookAt(W.x,ly,W.z);
  if(Math.abs(camera.fov-60)>.1){camera.fov=60;camera.updateProjectionMatrix();}
  hemi.intensity=S.night?(W.inHouse?.8:.25):.75;
  boatRoot.position.set(S.x,waveH(S.x,S.z,t),S.z);
  $('#inBtn').classList.toggle('hide',Math.hypot(W.x-S.x,W.z-S.z)>S.b.rad+4.5);drawMap();
- if(AC){engG.gain.setTargetAtTime(0,AC.currentTime,.2);waterG.gain.setTargetAtTime(0,AC.currentTime,.1);}}
+ if(AC)engG.gain.setTargetAtTime(0,AC.currentTime,.2);}
 
 /* who's here: players list, finder arrow, big map */
 function viewPos(){return W.on?[W.x,W.z]:[S.x,S.z];}
@@ -926,7 +950,7 @@ function isleName(x,z){for(const h of homes)if(Math.hypot(x-h.x,z-h.z)<h.r*1.4)r
 function renderPlayers(){const L=$('#plist');if(!NET.world||S.mode!=='drive'){L.classList.add('hide');return;}L.classList.remove('hide');
  const[vx,vz]=viewPos(),VH=viewYaw(),ch=Math.cos(VH),sh=Math.sin(VH);
  const rows=[...NET.peers.values()].filter(p=>p.root.visible&&p.b).map(p=>{const[x,z]=peerPos(p),dx=x-vx,dz=z-vz,d=Math.round(Math.hypot(dx,dz)),sx=dx*ch-dz*sh,sy=dx*sh+dz*ch,ang=Math.round(Math.atan2(sx,-sy)*180/Math.PI);
-  return `<button type="button" class="pr${S.focus&&S.focus.id===p.id?' on':''}" data-id="${esc(p.id)}"><i style="background:${hex(p.color)}"></i><span class="pn">${esc(p.name||'Captain')}</span><span class="ps">${esc(p.walk?'Walking on '+isleName(x,z):p.b.name)}</span><span class="pd"><svg viewBox="0 0 24 24" style="transform:rotate(${ang}deg)"><path d="M12 2l7 18-7-4-7 4z"/></svg>${d} m</span></button>`;});
+  return `<button type="button" class="pr${S.focus&&S.focus.id===p.id?' on':''}" data-id="${esc(p.id)}"><i style="background:${hex(p.color)}"></i><span class="pn">${esc(p.name||'Captain')}</span><span class="ps">${esc(p.walk?(p.sw?'Swimming':'Walking on '+isleName(x,z)):p.b.name)}</span><span class="pd"><svg viewBox="0 0 24 24" style="transform:rotate(${ang}deg)"><path d="M12 2l7 18-7-4-7 4z"/></svg>${d} m</span></button>`;});
  const waiting=Math.max(0,(NET.ch?Object.keys(NET.ch.presenceState()).length:1)-1-rows.length);
  L.innerHTML=rows.join('')+(waiting?`<div class="pw">${waiting} more getting ready...</div>`:'')+(!rows.length&&!waiting?'<div class="pw">Nobody else here yet</div>':'');}
 $('#plist').onclick=e=>{const r=e.target.closest('.pr');if(!r)return;const id=r.dataset.id;S.focus=S.focus&&S.focus.id===id?null:{id,until:S.t+8};renderPlayers();};
@@ -950,7 +974,7 @@ function drawBig(){const c=bx,N=bm.width,k=N/2/335,u=N/560,P=(x,z)=>[N/2+x*k,N/2
  if(FIRE.on){const[x,y]=P(FIRE.isle.x,FIRE.isle.z);c.fillStyle='#ff5a1f';c.beginPath();c.arc(x,y,(11+Math.sin(S.t*8)*2)*u,0,7);c.fill();c.fillStyle='#ffc400';c.beginPath();c.moveTo(x,y-7*u);c.quadraticCurveTo(x+6*u,y,x+4*u,y+4*u);c.quadraticCurveTo(x,y+8*u,x-4*u,y+4*u);c.quadraticCurveTo(x-6*u,y,x,y-7*u);c.fill();lbl(c,'Fire!',x,y+13*u,u,'#ffd0b0');}
  if(W.on){const[x,y]=P(S.x,S.z);c.fillStyle=hex(PCOL[NET.color]);c.strokeStyle='#fff';c.lineWidth=2*u;c.beginPath();c.ellipse(x,y,7*u,4*u,-S.h,0,7);c.fill();c.stroke();lbl(c,'Your boat',x,y+7*u,u);}
  for(const p of NET.peers.values()){if(!p.root.visible||!p.b)continue;const[x,y]=P(...peerPos(p)),f=S.focus&&S.focus.id===p.id;if(f){c.strokeStyle='#ffc93c';c.lineWidth=4*u;c.beginPath();c.arc(x,y,(15+Math.sin(S.t*8)*3)*u,0,7);c.stroke();}
-  c.fillStyle=hex(p.color);c.beginPath();c.arc(x,y,9*u,0,7);c.fill();c.lineWidth=3*u;c.strokeStyle='#fff';c.stroke();lbl(c,`${p.name||'Captain'}${p.walk?' (walking)':''}`,x,y+11*u,u);}
+  c.fillStyle=hex(p.color);c.beginPath();c.arc(x,y,9*u,0,7);c.fill();c.lineWidth=3*u;c.strokeStyle='#fff';c.stroke();lbl(c,`${p.name||'Captain'}${p.walk?(p.sw?' (swimming)':' (walking)'):''}`,x,y+11*u,u);}
  const[mx2,mz2]=viewPos(),[x,y]=P(mx2,mz2);c.save();c.translate(x,y);c.rotate(-viewYaw());c.fillStyle=hex(PCOL[NET.color]);c.strokeStyle='#fff';c.lineWidth=3*u;c.beginPath();c.moveTo(0,-14*u);c.lineTo(10*u,11*u);c.lineTo(0,6*u);c.lineTo(-10*u,11*u);c.closePath();c.fill();c.stroke();c.restore();lbl(c,'You',x,y+13*u,u);}
 
 /* minimap: turns with the boat, so up is always where you're heading */
