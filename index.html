@@ -140,6 +140,14 @@ body.walking #acts{bottom:calc(36px + var(--sb) + clamp(92px,20vmin,130px))}
 .cont svg{width:26px;height:26px;flex:none}.cont b{font:22px 'Lilita One',system-ui;flex:none}.cont span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hpm .hb.taken i{background:#e8eef5;box-shadow:none}.hpm .hb.taken{opacity:.85}
 @media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.solo{min-height:96px;grid-template-columns:auto 1fr;justify-items:start;column-gap:12px}.solo svg{grid-row:span 2;width:56px;height:56px}}
+#padL,#padR{display:none;bottom:calc(18px + var(--sb));width:clamp(112px,26vmin,170px);height:clamp(112px,26vmin,170px);border-radius:30px;background:#b9773b;color:#fff;font:clamp(17px,3.6vmin,22px)/1.05 'Lilita One',system-ui;box-shadow:0 8px 0 rgba(0,0,0,.35);place-items:center;align-content:center;gap:4px;text-align:center;touch-action:none;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 8px,transparent 8px 18px)}
+#padL{left:calc(18px + var(--sl))}#padR{right:calc(18px + var(--sr))}
+#padL svg,#padR svg{width:44%;height:auto}
+#padL.on,#padR.on{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+body.canoe:not(.walking) #padL,body.canoe:not(.walking) #padR{display:grid}
+body.canoe #wheel,body.canoe #pedals,body.canoe #fuel{display:none!important}
+body:not(.canoe) #padB,body.walking #padB{display:none!important}
+body.canoe:not(.walking) #acts{bottom:calc(36px + var(--sb) + clamp(112px,26vmin,170px))}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px;width:100%;max-width:1100px}
 .card{background:#fff;border-radius:22px;padding:10px 10px 14px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .08s}
 .card:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
@@ -201,7 +209,7 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
  .hint{display:none}.sheet{gap:8px 16px;padding:12px 16px 14px;width:min(760px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.sh,#mpMsg{grid-column:1/-1}.sheet h2{font-size:22px}.sheet input{padding:8px 12px}.big{min-height:46px}
  #wList{max-height:calc(100vh - 210px)}
  #plist{top:calc(62px + var(--st))}.ps{display:none}.pr{min-height:34px;font-size:13px}.sw{width:40px;height:40px}
- #cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ #cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.st span:first-child{width:auto;min-width:0;font-size:11px;margin-right:2px}.pip{width:7px;height:7px}.st{gap:2px;font-size:11px}
  .card{padding:6px 6px 10px;border-radius:18px}
  .nm{font-size:18px;margin:6px 2px 2px}
  .st{font-size:12px;gap:4px;margin:2px}.st span:first-child{width:52px}.pip{width:10px;height:10px}
@@ -327,8 +335,11 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
     <button id="chgBoat" class="rb go hide"><svg viewBox="0 0 24 24"><path d="M2 14h20l-3 5H5z" fill="#0d2236"/><path d="M6 13V8h8l3 5" fill="none" stroke="#0d2236" stroke-width="2" stroke-linejoin="round"/></svg><span>Change boat</span></button>
     <button id="lightsBtn" class="rb hide"><svg viewBox="0 0 24 24"><path d="M3 8h6l6-4v16l-6-4H3z" fill="#ffc93c" stroke="#0d2236" stroke-width="1.6" stroke-linejoin="round" transform="matrix(-1 0 0 1 24 0)"/><path d="M2 7l-0 0M4 12H1M4 7.5L1.5 6M4 16.5l-2.5 1.5" stroke="#0d2236" stroke-width="2" stroke-linecap="round"/></svg><span>Lights</span></button>
     <button id="special" class="rb hide"></button>
+    <button id="padB" class="rb"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/></svg><span>Back</span></button>
     <button id="hornBtn" class="rb"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l7 5V5L6 10z" fill="#0d2236"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#0d2236" stroke-width="2" stroke-linecap="round"/></svg><span>Horn</span></button>
   </div>
+  <button id="padL" class="pad"><svg viewBox="0 0 24 24"><path d="M19 3 6 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="5" cy="17.5" rx="3.6" ry="2" transform="rotate(-45 5 17.5)" fill="#fff"/><path d="M14 20H5" stroke="#ffe0b8" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/></svg>Paddle<br>left</button>
+  <button id="padR" class="pad"><svg viewBox="0 0 24 24"><path d="M5 3l13 13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="19" cy="17.5" rx="3.6" ry="2" transform="rotate(45 19 17.5)" fill="#fff"/><path d="M10 20h9" stroke="#ffe0b8" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2"/></svg>Paddle<br>right</button>
   <div id="pedals">
     <button id="brake" class="pedal">Brake</button>
     <button id="gas" class="pedal">Gas</button>
@@ -346,13 +357,15 @@ const SVG={
 speed:`<path d="M30 62H178L192 54Q170 88 120 90L34 90Z" fill="#fff" stroke="#0d2236" stroke-width="3" stroke-linejoin="round"/><path d="M32 70H184L178 77H33Z" fill="#ff5a4e"/><rect x="16" y="50" width="16" height="32" rx="4" fill="#333"/><rect x="88" y="44" width="15" height="18" rx="5" fill="#ff8a1f"/><circle cx="96" cy="37" r="8" fill="#f2c29b"/><path d="M88 35a8 8 0 0 1 16 0z" fill="#ff5a4e"/><path d="M112 62L128 42H135L124 62Z" fill="#9fd8ff" stroke="#0d2236" stroke-width="2.5" stroke-linejoin="round"/>`,
 police:`<path d="M20 56H182L196 50Q174 92 120 94L24 94Z" fill="#fff" stroke="#0d2236" stroke-width="3" stroke-linejoin="round"/><path d="M22 74H187Q172 92 120 94L24 94Z" fill="#13306b"/><rect x="58" y="24" width="74" height="32" rx="4" fill="#fff" stroke="#0d2236" stroke-width="3"/><rect x="64" y="30" width="62" height="12" rx="2" fill="#1b2a40"/><rect x="76" y="14" width="18" height="10" rx="2" fill="#ff2b2b"/><rect x="96" y="14" width="18" height="10" rx="2" fill="#2b6bff"/><text x="146" y="69" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="13" fill="#13306b">POLICE</text>`,
 jet:`<path d="M58 70H150L170 60Q150 94 110 94L62 94Z" fill="#ffc93c" stroke="#0d2236" stroke-width="3" stroke-linejoin="round"/><path d="M122 70L132 50L150 54L162 66Z" fill="#14b8a6" stroke="#0d2236" stroke-width="2.5" stroke-linejoin="round"/><rect x="76" y="60" width="46" height="9" rx="4" fill="#1d1d1d"/><path d="M108 44L134 46" stroke="#f2c29b" stroke-width="6" stroke-linecap="round"/><path d="M132 48L128 38" stroke="#333" stroke-width="4" stroke-linecap="round"/><rect x="94" y="36" width="16" height="25" rx="6" fill="#ff5a4e"/><circle cx="102" cy="27" r="8" fill="#f2c29b"/><path d="M94 26a8 8 0 0 1 16 0z" fill="#fff" stroke="#0d2236" stroke-width="1.5"/>`,
+canoe:`<path d="M18 66Q100 98 182 66Q178 84 156 90H44Q22 84 18 66Z" fill="#b9773b" stroke="#0d2236" stroke-width="3" stroke-linejoin="round"/><path d="M22 68Q100 92 178 68" fill="none" stroke="#7a4a22" stroke-width="3"/><rect x="91" y="46" width="18" height="24" rx="6" fill="#ff5a4e"/><circle cx="100" cy="37" r="8" fill="#f2c29b"/><path d="M92 35a8 8 0 0 1 16 0z" fill="#2f6bff"/><path d="M56 34L146 80" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/><ellipse cx="52" cy="32" rx="9" ry="5" transform="rotate(27 52 32)" fill="#e2b77a" stroke="#7a4a22" stroke-width="2"/><ellipse cx="150" cy="82" rx="9" ry="5" transform="rotate(27 150 82)" fill="#e2b77a" stroke="#7a4a22" stroke-width="2"/>`,
 fire:`<path d="M14 58H178L196 50Q172 94 118 96L18 96Z" fill="#d62828" stroke="#0d2236" stroke-width="3" stroke-linejoin="round"/><path d="M16 66H186L183 71H16Z" fill="#fff"/><rect x="30" y="24" width="66" height="34" rx="4" fill="#fff" stroke="#0d2236" stroke-width="3"/><rect x="36" y="30" width="54" height="12" rx="2" fill="#1b2a40"/><rect x="27" y="19" width="72" height="7" rx="2" fill="#d62828"/><rect x="58" y="10" width="11" height="9" rx="2" fill="#ffc93c"/><rect x="128" y="44" width="14" height="14" rx="3" fill="#777"/><path d="M136 48L156 34" stroke="#d4a017" stroke-width="7" stroke-linecap="round"/><path d="M160 31Q182 6 198 40" fill="none" stroke="#7cc8ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/><text x="66" y="86" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#fff">FIRE</text>`};
 const BOATS=[
  {id:'speed',name:'Speed boat',tag:'Super fast!',max:34,acc:13,turn:1.5,sp:5,tp:3,len:6.4,w:2.3,rad:1.7,cam:[11,4.2],horn:[233,294],pitch:1},
  {id:'police',name:'Police boat',tag:'Lights and siren',max:27,acc:10,turn:1.35,sp:4,tp:3,len:7.2,w:2.7,rad:2,cam:[13,5],horn:[262,330],pitch:.85,special:'siren'},
  {id:'jet',name:'Jet ski',tag:'Quick little turns',max:25,acc:16,turn:2.6,sp:3,tp:5,len:3.2,w:1.2,rad:1.1,cam:[7.5,3],horn:[440,554],pitch:1.6},
- {id:'fire',name:'Fire boat',tag:'Emergency water cannon',max:18,acc:6,turn:1.0,sp:2,tp:2,len:8.4,w:3,rad:2.4,cam:[15,6.2],horn:[147,185],pitch:.65,special:'water'}];
-const BURN={speed:.8,police:.7,jet:.6,fire:.9};BOATS.forEach(b=>{b.burn=BURN[b.id];b.fuel=100;});
+ {id:'fire',name:'Fire boat',tag:'Emergency water cannon',max:18,acc:6,turn:1.0,sp:2,tp:2,len:8.4,w:3,rad:2.4,cam:[15,6.2],horn:[147,185],pitch:.65,special:'water'},
+ {id:'canoe',name:'Canoe',tag:'Paddle power, no engine',max:9,acc:0,turn:0,sp:1,tp:5,len:4.8,w:1.05,rad:1.3,cam:[8.5,3.4],horn:[523,659],pitch:0,paddle:true}];
+const BURN={speed:.8,police:.7,jet:.6,fire:.9,canoe:0};BOATS.forEach(b=>{b.burn=BURN[b.id];b.fuel=100;});
 const pips=(n,c)=>Array.from({length:5},(_,i)=>`<i class="pip${i<n?' on':''}"></i>`).join('');
 $('#cards').innerHTML=BOATS.map((b,i)=>`<button class="card" data-i="${i}"><div class="pic"><svg viewBox="0 0 200 120">${SVG[b.id]}${WAVE}</svg></div><div class="nm">${b.name}</div><p class="tag">${b.tag}</p><div class="st"><span>Speed</span>${pips(b.sp)}</div><div class="st t"><span>Turning</span>${pips(b.tp)}</div></button>`).join('');
 
@@ -366,7 +379,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.03-10';
+const BUILD='2026.12.03-11';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -585,6 +598,19 @@ jet(b){const g=new THREE.Group(),hm=STD(0xffffff,.28,0,{side:THREE.DoubleSide});
  const seat=add(g,new THREE.Mesh(new THREE.SphereGeometry(.3,16,10),MAT.black),0,.5,.5);seat.scale.set(.85,.45,2.3);
  add(g,box(.12,.42,.12,MAT.gray),0,.76,-.25);const hb=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.9,8),MAT.black),0,.97,-.2);hb.rotation.z=Math.PI/2;
  const rider=add(g,new THREE.Group(),0,.5,.38);person(rider,0,0,0,0xff3b30,0xffffff,true);g.userData.rider=rider;g.userData.driver=rider;navLights(g,b,.4);return g;},
+canoe(b){const g=new THREE.Group(),wood=STD(0xb9773b,.55,0,{side:THREE.DoubleSide}),dark=STD(0x7a4a22,.6),N=26,L=4.8,B=1.05,D=.42,pts=[];
+ for(let i=0;i<=N;i++){const u=i/N,z=L/2-u*L,e=Math.abs(u-.5)*2,hb=Math.max(.004,B/2*Math.sqrt(Math.max(0,1-Math.pow(e,2.3)))),keel=-D*(1-Math.pow(e,3))-.04,top=.26+Math.pow(e,4)*.5;
+  pts.push({z,sec:[[0,keel],[hb*.55,keel*.88],[hb*.88,keel*.5],[hb*.98,keel*.12+top*.4],[hb,top]]});}
+ const P=[],I=[],row=9;pts.forEach(({z,sec})=>{for(let j=4;j>=1;j--)P.push(-sec[j][0],sec[j][1],z);for(let j=0;j<=4;j++)P.push(sec[j][0],sec[j][1],z);});
+ for(let i=0;i<N;i++)for(let j=0;j<row-1;j++){const a=i*row+j,bb=a+1,c=a+row,d=c+1;I.push(a,c,bb,bb,c,d);}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setIndex(I);geo.computeVertexNormals();add(g,new THREE.Mesh(geo,wood));
+ const R=pts.map(q=>new THREE.Vector3(q.sec[4][0]*1.02,q.sec[4][1],q.z)),Lf=pts.slice().reverse().map(q=>new THREE.Vector3(-q.sec[4][0]*1.02,q.sec[4][1],q.z));
+ add(g,new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(R.concat(Lf.slice(1)),true),110,.045,6,true),dark));
+ for(const z of[-1.1,0,1.2])add(g,box(B*.92,.05,.16,dark),0,.2,z);for(const z of[-1.6,.9])add(g,box(B*.8,.05,.3,dark),0,.0,z);
+ const pr=person(g,0,-.2,.9,0xff5a4e,0x2f6bff);
+ const pad=add(g,new THREE.Group(),0,.98,.62);add(pad,new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.4,8),dark),0,0,0).rotation.z=Math.PI/2;
+ for(const sd of[-1,1]){const bl=add(pad,new THREE.Mesh(new THREE.SphereGeometry(.2,12,8),STD(0xe2b77a,.6)),sd*1.25,0,0);bl.scale.set(1.5,.18,.75);}
+ g.userData.paddle=pad;g.userData.driver=pr;navLights(g,b,.32);return g;},
 fire(b){const g=new THREE.Group(),red=STD(0xc8201e,.3,0,{side:THREE.DoubleSide}),wht=STD(0xf4f4f2,.5);
  boatHull(g,{L:8.6,B:3.1,D:.85,sheer:.7,bowRise:.5,dead:.38,hullM:red,stripeM:STD(0xffffff,.4),stripeR:.12});
  const roofY=cabin(g,{w:2.4,zr:2.9,zf:.1,h:1.75,y:.66,body:wht,roof:STD(0xc8201e,.35)});
@@ -734,7 +760,7 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
  ch.on('broadcast',{event:'p'},({payload:d})=>{if(!d||typeof d.i!=='string'||d.i===NET.me||NET.ch!==ch)return;const p=peer(d.i.slice(0,12));
   if(NET.known.has(p.id)&&d.n)NET.known.set(p.id,String(d.n).slice(0,12));
   if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12),clamp(d.c|0,0,7),d.o===undefined?-1:clamp(d.o|0,0,3)))return;
-  Object.assign(p,{tx:clamp(+d.x||0,-400,400),tz:clamp(+d.z||0,-400,400),th:+d.h||0,v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,walk:!!d.f});
+  Object.assign(p,{tx:clamp(+d.x||0,-400,400),tz:clamp(+d.z||0,-400,400),th:+d.h||0,pd:clamp(d.pd|0,-1,1),v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,walk:!!d.f});
   if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-400,400),twz:clamp(+d.pz||0,-400,400),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw});
   if(!p.placed){p.x=p.tx;p.z=p.tz;p.h=p.th;p.placed=true;}});
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
@@ -765,7 +791,7 @@ $('#mpLeave').onclick=()=>{leaveWorld();tip('Back to your own ocean',2);};
 function spray(noz,fx,fz,v,n){noz.getWorldPosition(tmp);for(let k=0;k<n;k++){const p=drops[di++%drops.length];p.on=true;p.m.visible=true;p.m.position.copy(tmp);p.vx=fx*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vz=fz*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vy=9+Math.random()*2.5;}}
 function netTick(dt,t){
  if(NET.ch&&S.mode==='drive'){NET.sendT-=dt;NET.idle-=dt;if(NET.sendT<=0){NET.sendT=.15;
-  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0};if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1),sw:W.swim?1:0});const k=JSON.stringify(d);
+  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),v:+S.v.toFixed(2),s:S.siren?1:0,l:S.lights?1:0,w:S.spray?1:0};if(S.b.paddle&&S.pt>0)d.pd=S.pSide;if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1),sw:W.swim?1:0});const k=JSON.stringify(d);
   if(Math.abs(S.v)>.05||S.spray||k!==NET.last||NET.idle<=0){NET.ch.send({type:'broadcast',event:'p',payload:d});NET.last=k;NET.idle=2;}}}
  let repaint=false;
  for(const p of NET.peers.values()){if(!p.model)continue;const vis=t-p.seen<6;if(vis!==p.root.visible||p.repaint){repaint=true;p.repaint=false;}p.root.visible=vis;if(!vis){if(p.tagS)p.tagS.visible=false;if(p.wk)p.wk.visible=false;continue;}
@@ -775,6 +801,7 @@ function netTick(dt,t){
   if(ud.flash){if(p.b.id==='police')ud.flash.forEach(([m,c],i)=>m.material.emissive.setHex(p.s&&fl===i?c:0));else ud.flash.forEach(([m,c])=>m.material.emissive.setHex(Math.floor(t*3)%2?c:0x220000));}
   ud.nav.forEach(([m,c],i)=>m.material.emissive.setHex(p.l||(S.night&&i<2)?c:0));
   if(ud.props)ud.props.forEach(pr=>pr.rotation.z+=p.v*dt*3);
+  if(ud.paddle){ud.paddle.visible=!p.walk;ud.paddle.rotation.z+=((p.pd?p.pd*.5*Math.max(0,Math.sin(t*10)):0)-ud.paddle.rotation.z)*Math.min(1,dt*10);}
   if(Math.abs(p.v)>1.5&&Math.random()<dt*14){const sx=p.x-fx*p.b.len*.5,sz=p.z-fz*p.b.len*.5,sp=Math.abs(p.v)*.12;spawnWake(sx-fz*p.b.w*.3,sz+fx*p.b.w*.3,p.b.w*.3,{vx:-fz*sp,vz:fx*sp});spawnWake(sx+fz*p.b.w*.3,sz-fx*p.b.w*.3,p.b.w*.3,{vx:fz*sp,vz:-fx*sp});}
   if(p.w&&ud.nozzle)spray(ud.nozzle,fx,fz,Math.max(0,p.v),2);
   if(p.walk&&p.twx!==undefined){if(!p.wk){p.wk=walkerModel(p.color);scene.add(p.wk);p.wx=p.twx;p.wz=p.twz;p.wy=p.twy;p.wh=p.twh;}p.wk.visible=true;
@@ -820,7 +847,7 @@ function drive(){S.mode='drive';WZ.on=false;clearInterval(NET.listT);NET.listT=n
 function cardTap(i){if(WZ.on){pick(i,true);return;}if(S.started&&!S.unlock&&BOATS[i]!==S.b){S.wantHome=true;const s=$('#sub');s.textContent=`Drive to your home dock first (${myHome().name} Island)`;s.classList.remove('nudge');void s.offsetWidth;s.classList.add('nudge');return;}
  pick(i);}
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>cardTap(+c.dataset.i));
-function pick(i,wiz){initAudio();if(W.on)getIn();const first=!S.started||!!wiz;S.b=BOATS[i];BOATS.forEach(b=>models[b.id].visible=b.id===S.b.id);boatRoot.visible=true;S.v=0;setSiren(false);S.spray=false;
+function pick(i,wiz){initAudio();if(W.on)getIn();const first=!S.started||!!wiz;S.b=BOATS[i];document.body.classList.toggle('canoe',!!S.b.paddle);BOATS.forEach(b=>models[b.id].visible=b.id===S.b.id);boatRoot.visible=true;S.v=0;setSiren(false);S.spray=false;
  const sp=$('#special');sp.classList.toggle('hide',!S.b.special);sp.classList.remove('on');sp.innerHTML=S.b.special?ICON[S.b.special]:'';
  head.position.set(0,models[S.b.id].userData.lightY,-S.b.len/2+.3);headT.position.set(0,-1.5,-S.b.len/2-25);
  if(first){S.started=true;goHome();paintHomes();}else snapCam();if(soloSlot<0){soloSlot=mySlot();store.set('homeSlot',soloSlot);}
@@ -887,7 +914,7 @@ function nearShore(){let best=null,bd=1e9;
  for(const I of isles){const dx=S.x-I.x,dz=S.z-I.z,d=Math.hypot(dx,dz)||1,rr=I.r*.92-.9,px=I.x+dx/d*rr,pz=I.z+dz/d*rr,dist=d-rr;if(dist<bd&&!blockedAt(px,pz,.4)){bd=dist;best={x:px,z:pz,I};}}
  for(const D of walkDocks){const dx=S.x-D.cx,dz=S.z-D.cz,lz=clamp(dx*D.ux+dz*D.uz,-D.half+1,D.half-1),lx=clamp(-dx*D.uz+dz*D.ux,-1,1),px=D.cx+D.ux*lz-D.uz*lx,pz=D.cz+D.uz*lz+D.ux*lx,dist=Math.hypot(S.x-px,S.z-pz);if(dist<bd){bd=dist;best={x:px,z:pz,D};}}
  return bd<S.b.rad+5.5?best:null;}
-function setDriver(v){const d=models[S.b.id].userData.driver;if(d)d.visible=v;}
+function setDriver(v){const u=models[S.b.id].userData;if(u.driver)u.driver.visible=v;if(u.paddle)u.paddle.visible=v;}
 function getOut(){const sh=nearShore();if(!sh)return;if(sh.I&&FIRE.on&&FIRE.isle===sh.I){tip('Too hot! Put the fire out first',2.5);return;}
  Object.assign(W,{on:true,x:sh.x,z:sh.z,vy:3.5,ground:false,spd:0,swim:false,dive:0});const g=groundAt(W.x,W.z);W.y=(g?g.y:1)+.6;W.h=Math.atan2(-(sh.x-S.x),-(sh.z-S.z));W.camYaw=W.h;
  S.v=0;setSiren(false);S.spray=false;me.visible=true;setDriver(false);document.body.classList.add('walking');$('#outBtn').classList.add('hide');
@@ -999,20 +1026,35 @@ function drawMap(){const c=mx,k=(MR-6)/RANGE,VY=viewYaw(),ch=Math.cos(VY),sh=Mat
  c.fillStyle=hex(PCOL[NET.color]);c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(MR,MR-14);c.lineTo(MR+10,MR+11);c.lineTo(MR,MR+6);c.lineTo(MR-10,MR+11);c.closePath();c.fill();c.stroke();
  c.lineWidth=7;c.strokeStyle='#fff';c.beginPath();c.arc(MR,MR,MR-4,0,7);c.stroke();}
 
+/* canoe: every tap is one paddle stroke; left side pushes the bow right, right side pushes it left */
+Object.assign(S,{pt:0,pSide:0,pBack:false,pThr:0,pYaw:0,tapQ:null,lastSide:-1,padL:false,padR:false,padB:false});
+function paddleTick(dt){const K=S.keys,wL=S.padL||K.arrowleft||K.a,wR=S.padR||K.arrowright||K.d,wB=S.padB||K.arrowdown||K.s;
+ if(S.pt>0)S.pt-=dt;
+ if(S.pt<=0){S.pt=0;let st=null;if(S.tapQ){st=S.tapQ;S.tapQ=null;}else if(wB)st={side:-S.lastSide,back:true};else if(wL&&wR)st={side:-S.lastSide,back:false};else if(wL)st={side:1,back:false};else if(wR)st={side:-1,back:false};
+  if(st){S.pSide=st.side;S.pBack=st.back;S.lastSide=st.side;S.pt=.6;S.pSplash=false;}else S.pSide=0;}
+ const on=S.pt>0,ph=on?1-S.pt/.6:0,pw=on?Math.sin(ph*Math.PI):0;
+ S.pThr=on?(S.pBack?-4.5:7.5)*pw:0;S.pYaw=on?(S.pBack?-.4:1)*S.pSide*.85*pw:0;
+ const pad=models.canoe.userData.paddle;pad.rotation.z+=((on?S.pSide*.55*pw:0)-pad.rotation.z)*Math.min(1,dt*12);pad.rotation.y=on?S.pSide*(S.pBack?.5-ph:ph-.5)*.9:0;
+ if(on&&!S.pSplash&&ph>.2){S.pSplash=true;const fx=-Math.sin(S.h),fz=-Math.cos(S.h),rx=-fz,rz=fx,sx=S.x-rx*S.pSide*1.15+fx*.4,sz=S.z-rz*S.pSide*1.15+fz*.4;spawnWake(sx,sz,.5,{rate:1.4,grow:2.4,op:.75});spawnWake(sx-fx*.6,sz-fz*.6,.4,{rate:1.2,grow:2,op:.6});
+  if(AC){const tt=AC.currentTime;waterG.gain.cancelScheduledValues(tt);waterG.gain.setValueAtTime(.07,tt);waterG.gain.setTargetAtTime(0,tt+.04,.09);}}}
+function padBtn(id,key,mk){const el=$(id),on=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}S[key]=true;if(!S.tapQ)S.tapQ=mk();el.classList.add('on');},off=()=>{S[key]=false;el.classList.remove('on');};
+ el.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,off));el.addEventListener('contextmenu',e=>e.preventDefault());}
+padBtn('#padL','padL',()=>({side:1,back:false}));padBtn('#padR','padR',()=>({side:-1,back:false}));padBtn('#padB','padB',()=>({side:-S.lastSide,back:true}));
+
 /* loop */
 let last=performance.now();const perf={t:0,n:0,done:store.get('quality')!==''};
 function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;const t=S.t,b=S.b,K=S.keys;
  if(S.mode==='drive'&&W.on)walkStep(dt,t);
  else if(S.mode==='drive'){
   if(!perf.done&&!document.hidden){perf.t+=raw;if(perf.t>2)perf.n++;if(perf.t>8){const fps=perf.n/(perf.t-2);if(fps<36&&HQ)setQuality(false);store.set('quality',HQ?'high':'low');perf.done=true;}}
-  const gas=S.gasP||K.arrowup||K.w,brake=S.brakeP||K.arrowdown||K.s,kl=K.arrowleft||K.a,kr=K.arrowright||K.d;
+  const PD=!!b.paddle,gas=!PD&&(S.gasP||K.arrowup||K.w),brake=!PD&&(S.brakeP||K.arrowdown||K.s),kl=!PD&&(K.arrowleft||K.a),kr=!PD&&(K.arrowright||K.d);if(PD)paddleTick(dt);
   if(S.b.special==='water')S.spray=spb.classList.contains('on')||K[' '];
   if(kl||kr)S.wheelA=clamp(S.wheelA+(kr?300:-300)*dt,-150,150);else if(wp===null)S.wheelA*=Math.exp(-dt*5);
   wimg.style.transform=`rotate(${S.wheelA}deg)`;
-  const steer=clamp(S.wheelA/120,-1,1),empty=b.fuel<=0,vmax=empty?5:b.max;
-  let a=0;if(gas)a=b.acc*(empty?.4:1);if(brake)a=S.v>.5?-b.acc*1.6:-b.acc*.6;
-  S.v+=a*dt;S.v-=S.v*(gas||brake?.15:.55)*dt;S.v=clamp(S.v,-b.max*.35,b.max);if(S.v>vmax)S.v-=(S.v-vmax)*Math.min(1,dt*1.5);if(!gas&&!brake&&Math.abs(S.v)<.25)S.v=0;
-  const pf=b.fuel;b.fuel=Math.max(0,b.fuel-(gas?b.burn*(.5+.5*Math.abs(S.v)/b.max):.02)*dt);
+  const steer=PD?0:clamp(S.wheelA/120,-1,1),empty=!PD&&b.fuel<=0,vmax=empty?5:b.max;
+  let a=0;if(PD)a=S.pThr;if(gas)a=b.acc*(empty?.4:1);if(brake)a=S.v>.5?-b.acc*1.6:-b.acc*.6;
+  S.v+=a*dt;S.v-=S.v*(gas||brake?.15:PD?.35:.55)*dt;S.v=clamp(S.v,-b.max*.35,b.max);if(S.v>vmax)S.v-=(S.v-vmax)*Math.min(1,dt*1.5);if(!gas&&!brake&&!(PD&&S.pt>0)&&Math.abs(S.v)<.25)S.v=0;
+  const pf=b.fuel;b.fuel=PD?100:Math.max(0,b.fuel-(gas?b.burn*(.5+.5*Math.abs(S.v)/b.max):.02)*dt);
   let zone=null;for(const z of zones)if(Math.hypot(S.x-z.x,S.z-z.z)<(z.r||10.5)){zone=z;break;}
   const mine=zone&&zone.kind==='home'&&zone.slot===mySlot(),atHome=!!mine&&Math.abs(S.v)<3;
   if(atHome)S.wantHome=false;if(atHome!==S.atHome){S.atHome=atHome;$('#chgBoat').classList.toggle('hide',!atHome);if(atHome)tip('Home! Tap Change boat to switch',2.5);}
@@ -1023,20 +1065,20 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   if(pf>25&&b.fuel<=25)tip('Low fuel! Find a yellow fuel dock or go home',3.5);
   if(pf>0&&b.fuel<=0){tip('Out of fuel! Drive slow to a fuel dock',4);tone([196,147],'triangle',.6,.1,1200);}
   $('#fuelFill').style.width=b.fuel+'%';$('#fuelFill').style.background=b.fuel>50?'#2fd06b':b.fuel>25?'#ffc93c':'';$('#fuel').classList.toggle('low',b.fuel<=25);
-  const f=clamp(Math.abs(S.v)/(b.max*.25),0,1);S.h-=steer*b.turn*f*Math.sign(S.v)*dt;
+  const f=clamp(Math.abs(S.v)/(b.max*.25),0,1);S.h-=steer*b.turn*f*Math.sign(S.v)*dt;if(PD)S.h-=S.pYaw*dt;
   let fx=-Math.sin(S.h),fz=-Math.cos(S.h);S.x+=fx*S.v*dt;S.z+=fz*S.v*dt;
   for(const c of col){const dx=S.x-c.x,dz=S.z-c.z,d=Math.hypot(dx,dz)||1,m=c.r+b.rad;if(d<m){S.x=c.x+dx/d*m;S.z=c.z+dz/d*m;if((fx*dx+fz*dz)*S.v<0){S.v=-S.v*.3;tone([70,90],'sine',.3,.2,400);}}}
   const D=Math.hypot(S.x,S.z);if(D>320){S.x*=320/D;S.z*=320/D;if((fx*S.x+fz*S.z)*S.v>0)S.v*=.5;if(S.tipT<=0)tip('Too far! Turn around');}
   const y=waveH(S.x,S.z,t),L=b.len*.4,rx=-fz,rz=fx,W=b.w*.5;
   const yf=waveH(S.x+fx*L,S.z+fz*L,t),yb=waveH(S.x-fx*L,S.z-fz*L,t),yr=waveH(S.x+rx*W,S.z+rz*W,t),yl=waveH(S.x-rx*W,S.z-rz*W,t);
-  const ratio=Math.abs(S.v)/b.max,plane=S.v>0?Math.sin(Math.min(1,ratio*1.6)*Math.PI)*.09+ratio*.04:0;
+  const ratio=Math.abs(S.v)/b.max,plane=S.v>0&&!PD?Math.sin(Math.min(1,ratio*1.6)*Math.PI)*.09+ratio*.04:0;
   S.pitch+=(Math.atan2(yf-yb,2*L)+plane+(gas&&S.v>0&&ratio<.5?.04:0)-S.pitch)*Math.min(1,dt*3.5);
-  S.roll+=(Math.atan2(yr-yl,2*W)-steer*f*(b.id==='jet'?.32:.2)*Math.sign(S.v)-S.roll)*Math.min(1,dt*3.5);
+  S.roll+=(Math.atan2(yr-yl,2*W)-steer*f*(b.id==='jet'?.32:.2)*Math.sign(S.v)+(PD&&S.pt>0&&!S.pBack?S.pSide*.07:0)-S.roll)*Math.min(1,dt*3.5);
   boatRoot.position.set(S.x,y+ratio*.08,S.z);boatRoot.rotation.y=S.h;tilt.rotation.x=S.pitch;tilt.rotation.z=S.roll;
   const ud=models[b.id].userData;if(ud.props)ud.props.forEach(pr=>pr.rotation.z+=S.v*dt*3);if(ud.rider)ud.rider.rotation.z=-steer*f*.3;
   wt+=dt;if(Math.abs(S.v)>1.5&&wt>.05){wt=0;const sx=S.x-fx*b.len*.5,sz=S.z-fz*b.len*.5,spd=Math.abs(S.v)*.13;
    spawnWake(sx+rx*b.w*.3,sz+rz*b.w*.3,b.w*.32,{vx:rx*spd,vz:rz*spd});spawnWake(sx-rx*b.w*.3,sz-rz*b.w*.3,b.w*.32,{vx:-rx*spd,vz:-rz*spd});
-   if(ratio>.35){const bx=S.x+fx*b.len*.3,bz=S.z+fz*b.len*.3;for(const sd of[1,-1])spawnWake(bx+rx*sd*b.w*.45,bz+rz*sd*b.w*.45,b.w*.18*(.6+ratio),{vx:rx*sd*spd*1.5,vz:rz*sd*spd*1.5,rate:1.6,grow:2.4,op:.7});}}
+   if(ratio>.35&&!PD){const bx=S.x+fx*b.len*.3,bz=S.z+fz*b.len*.3;for(const sd of[1,-1])spawnWake(bx+rx*sd*b.w*.45,bz+rz*sd*b.w*.45,b.w*.18*(.6+ratio),{vx:rx*sd*spd*1.5,vz:rz*sd*spd*1.5,rate:1.6,grow:2.4,op:.7});}}
   if(S.spray&&models.fire.userData.nozzle)spray(models.fire.userData.nozzle,fx,fz,Math.max(0,S.v),4);
   const fl=Math.floor(t*6)%2;
   if(ud.flash){if(b.id==='police')ud.flash.forEach(([m,c],i)=>m.material.emissive.setHex(S.siren&&(fl===i)?c:0x000000));else ud.flash.forEach(([m,c])=>m.material.emissive.setHex(Math.floor(t*3)%2?c:0x220000));}
@@ -1045,7 +1087,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   const cd=b.cam[0],ch=b.cam[1];tmp.set(S.x-fx*cd,y+ch,S.z-fz*cd);camPos.lerp(tmp,1-Math.exp(-dt*4));camera.position.copy(camPos);camera.lookAt(S.x+fx*4,y+1.2,S.z+fz*4);
   const fov=60+ratio*10;if(Math.abs(camera.fov-fov)>.1){camera.fov=fov;camera.updateProjectionMatrix();}
   $('#kn').textContent=Math.round(Math.abs(S.v)*1.2);drawMap();
-  if(AC){eng.frequency.setTargetAtTime(b.pitch*(45+ratio*110+(gas?14:0)),AC.currentTime,.1);engG.gain.setTargetAtTime(.05+ratio*.07+(gas?.03:0),AC.currentTime,.15);waterG.gain.setTargetAtTime(S.spray?.12:0,AC.currentTime,.08);}
+  if(AC){eng.frequency.setTargetAtTime(b.pitch*(45+ratio*110+(gas?14:0)),AC.currentTime,.1);engG.gain.setTargetAtTime(PD?0:.05+ratio*.07+(gas?.03:0),AC.currentTime,.15);waterG.gain.setTargetAtTime(S.spray?.12:0,AC.currentTime,.08);}
  }else{
   const a=t*.08,cx=S.started?S.x:0,cz=S.started?S.z:0;camera.position.set(cx+Math.sin(a)*30,12,cz+Math.cos(a)*30);camera.lookAt(cx,1.5,cz);
   if(AC){engG.gain.setTargetAtTime(0,AC.currentTime,.2);waterG.gain.setTargetAtTime(0,AC.currentTime,.1);}
