@@ -418,7 +418,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.12-2';
+const BUILD='2026.12.12-3';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -516,21 +516,22 @@ function dockAt(I,len,a){const d=Math.hypot(I.x,I.z)||1,ux=a!==undefined?Math.co
  for(let k=-len/2+2;k<=len/2-1;k+=4)col.push({x:cx+ux*k,z:cz+uz*k,r:2});walkDocks.push({cx,cz,ux,uz,half:len/2,in0:len/2+3});
  const px=-uz,pz=ux;return{g,cx,cz,ux,uz,spot:{x:cx+px*4.9+ux*len*.72,z:cz+pz*4.9+uz*len*.72,h:Math.atan2(-ux,-uz)}};}
 /* big central island + bridges: shared numbers */
-const CEN={x:0,z:0,r:52,y:1},BRIDGES=[],SOLIDS=[],GROVES=[];
+const WS=1.3,EDGE=416;/* world spread 30% (Dec 2026) */
+const CEN={x:0,z:0,r:60,y:1},BRIDGES=[],SOLIDS=[],GROVES=[];
 function segDist(px,pz,ax,az,bx,bz){const vx=bx-ax,vz=bz-az,l2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((px-ax)*vx+(pz-az)*vz)/l2));return Math.hypot(px-ax-vx*t,pz-az-vz*t);}
 function homeLand(x,z,r){const d=Math.hypot(x,z),ux=-x/d,uz=-z/d,px=-uz,pz=ux,c=Math.SQRT1_2,dx=ux*c-px*c,dz=uz*c-pz*c,bx=x+dx*r*.81,bz=z+dz*r*.81,bl=Math.hypot(bx,bz);
  return{dx,dz,bx,bz,ax:bx/bl*CEN.r*.86,az:bz/bl*CEN.r*.86,y1:.9};}
 function deckY(B,s){if(s<B.R)return B.y0+(B.H-B.y0)*(.5-.5*Math.cos(Math.PI*s/B.R));if(B.L-s<B.R)return B.y1+(B.H-B.y1)*(.5-.5*Math.cos(Math.PI*(B.L-s)/B.R));return B.H;}
 // lighthouse island
-const lh=island(34,-78,9*ISK);
+const LHX=34*WS,LHZ=-78*WS,lh=island(LHX,LHZ,9*ISK);
 [0,1,2,3].forEach(i=>add(lh,new THREE.Mesh(new THREE.CylinderGeometry(1.9-i*.25,2.1-i*.25,3,14),M(i%2?0xffffff:0xe8342a)),0,2.2+i*3,0));
 const lamp=add(lh,new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1.6,12),G(0xfff3b0,0x000000)),0,14.4,0);
 add(lh,new THREE.Mesh(new THREE.ConeGeometry(1.6,1.8,12),M(0xe8342a)),0,16.1,0);
 const beam=new THREE.Mesh(new THREE.ConeGeometry(4,40,16,1,true),new THREE.MeshBasicMaterial({color:0xfff3b0,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}));
 beam.geometry.translate(0,-20,0);beam.geometry.rotateZ(Math.PI/2);beam.visible=false;const beamPivot=add(lh,new THREE.Group(),0,14.4,0);beamPivot.add(beam);
-const isles=[{x:34,z:-78,r:9*ISK,lh:true,tower:true,R:lh.userData.R,sy:lh.userData.sy,top:lh.userData.top,palms:lh.userData.palms}];
+const isles=[{x:LHX,z:LHZ,r:9*ISK,lh:true,tower:true,R:lh.userData.R,sy:lh.userData.sy,top:lh.userData.top,palms:lh.userData.palms}];
 // home islands: one per player seat; you start here, refuel here, and only here can you change boats
-const HOME_POS=[[128,-128,'Sunny'],[-128,-128,'Coral'],[-128,128,'Turtle'],[128,128,'Shell']];
+const HP=Math.round(128*WS),HOME_POS=[[HP,-HP,'Sunny'],[-HP,-HP,'Coral'],[-HP,HP,'Turtle'],[HP,HP,'Shell']];
 const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK,land=homeLand(x,z,r),g=island(x,z,r,{flat:true,palms:3,avoid:(px,pz)=>segDist(px,pz,land.dx*4,land.dz*4,land.dx*r,land.dz*r)<3.4}),top=g.userData.top;
  const roofM=STD(0x8a8f98,.65),flagM=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.8,side:THREE.DoubleSide});
  const HW=7,HD=6,HH=3.4,hy0=top+.05,ang=Math.atan2(-x,-z),hs=add(g,new THREE.Group(),0,hy0,0);hs.rotation.y=ang;
@@ -561,24 +562,26 @@ const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK,land=homeLand(x,z,r)
  return{slot,name,x,z,r,roofM,flagM,flag,zone,spot:dk.spot,owner:null,roof,doorP,blanketM,bed,land,cols,HW,HD,ang,floorY:hy0+.1};});
 // other islands
 const col0=col.map(c=>c.r>3?{x:c.x,z:c.z,r:c.r/ISK}:c);/* place islands where they were before they grew */
-for(let k=0,tries=0;k<13&&tries<500;tries++){const a=rnd()*6.28,d=60+rnd()*250,x=Math.cos(a)*d,z=Math.sin(a)*d,r0=6+rnd()*12,r=r0*ISK;if(col0.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r0+22))continue;col0.push({x,z,r:r0*1.08});const ig=island(x,z,r);isles.push({x,z,r,g:ig,top:ig.userData.top,R:ig.userData.R,sy:ig.userData.sy,mats:ig.userData.mats,palms:ig.userData.palms});k++;}
+for(let k=0,tries=0;k<13&&tries<500;tries++){const a=rnd()*6.28,d=(60+rnd()*250)*WS,x=Math.cos(a)*d,z=Math.sin(a)*d,r0=6+rnd()*12,r=r0*ISK;if(col0.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+r0+22))continue;col0.push({x,z,r:r0*1.08});const ig=island(x,z,r);isles.push({x,z,r,g:ig,top:ig.userData.top,R:ig.userData.R,sy:ig.userData.sy,mats:ig.userData.mats,palms:ig.userData.palms});k++;}
 // big central island: roads, police / hospital / fire station, car fuel, boat fuel docks; bridges to every home and the lighthouse
 const zones=[],markers=[],CZONES=[];
 const LH=isles[0],LHL=(()=>{const d=Math.hypot(LH.x,LH.z),ux=-LH.x/d,uz=-LH.z/d,dd=LH.r*.6,bx=LH.x+ux*dd,bz=LH.z+uz*dd,bl=Math.hypot(bx,bz);return{bx,bz,ax:bx/bl*CEN.r*.86,az:bz/bl*CEN.r*.86,y1:.85+LH.sy*Math.sqrt(Math.max(0,LH.R*LH.R-dd*dd))};})();
 const LANDS=homes.map(h=>h.land).concat([LHL]);
+// islands close to the big island move out a little so there is open water around it
+for(const I of isles){if(I.lh||I.home)continue;const d=Math.hypot(I.x,I.z),want=CEN.r+I.r+26;if(d<want&&d>CEN.r*.5){const k=want/d,dx=I.x*(k-1),dz=I.z*(k-1),c0=col.find(c=>c.x===I.x&&c.z===I.z);I.x+=dx;I.z+=dz;I.g.position.x+=dx;I.g.position.z+=dz;if(c0){c0.x=I.x;c0.z=I.z;}I.palms=I.palms.map(([px,pz])=>[px+dx,pz+dz]);}}
 for(let i=isles.length-1;i>=0;i--){const I=isles[i];if(I.lh||I.home)continue;
- if(Math.hypot(I.x,I.z)<CEN.r+I.r+12||LANDS.some(L=>segDist(I.x,I.z,L.ax,L.az,L.bx,L.bz)<I.r+6)){scene.remove(I.g);const ci=col.findIndex(c=>c.x===I.x&&c.z===I.z);if(ci>=0)col.splice(ci,1);isles.splice(i,1);}}
+ if(Math.hypot(I.x,I.z)<CEN.r+I.r+12||isles.some(J=>J!==I&&Math.hypot(J.x-I.x,J.z-I.z)<J.r+I.r+12&&isles.indexOf(J)<i)||LANDS.some(L=>segDist(I.x,I.z,L.ax,L.az,L.bx,L.bz)<I.r+6)){scene.remove(I.g);const ci=col.findIndex(c=>c.x===I.x&&c.z===I.z);if(ci>=0)col.splice(ci,1);isles.splice(i,1);}}
 const asphM=STD(0x3a3e45,.92),lineM=STD(0xf4f4f0,.6),yelM=STD(0xffc93c,.6),concM=STD(0xc9c4b8,.85,0,{flatShading:true}),railM=STD(0xe8e4da,.6,0,{flatShading:true});
 const cg=new THREE.Group();scene.add(cg);const cMats={grass:M(GRASS),leaf:M(LEAF)};
 add(cg,new THREE.Mesh(new THREE.CylinderGeometry(CEN.r*.92,CEN.r*1.08,3,64),sandM),0,-.6,0);
 add(cg,new THREE.Mesh(new THREE.CylinderGeometry(CEN.r*.86,CEN.r*.88,.2,64),cMats.grass),0,.9,0);
 const ring=add(cg,new THREE.Mesh(new THREE.RingGeometry(30.5,37.5,72),asphM),0,1.012,0);ring.rotation.x=-Math.PI/2;
-for(const ax of[0,1]){const st=add(cg,box(7,.03,94,asphM),0,1.006+ax*.008,0);st.rotation.y=ax*Math.PI/2;
- for(let k=-44;k<=44;k+=4){if(Math.abs(k)<5||(Math.abs(k)>29&&Math.abs(k)<39))continue;const dsh=add(cg,box(.22,.03,2,lineM),ax?k:0,1.022,ax?0:k);dsh.rotation.y=ax*Math.PI/2;}}
+for(const ax of[0,1]){const st=add(cg,box(7,.03,CEN.r*1.8,asphM),0,1.006+ax*.008,0);st.rotation.y=ax*Math.PI/2;
+ for(let k=-52;k<=52;k+=4){if(Math.abs(k)<5||(Math.abs(k)>29&&Math.abs(k)<39))continue;const dsh=add(cg,box(.22,.03,2,lineM),ax?k:0,1.022,ax?0:k);dsh.rotation.y=ax*Math.PI/2;}}
 for(let i=0;i<40;i++){const a=i/40*Math.PI*2;if(Math.abs(Math.sin(2*a))<.12)continue;const dsh=add(cg,box(.22,.03,2,lineM),Math.cos(a)*34,1.02,Math.sin(a)*34);dsh.rotation.y=-a;}
 const cPalms=[];
 // ramps from the ring road to each bridge
-for(const L of LANDS){const a=Math.atan2(L.az,L.ax),ux=Math.cos(a),uz=Math.sin(a),sp=add(cg,box(6,.03,10,asphM),ux*40.5,1.016,uz*40.5);sp.rotation.y=Math.atan2(ux,uz);}
+for(const L of LANDS){const a=Math.atan2(L.az,L.ax),ux=Math.cos(a),uz=Math.sin(a),sp=add(cg,box(6,.03,CEN.r*.86-35.5,asphM),ux*(CEN.r*.86+36)/2,1.016,uz*(CEN.r*.86+36)/2);sp.rotation.y=Math.atan2(ux,uz);}
 function building(x,z,w,d,h,a,wallC,trimC,txt,bg,fg,kind){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotation.y=a;const wall=STD(wallC,.85),trim=STD(trimC,.6),win=STD(0x9fd3f0,.05,.4);
  add(g,box(w,h,d,wall),0,h/2,0);add(g,box(w+.5,.35,d+.5,trim),0,h+.17,0);add(g,box(w+.2,.5,d+.2,trim),0,.25,0);
  if(kind==='fire'){add(g,box(w*.62,h*.66,.12,STD(0xb9bec6,.5,.3)),0,h*.33,d/2+.02);for(let i=1;i<6;i++)add(g,box(w*.62,.05,.14,STD(0x8a9099,.5)),0,h*.66*i/6,d/2+.03);}
@@ -600,15 +603,15 @@ const DISP={police:{x:7.4,z:16,h:0},ambulance:{x:-7.4,z:16,h:0},firetruck:{x:-7.
  const l=label('FUEL','#ffc93c','#0d2236',4);l.rotation.y=-Math.PI/2;add(fg2,l,-5.15,4.3,0);const l2=label('FUEL','#ffc93c','#0d2236',4);l2.rotation.y=Math.PI/2;add(fg2,l2,5.15,4.3,0);
  CZONES.push({x:fx,z:fz,r:6.5,kind:'carfuel'});}
 // trees and the park groves (fires can start there; the fire truck puts them out)
-for(const a of[67.5,157.5,247.5,337.5,292.5]){const r=a===292.5?24:44,ar=a*Math.PI/180,x=Math.cos(ar)*r,z=Math.sin(ar)*r;palm(cg,x,CEN.y,z,cMats);cPalms.push([x,z]);}
-for(const a of[22.5,112.5,202.5]){const ar=a*Math.PI/180,x=Math.cos(ar)*43,z=Math.sin(ar)*43,mats={grass:STD(0x4fae47,.9),leaf:STD(0x3d9a3a,.8)};mats.g0=mats.grass.color.clone();mats.l0=mats.leaf.color.clone();
+for(const a of[67.5,157.5,247.5,337.5,292.5]){const r=a===292.5?24:CEN.r-9,ar=a*Math.PI/180,x=Math.cos(ar)*r,z=Math.sin(ar)*r;palm(cg,x,CEN.y,z,cMats);cPalms.push([x,z]);}
+for(const a of[22.5,112.5,202.5]){const ar=a*Math.PI/180,x=Math.cos(ar)*(CEN.r-12),z=Math.sin(ar)*(CEN.r-12),mats={grass:STD(0x4fae47,.9),leaf:STD(0x3d9a3a,.8)};mats.g0=mats.grass.color.clone();mats.l0=mats.leaf.color.clone();
  const pd=add(cg,new THREE.Mesh(new THREE.CylinderGeometry(5,5,.04,28),mats.grass),x,1.02,z);
  for(let i=0;i<3;i++){const ta=i*2.1+a,tx=x+Math.cos(ta)*2.4,tz=z+Math.sin(ta)*2.4;add(cg,new THREE.Mesh(new THREE.CylinderGeometry(.2,.3,2.2,8),trunkM),tx,CEN.y+1.1,tz);
   add(cg,new THREE.Mesh(new THREE.SphereGeometry(1.5,14,10),mats.leaf),tx,CEN.y+3,tz);add(cg,new THREE.Mesh(new THREE.SphereGeometry(1.1,12,8),mats.leaf),tx+.6,CEN.y+3.8,tz-.3);cPalms.push([tx,tz]);}
  GROVES.push({x,z,r:4.5,R:4.5,sy:.03,top:1.3,mats,land:true});}
 // a fountain in the middle of the crossroads
 add(cg,new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.8,.6,28),concM),0,1.3,0);const fw=add(cg,new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.1,28),STD(0x3aa0e0,.1,.2)),0,1.58,0);add(cg,new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,1.6,12),concM),0,2.2,0);SOLIDS.push({x:0,z:0,a:0,hw:2.6,hd:2.6});
-const CENI={x:0,z:0,r:CEN.r,R:0,sy:0,top:1.2,flatY:CEN.y,cen:true,palms:cPalms};isles.push(CENI);col.push({x:0,z:0,r:51});
+const CENI={x:0,z:0,r:CEN.r,R:0,sy:0,top:1.2,flatY:CEN.y,cen:true,palms:cPalms};isles.push(CENI);col.push({x:0,z:0,r:CEN.r-1});
 // bridges: raised in the middle so boats fit under, ramps at both ends
 const overWater=(x,z)=>Math.hypot(x,z)>CEN.r*.97&&!isles.some(I=>!I.cen&&Math.hypot(x-I.x,z-I.z)<I.r*1.02);
 function ribbon(B,off,hw,top,bot,mat,N,yf){const P=[],I=[];for(let i=0;i<=N;i++){const s=i/N*B.L,y=yf(s),cx=B.ax+B.ux*s,cz=B.az+B.uz*s,nx=-B.uz,nz=B.ux;for(const[o,yy]of[[off-hw,y+top],[off+hw,y+top],[off+hw,y+bot],[off-hw,y+bot]])P.push(cx+nx*o,yy,cz+nz*o);}
@@ -638,7 +641,7 @@ function fuelDock(I,a){const dk=dockAt(I,a!==undefined?14:11,a),g=dk.g;
 [0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>fuelDock(CENI,a));
 homes.forEach(h=>zones.push(h.zone));
 const buoys=[];
-for(let k=0,tries=0;k<26&&tries<500;tries++){const a=rnd()*6.28,d=20+rnd()*230,x=Math.cos(a)*d,z=Math.sin(a)*d;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+6))continue;
+for(let k=0,tries=0;k<26&&tries<500;tries++){const a=rnd()*6.28,d=(20+rnd()*230)*WS,x=Math.cos(a)*d,z=Math.sin(a)*d;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+6))continue;
  const red=k%2,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);add(g,new THREE.Mesh(new THREE.CylinderGeometry(.75,.9,1.8,10),M(red?0xe8342a:0x22a85a)),0,.3,0);add(g,new THREE.Mesh(new THREE.ConeGeometry(.75,1,10),M(red?0xe8342a:0x22a85a)),0,1.7,0);
  const tl=add(g,new THREE.Mesh(new THREE.SphereGeometry(.28,8,6),G(0xffffff)),0,2.3,0);glow.push([tl,red?0xff4040:0x40ff70]);
  buoys.push(g);col.push({x,z,r:1.2});k++;}
@@ -922,9 +925,9 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
  ch.on('broadcast',{event:'p'},({payload:d})=>{if(!d||typeof d.i!=='string'||d.i===NET.me||NET.ch!==ch)return;const p=peer(d.i.slice(0,12));
   if(NET.known.has(p.id)&&d.n)NET.known.set(p.id,String(d.n).slice(0,12));
   if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12),clamp(d.c|0,0,7),d.o===undefined?-1:clamp(d.o|0,0,3),String(d.lk||'')))return;
-  Object.assign(p,{tx:clamp(+d.x||0,-400,400),tz:clamp(+d.z||0,-400,400),th:+d.h||0,pd:clamp(d.pd|0,-1,1),v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,walk:!!d.f,cr:d.cr&&CARS.some(c=>c.id===d.cr)?String(d.cr):null,co:!!d.co,cs:!!d.cs,cw:!!d.cw});
-  if(d.cr)Object.assign(p,{tcx:clamp(+d.cx||0,-400,400),tcz:clamp(+d.cz||0,-400,400),tcy:clamp(+d.cy||0,-5,30),tch:+d.ch||0,cv:clamp(+d.cv||0,-30,30)});
-  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-400,400),twz:clamp(+d.pz||0,-400,400),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw,sl:!!d.sl});
+  Object.assign(p,{tx:clamp(+d.x||0,-560,560),tz:clamp(+d.z||0,-560,560),th:+d.h||0,pd:clamp(d.pd|0,-1,1),v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,walk:!!d.f,cr:d.cr&&CARS.some(c=>c.id===d.cr)?String(d.cr):null,co:!!d.co,cs:!!d.cs,cw:!!d.cw});
+  if(d.cr)Object.assign(p,{tcx:clamp(+d.cx||0,-560,560),tcz:clamp(+d.cz||0,-560,560),tcy:clamp(+d.cy||0,-5,30),tch:+d.ch||0,cv:clamp(+d.cv||0,-30,30)});
+  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-560,560),twz:clamp(+d.pz||0,-560,560),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw,sl:!!d.sl});
   if(!p.placed){p.x=p.tx;p.z=p.tz;p.h=p.th;p.placed=true;}});
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState(),ids=new Set(Object.keys(st));
@@ -988,7 +991,7 @@ function seatsTaken(){const out={};if(!NET.world)return out;const st=NET.ch?NET.
  for(const k in st){if(k===NET.me)continue;const v=(st[k]||[])[0]||{};if(v.o!==undefined&&v.o!==null&&v.o>=0&&v.o<4)out[v.o]={c:clamp(v.c|0,0,7),name:String(v.n||'').slice(0,12),k};}
  for(const p of NET.peers.values())if(p.root.visible&&p.slot>=0){for(const sl in out)if(out[sl].k===p.id&&+sl!==p.slot)delete out[sl];out[p.slot]={c:p.ci,name:p.name,k:p.id};}
  delete out[NET.slot];return out;}
-function renderHomeMap(el){const pc=v=>50+v/340*50,tk=seatsTaken(),cur=NET.world?NET.slot:soloSlot;
+function renderHomeMap(el){const pc=v=>50+v/(EDGE+20)*50,tk=seatsTaken(),cur=NET.world?NET.slot:soloSlot;
  el.innerHTML=isles.filter(I=>!I.home&&!I.cen).map(I=>`<span class="dot${I.lh?' lh':''}" style="left:${pc(I.x)}%;top:${pc(I.z)}%"></span>`).join('')+`<span class="dot cen" style="left:50%;top:50%"></span>`+
   homes.map(h=>{const t=tk[h.slot],sel=!t&&h.slot===cur;return `<button type="button" class="hb${sel?' sel':''}${t?' taken':''}" data-s="${h.slot}" ${t?'aria-disabled="true"':''} style="left:${pc(h.x)}%;top:${pc(h.z)}%"><i>${HOUSE(t?hex(PCOL[t.c]):sel?hex(PCOL[NET.color]):'#0d2236')}</i>${t?esc((t.name||'Someone')+"'s"):h.name}</button>`;}).join('');}
 async function chooseHome(slot,el,msgEl,after){const t=seatsTaken()[slot];if(t){msgEl.textContent=`${t.name||'Someone'} lives on ${homes[slot].name} Island. Pick another one`;return;}
@@ -1150,7 +1153,7 @@ function walkStep(dt,t){if(W.sleep){sleepStep(dt,t);return;}me.scale.set(1,1,1);
   const th=Math.atan2(-mx,-mz);W.h+=Math.atan2(Math.sin(th-W.h),Math.cos(th-W.h))*Math.min(1,dt*(W.swim?5:10));
   let why=null;const tryMove=(nx,nz)=>{const g=groundAt(nx,nz,W.y);
    if(g){const b=blockedAt(nx,nz,.35);if(b){why=b;return false;}if(W.swim){if(g.y-waveH(nx,nz,t)>1.5){why='high';return false;}}else if(W.ground&&g.y-W.y>.8){why='step';return false;}}
-   else if(Math.hypot(nx,nz)>318){why='edge';return false;}
+   else if(Math.hypot(nx,nz)>EDGE-2){why='edge';return false;}
    W.x=nx;W.z=nz;return true;};
   const nx=W.x+mx*sp*dt,nz=W.z+mz*sp*dt;if(!tryMove(nx,nz)&&!tryMove(nx,W.z)&&!tryMove(W.x,nz)&&S.tipT<=0){if(why==='edge')tip('Too far! Swim back',1.8);else if(why==='high')tip('Too high to climb here. Swim to a beach',1.8);}
   W.spd=sp;W.ph+=dt*sp*2.4;}else{W.spd=0;if(W.swim)W.ph+=dt*3;}
@@ -1255,7 +1258,7 @@ function carStep(dt,t){const d=CAR.d,K=S.keys,ud=carModels[d.id].userData;
  if(AC){eng.frequency.setTargetAtTime(d.pitch*(40+ratio*90+(gas?12:0)),AC.currentTime,.1);engG.gain.setTargetAtTime(.04+ratio*.06+(gas?.02:0),AC.currentTime,.15);waterG.gain.setTargetAtTime(S.spray?.12:0,AC.currentTime,.08);}}
 function viewPos(){return CAR.on?[CAR.x,CAR.z]:W.on?[W.x,W.z]:[S.x,S.z];}
 const viewYaw=()=>CAR.on?CAR.h:W.on?W.camYaw:S.h,peerPos=p=>p.co&&p.cm?[p.cx,p.cz]:p.walk&&p.wk?[p.wx,p.wz]:[p.x,p.z];
-function isleName(x,z){if(Math.hypot(x,z)<CEN.r)return 'the Big Island';for(const B of BRIDGES){const dx=x-B.ax,dz=z-B.az,s2=dx*B.ux+dz*B.uz;if(s2>0&&s2<B.L&&Math.abs(-dx*B.uz+dz*B.ux)<4)return 'a bridge';}for(const h of homes)if(Math.hypot(x-h.x,z-h.z)<h.r*1.4)return `${h.name} Island`;if(Math.hypot(x-34,z+78)<14)return 'Lighthouse Island';return 'an island';}
+function isleName(x,z){if(Math.hypot(x,z)<CEN.r)return 'the Big Island';for(const B of BRIDGES){const dx=x-B.ax,dz=z-B.az,s2=dx*B.ux+dz*B.uz;if(s2>0&&s2<B.L&&Math.abs(-dx*B.uz+dz*B.ux)<4)return 'a bridge';}for(const h of homes)if(Math.hypot(x-h.x,z-h.z)<h.r*1.4)return `${h.name} Island`;if(Math.hypot(x-LHX,z-LHZ)<14)return 'Lighthouse Island';return 'an island';}
 function renderPlayers(){const L=$('#plist');if(!NET.world||S.mode!=='drive'){L.classList.add('hide');return;}L.classList.remove('hide');
  const[vx,vz]=viewPos(),VH=viewYaw(),ch=Math.cos(VH),sh=Math.sin(VH);
  const rows=[...NET.peers.values()].filter(p=>p.root.visible&&p.b).map(p=>{const[x,z]=peerPos(p),dx=x-vx,dz=z-vz,d=Math.round(Math.hypot(dx,dz)),sx=dx*ch-dz*sh,sy=dx*sh+dz*ch,ang=Math.round(Math.atan2(sx,-sy)*180/Math.PI);
@@ -1273,9 +1276,9 @@ function sizeBig(){const sz=Math.max(200,Math.min(innerWidth-24,innerHeight-80,7
 $('#map').onclick=()=>{bigOn=true;sizeBig();$('#big').classList.remove('hide');};$('#bigClose').onclick=()=>{bigOn=false;$('#big').classList.add('hide');};$('#big').onclick=e=>{if(e.target.id==='big'){bigOn=false;$('#big').classList.add('hide');}};
 addEventListener('resize',()=>{if(bigOn)sizeBig();});
 function lbl(c,txt,x,y,u,col){c.font=`800 ${13*u}px Nunito,Arial,sans-serif`;c.textAlign='center';c.textBaseline='top';c.lineWidth=4*u;c.strokeStyle='rgba(0,0,0,.55)';c.strokeText(txt,x,y);c.fillStyle=col||'#fff';c.fillText(txt,x,y);}
-function drawBig(){const c=bx,N=bm.width,k=N/2/335,u=N/560,P=(x,z)=>[N/2+x*k,N/2+z*k];
+function drawBig(){const c=bx,N=bm.width,k=N/2/(EDGE+15),u=N/560,P=(x,z)=>[N/2+x*k,N/2+z*k];
  c.clearRect(0,0,N,N);c.fillStyle=S.night?'#0e2f5e':'#2a8fe0';c.beginPath();c.arc(N/2,N/2,N/2,0,7);c.fill();
- c.setLineDash([8*u,8*u]);c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=2*u;c.beginPath();c.arc(N/2,N/2,320*k,0,7);c.stroke();c.setLineDash([]);
+ c.setLineDash([8*u,8*u]);c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=2*u;c.beginPath();c.arc(N/2,N/2,EDGE*k,0,7);c.stroke();c.setLineDash([]);
  for(const I of isles){const[x,y]=P(I.x,I.z),r=Math.max(4*u,I.r*k);c.fillStyle='#f3d98b';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle=I.lh?'#e8342a':(FIRE.on&&I===FIRE.isle)||FIRE.regrow.some(g=>g.I===I&&g.b>.3)?'#3a3430':'#4fb84d';c.beginPath();c.arc(x,y,r*.72,0,7);c.fill();}
  c.strokeStyle='#d8cfbd';c.lineWidth=Math.max(3*u,6.4*k);c.lineCap='round';for(const B of BRIDGES){const[x1,y1]=P(B.ax,B.az),[x2,y2]=P(B.ax+B.ux*B.L,B.az+B.uz*B.L);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
  for(const z of zones)if(z.kind==='fuel'){const[x,y]=P(z.x,z.z);c.fillStyle='#ffc93c';c.beginPath();c.arc(x,y,8*u,0,7);c.fill();c.lineWidth=2*u;c.strokeStyle='#0d2236';c.stroke();c.fillStyle='#0d2236';c.fillRect(x-3*u,y-4*u,4*u,8*u);}
@@ -1289,14 +1292,14 @@ function drawBig(){const c=bx,N=bm.width,k=N/2/335,u=N/560,P=(x,z)=>[N/2+x*k,N/2
  const[mx2,mz2]=viewPos(),[x,y]=P(mx2,mz2);c.save();c.translate(x,y);c.rotate(-viewYaw());c.fillStyle=hex(PCOL[NET.color]);c.strokeStyle='#fff';c.lineWidth=3*u;c.beginPath();c.moveTo(0,-14*u);c.lineTo(10*u,11*u);c.lineTo(0,6*u);c.lineTo(-10*u,11*u);c.closePath();c.fill();c.stroke();c.restore();lbl(c,'You',x,y+13*u,u);}
 
 /* minimap: turns with the boat, so up is always where you're heading */
-const mc=$('#map'),mx=mc.getContext('2d'),MR=170,RANGE=150;
+const mc=$('#map'),mx=mc.getContext('2d'),MR=170,RANGE=185;
 function house(c,x,y,r,fill,ring){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=3;c.strokeStyle=ring;c.stroke();const s=r/15;c.fillStyle='#fff';c.beginPath();c.moveTo(x-8*s,y);c.lineTo(x,y-8*s);c.lineTo(x+8*s,y);c.lineTo(x+6*s,y);c.lineTo(x+6*s,y+7*s);c.lineTo(x-6*s,y+7*s);c.lineTo(x-6*s,y);c.closePath();c.fill();}
 function drawMap(){const c=mx,k=(MR-6)/RANGE,VY=viewYaw(),ch=Math.cos(VY),sh=Math.sin(VY),[VX,VZ]=viewPos();
  const P=(x,z)=>{const dx=x-VX,dz=z-VZ;return[MR+(dx*ch-dz*sh)*k,MR+(dx*sh+dz*ch)*k];};
  const edge=([x,y],m)=>{const dx=x-MR,dy=y-MR,d=Math.hypot(dx,dy),lim=MR-m;return d>lim?[MR+dx/d*lim,MR+dy/d*lim]:[x,y];};
  const inside=([x,y])=>Math.hypot(x-MR,y-MR)<MR-14;
  c.clearRect(0,0,340,340);c.save();c.beginPath();c.arc(MR,MR,MR-4,0,7);c.fillStyle=S.night?'#0e2f5e':'#2a8fe0';c.fill();c.clip();
- const o=P(0,0);c.setLineDash([10,10]);c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(o[0],o[1],320*k,0,7);c.stroke();c.setLineDash([]);
+ const o=P(0,0);c.setLineDash([10,10]);c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(o[0],o[1],EDGE*k,0,7);c.stroke();c.setLineDash([]);
  for(const I of isles){const[x,y]=P(I.x,I.z),r=Math.max(4,I.r*k);c.fillStyle='#f3d98b';c.beginPath();c.arc(x,y,r+2,0,7);c.fill();c.fillStyle=I.lh?'#e8342a':(FIRE.on&&I===FIRE.isle)||FIRE.regrow.some(g=>g.I===I&&g.b>.3)?'#3a3430':'#4fb84d';c.beginPath();c.arc(x,y,r*.7,0,7);c.fill();}
  c.strokeStyle='#d8cfbd';c.lineWidth=Math.max(3,6.4*k);c.lineCap='round';for(const B of BRIDGES){const[x1,y1]=P(B.ax,B.az),[x2,y2]=P(B.ax+B.ux*B.L,B.az+B.uz*B.L);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
  c.restore();
@@ -1355,7 +1358,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   const f=clamp(Math.abs(S.v)/(b.max*.25),0,1);S.h-=steer*b.turn*f*Math.sign(S.v)*dt;if(PD)S.h-=S.pYaw*dt;
   let fx=-Math.sin(S.h),fz=-Math.cos(S.h);S.x+=fx*S.v*dt;S.z+=fz*S.v*dt;
   for(const c of col){const dx=S.x-c.x,dz=S.z-c.z,d=Math.hypot(dx,dz)||1,m=c.r+b.rad;if(d<m){S.x=c.x+dx/d*m;S.z=c.z+dz/d*m;if((fx*dx+fz*dz)*S.v<0){S.v=-S.v*.3;tone([70,90],'sine',.3,.2,400);}}}
-  const D=Math.hypot(S.x,S.z);if(D>320){S.x*=320/D;S.z*=320/D;if((fx*S.x+fz*S.z)*S.v>0)S.v*=.5;if(S.tipT<=0)tip('Too far! Turn around');}
+  const D=Math.hypot(S.x,S.z);if(D>EDGE){S.x*=EDGE/D;S.z*=EDGE/D;if((fx*S.x+fz*S.z)*S.v>0)S.v*=.5;if(S.tipT<=0)tip('Too far! Turn around');}
   const y=waveH(S.x,S.z,t),L=b.len*.4,rx=-fz,rz=fx,W=b.w*.5;
   const yf=waveH(S.x+fx*L,S.z+fz*L,t),yb=waveH(S.x-fx*L,S.z-fz*L,t),yr=waveH(S.x+rx*W,S.z+rz*W,t),yl=waveH(S.x-rx*W,S.z-rz*W,t);
   const ratio=Math.abs(S.v)/b.max,plane=S.v>0&&!PD?Math.sin(Math.min(1,ratio*1.6)*Math.PI)*.09+ratio*.04:0;
