@@ -444,7 +444,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.12-10';
+const BUILD='2026.12.12-11';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -637,7 +637,7 @@ function policeStation(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rota
  for(const sd of[-1,1]){const side=add(g,new THREE.Group(),sd*(W2/2),0,0);side.rotation.y=sd*Math.PI/2;winRow(side,3,D2*.8,2.6,0,1,1,frame,glass);}
  for(let i=0;i<3;i++)add(g,box(5.2-i*.3,.12,1.6-i*.45,STD(0xd6d0c2,.9)),0,.06+i*.08,D2/2+.8-i*.22);
  for(const cx of[-2.1,-1.1,1.1,2.1]){add(g,new THREE.Mesh(new THREE.CylinderGeometry(.2,.22,3.3,12),frame),cx,2.15,D2/2+1.1);solidL(g,cx,D2/2+1.1,.25,.25);}
- add(g,box(5.2,.35,1.8,frame),0,3.95,D2/2+.85);const sg=label('POLICE','#1c3f7a','#ffffff',4.4);add(g,sg,0,4.6,D2/2+.42);sg.position.z=D2/2+1.76;sg.position.y=4.45;sg.scale.set(.8,.8,1);
+ add(roof,box(5.2,.35,1.8,frame),0,3.95,D2/2+.85);const sg=label('POLICE','#1c3f7a','#ffffff',4.4);add(roof,sg,0,4.6,D2/2+.42);sg.position.z=D2/2+1.76;sg.position.y=4.45;sg.scale.set(.8,.8,1);
  const badge=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.1,6),STD(0xffc93c,.3,.7)),0,3.25,D2/2+.06);badge.rotation.x=Math.PI/2;
  for(const sd of[-1,1]){const lb=add(roof,box(.5,.35,.5,STD(sd<0?0xff3030:0x2f6bff,.4,0,{emissive:sd<0?0x801010:0x1030a0})),sd*1.5,H2+.45,D2/2-1);glow.push([lb,sd<0?0xff3030:0x2f6bff]);}
  add(roof,new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,2.4,6),STD(0x888888,.4,.6)),W2/2-1,H2+1.4,-D2/2+1);flagPole(g,-W2/2-1.4,D2/2+1.2,0x2f6bff);
@@ -671,7 +671,7 @@ function fireStation(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotati
   if(sx>0){for(let i=0;i<7;i++)add(g,box(4.1,.5,.14,door),sx,4.05-i*.56,D2/2+.07);add(g,box(4.1,.08,.16,STD(0xffc93c,.5)),sx,2.4,D2/2+.09);}
   else{for(let i=0;i<2;i++)add(g,box(4.1,.22,.14,door),sx,4.05-i*.24,D2/2+.07);}}
  winRow(g,4,W2*.85,5.45,D2/2,1,.6,trim,glass);
- const sg=label('FIRE STATION','#b8402f','#ffffff',5.4);add(g,sg,0,H2-.25,D2/2+.05);sg.scale.set(.9,.9,1);
+ const sg=label('FIRE STATION','#b8402f','#ffffff',5.4);add(roof,sg,0,H2-.25,D2/2+.05);sg.scale.set(.9,.9,1);
  const num=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.12,24),STD(0xffc93c,.3,.5)),0,4.4,D2/2+.12);num.rotation.x=Math.PI/2;const n1=label('1','#ffc93c','#b8402f',1.2);add(g,n1,0,4.4,D2/2+.19);n1.scale.set(1,4,1);
  // hose tower (outside, behind)
  add(g,box(2.6,10.5,2.6,brick),-W2/2+1.3,5.25,-D2/2-1.3);add(g,box(3,.4,3,trim),-W2/2+1.3,10.6,-D2/2-1.3);add(g,new THREE.Mesh(new THREE.ConeGeometry(2.1,1.4,4),STD(0x5b2a20,.8)),-W2/2+1.3,11.5,-D2/2-1.3).rotation.y=Math.PI/4;solidL(g,-W2/2+1.3,-D2/2-1.3,1.35,1.35);
@@ -690,8 +690,8 @@ function fireStation(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotati
 function shop(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotation.y=a;const W2=9,D2=6.5,H2=4.2,wall=STD(0xf2e6c9,.8),glass=STD(0x8fc6e8,.05,.4,{transparent:true,opacity:.45}),frame=STD(0x2f8f4e,.5),wood=STD(0x8a5a33,.7);
  const roof=hollow(g,W2,D2,H2,wall,1.8,2.6,glass,'Welcome to the shop!');add(roof,box(W2+.3,.35,D2+.3,frame),0,H2+.17,0);add(roof,box(W2,.1,D2,wall),0,H2-.05,0);
  for(const sd of[-1,1])add(g,box(.1,2.7,.16,frame),sd*.95,1.35,D2/2);
- for(let i=0;i<9;i++){const aw=add(g,box(W2/9,.12,1.6,STD(i%2?0xffffff:0x2fa35a,.7)),-W2/2+W2*(i+.5)/9,3.1,D2/2+.75);aw.rotation.x=.35;}
- const sg=label('SHOP','#2f8f4e','#ffffff',4);add(g,sg,0,3.75,D2/2+.06);
+ for(let i=0;i<9;i++){const aw=add(roof,box(W2/9,.12,1.6,STD(i%2?0xffffff:0x2fa35a,.7)),-W2/2+W2*(i+.5)/9,3.1,D2/2+.75);aw.rotation.x=.35;}
+ const sg=label('SHOP','#2f8f4e','#ffffff',4);add(roof,sg,0,3.75,D2/2+.06);
  for(const sd of[-1,1]){add(g,box(.8,.8,.5,STD(sd<0?0xff8a1f:0xe8342a,.6)),sd*3.4,.4,D2/2+.6);add(g,new THREE.Mesh(new THREE.SphereGeometry(.18,8,6),STD(sd<0?0xff9a1f:0xd92d2d,.5)),sd*3.4,.92,D2/2+.6);solidL(g,sd*3.4,D2/2+.6,.45,.3);}
  // inside: shelves of snacks, a drinks fridge, the counter with a shopkeeper
  const PC=[0xe8342a,0xffc400,0x2f6bff,0x22a85a,0xff8a1f,0xa855f7,0xf4f4f2];
@@ -739,19 +739,19 @@ function mergeStatic(root,skip){root.updateMatrixWorld(true);const B=new Map(),d
   for(const g of gs){P.set(g.attributes.position.array,k*3);N.set(g.attributes.normal.array,k*3);if(g.attributes.uv)U.set(g.attributes.uv.array,k*2);k+=g.attributes.position.count;g.dispose();}
   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(P,3));bg.setAttribute('normal',new THREE.BufferAttribute(N,3));bg.setAttribute('uv',new THREE.BufferAttribute(U,2));bg.computeBoundingSphere();scene.add(new THREE.Mesh(bg,m));made++;}
  return[dead.length,made];}
-function petShop(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotation.y=a;const W2=9,D2=6.5,H2=4.2,wall=STD(0xbfe3f7,.8),glass=STD(0x8fc6e8,.05,.4,{transparent:true,opacity:.45}),frame=STD(0xff8a1f,.5),wood=STD(0x8a5a33,.7),wire=STD(0xc9ccd1,.3,.7,{transparent:true,opacity:.55});
+function petShop(x,z,a){const g=add(cg,new THREE.Group(),x,CEN.y,z);g.rotation.y=a;const W2=12,D2=8.4,H2=4.4,wall=STD(0xbfe3f7,.8),glass=STD(0x8fc6e8,.05,.4,{transparent:true,opacity:.45}),frame=STD(0xff8a1f,.5),wood=STD(0x8a5a33,.7),wire=STD(0xc9ccd1,.3,.7,{transparent:true,opacity:.55});
  const roof=hollow(g,W2,D2,H2,wall,1.8,2.6,glass,'Pet shop! Pick a pet');add(roof,box(W2+.3,.35,D2+.3,frame),0,H2+.17,0);add(roof,box(W2,.1,D2,wall),0,H2-.05,0);
- for(const sd of[-1,1])add(g,box(.1,2.7,.16,frame),sd*.95,1.35,D2/2);const sg=label('PET SHOP','#ff8a1f','#ffffff',4.2);add(g,sg,0,3.6,D2/2+.06);
- const paw=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.06,18),STD(0x7a4a22,.6)),3.2,3.2,D2/2+.06);paw.rotation.x=Math.PI/2;for(let i=0;i<4;i++){const t2=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.06,12),STD(0x7a4a22,.6)),3.2-.45+i*.3,3.75-(i%3?0:.12),D2/2+.06);t2.rotation.x=Math.PI/2;}
+ for(const sd of[-1,1])add(g,box(.1,2.7,.16,frame),sd*.95,1.35,D2/2);const sg=label('PET SHOP','#ff8a1f','#ffffff',4.2);add(roof,sg,0,3.6,D2/2+.06);
+ const paw=add(roof,new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.06,18),STD(0x7a4a22,.6)),3.2,3.2,D2/2+.06);paw.rotation.x=Math.PI/2;for(let i=0;i<4;i++){const t2=add(roof,new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.06,12),STD(0x7a4a22,.6)),3.2-.45+i*.3,3.75-(i%3?0:.12),D2/2+.06);t2.rotation.x=Math.PI/2;}
  // fish tank, hamster cage, cat pen, dog pen along the back
- add(g,box(1.4,.8,.6,wood),-3.1,.4,-D2/2+.7);add(g,box(1.3,.8,.5,STD(0x4fb3e8,.05,.2,{transparent:true,opacity:.55})),-3.1,1.2,-D2/2+.7);solidL(g,-3.1,-D2/2+.7,.75,.4);
- add(g,box(1.2,.7,.6,wood),-1.2,.35,-D2/2+.7);add(g,box(1.1,.6,.5,wire),-1.2,1.0,-D2/2+.7);const wh=add(g,new THREE.Mesh(new THREE.TorusGeometry(.2,.03,6,16),STD(0xffc93c,.4)),-.9,1.0,-D2/2+.7);solidL(g,-1.2,-D2/2+.7,.65,.4);
- for(const px of[1.3,3.3]){add(g,box(1.7,.6,.05,wire),px,.3,-D2/2+1.75);for(const sd of[-1,1])add(g,box(.05,.6,1.5,wire),px+sd*.85,.3,-D2/2+1.0);add(g,box(1.6,.05,1.4,STD(px<2?0xe8d9c0:0x9fd36b,.9)),px,.03,-D2/2+1.0);solidL(g,px,-D2/2+1.0,.9,.8);}
- add(g,box(2.2,1.0,.7,frame),-2.9,.5,1.5);add(g,box(2.3,.06,.8,wood),-2.9,1.03,1.5);solidL(g,-2.9,1.5,1.15,.4);
- const PS={g,spots:[['fish',-3.1,-1.7],['hamster',-1.2,-1.7],['cat',1.3,-1.1],['dog',3.3,-1.1]].map(([k,lx,lz])=>({k,...toWorld(g,lx,lz)}))};
- LATE.push(()=>{stander(decLook('g3125250'.slice(0,7)),-2.9,0,.7,Math.PI,g);
-  const f1=makePet('fish');f1.position.set(-3.3,1.2,-D2/2+.7);g.add(f1);PS.fish=f1;const f2=makePet('fish');f2.position.set(-2.8,1.35,-D2/2+.75);f2.scale.setScalar(.8);g.add(f2);PS.fish2=f2;
-  const hm=makePet('hamster');hm.position.set(-1.4,.75,-D2/2+.7);g.add(hm);const ct=makePet('cat');ct.position.set(1.3,.05,-D2/2+1.0);g.add(ct);const dg=makePet('dog');dg.position.set(3.3,.05,-D2/2+1.0);g.add(dg);PS.dog=dg;});
+ add(g,box(1.4,.8,.6,wood),-4.3,.4,-D2/2+.7);add(g,box(1.3,.8,.5,STD(0x4fb3e8,.05,.2,{transparent:true,opacity:.55})),-4.3,1.2,-D2/2+.7);solidL(g,-4.3,-D2/2+.7,.75,.4);
+ add(g,box(1.2,.7,.6,wood),-1.6,.35,-D2/2+.7);add(g,box(1.1,.6,.5,wire),-1.6,1.0,-D2/2+.7);const wh=add(g,new THREE.Mesh(new THREE.TorusGeometry(.2,.03,6,16),STD(0xffc93c,.4)),-1.3,1.0,-D2/2+.7);solidL(g,-1.6,-D2/2+.7,.65,.4);
+ for(const px of[1.4,4.2]){add(g,box(1.7,.6,.05,wire),px,.3,-D2/2+1.75);for(const sd of[-1,1])add(g,box(.05,.6,1.5,wire),px+sd*.85,.3,-D2/2+1.0);add(g,box(1.6,.05,1.4,STD(px<3?0xe8d9c0:0x9fd36b,.9)),px,.03,-D2/2+1.0);solidL(g,px,-D2/2+1.0,.9,.8);}
+ add(g,box(2.2,1.0,.7,frame),-4.0,.5,2.1);add(g,box(2.3,.06,.8,wood),-4.0,1.03,2.1);solidL(g,-4.0,2.1,1.15,.4);
+ const PS={g,spots:[['fish',-4.3,-D2/2+1.9],['hamster',-1.6,-D2/2+1.9],['cat',1.4,-D2/2+2.4],['dog',4.2,-D2/2+2.4]].map(([k,lx,lz])=>({k,...toWorld(g,lx,lz)}))};
+ LATE.push(()=>{stander(decLook('g3125250'.slice(0,7)),-4.0,0,1.3,Math.PI,g);
+  const f1=makePet('fish');f1.position.set(-4.5,1.2,-D2/2+.7);g.add(f1);PS.fish=f1;const f2=makePet('fish');f2.position.set(-4.0,1.35,-D2/2+.75);f2.scale.setScalar(.8);g.add(f2);PS.fish2=f2;
+  const hm=makePet('hamster');hm.position.set(-1.8,.75,-D2/2+.7);g.add(hm);const ct=makePet('cat');ct.position.set(1.4,.05,-D2/2+1.0);g.add(ct);const dg=makePet('dog');dg.position.set(4.2,.05,-D2/2+1.0);g.add(dg);PS.dog=dg;});
  return PS;}
 const PSA=67.5*Math.PI/180,PETSHOP=petShop(Math.cos(PSA)*(CEN.r-12),Math.sin(PSA)*(CEN.r-12),Math.atan2(-Math.cos(PSA),-Math.sin(PSA)));
 const SHOPA=157.5*Math.PI/180,SHOP=shop(Math.cos(SHOPA)*(CEN.r-12),Math.sin(SHOPA)*(CEN.r-12),Math.atan2(-Math.cos(SHOPA),-Math.sin(SHOPA)));
@@ -1436,7 +1436,7 @@ function petsTick(dt,t){if(HPT.wheel)HPT.wheel.rotation.x+=dt*6;if(HPT.ham){HPT.
  if(HPT.fish)HPT.fish.forEach((f,i)=>{const a=t*.6+i*2.1;f.position.set(-.45+Math.sin(a)*.32,.8+Math.sin(a*1.7+i)*.1,-2.6+Math.cos(a*.8)*.08);f.rotation.y=Math.cos(a)>0?-Math.PI/2:Math.PI/2;});
  if(HPT.cat){const c=HPT.cat;const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz);if(d<.05){c.w-=dt;if(c.w<=0){const sp=CATSPOTS[(Math.random()*CATSPOTS.length)|0];c.tx=sp[0];c.tz=sp[1];c.w=2+Math.random()*4;}c.m.userData.legs.forEach(l=>l.rotation.x=0);}
   else{const st=Math.min(d,dt*.5);c.x+=dx/d*st;c.z+=dz/d*st;c.h=Math.atan2(-dx,-dz);c.m.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*10+i*Math.PI/2*(i%2?1:-1))*.5);}c.m.position.set(c.x,0,c.z);c.m.rotation.y=c.h;if(c.m.userData.tail)c.m.userData.tail.rotation.z=Math.sin(t*2)*.4;}
- if(PETSHOP.fish){PETSHOP.fish.position.x=-3.1+Math.sin(t*.7)*.45;PETSHOP.fish.rotation.y=Math.cos(t*.7)>0?-Math.PI/2:Math.PI/2;}
+ if(PETSHOP.fish){PETSHOP.fish.position.x=-4.3+Math.sin(t*.7)*.45;PETSHOP.fish.rotation.y=Math.cos(t*.7)>0?-Math.PI/2:Math.PI/2;}
  if(PETSHOP.dog&&PETSHOP.dog.userData.tail)PETSHOP.dog.userData.tail.rotation.z=Math.sin(t*9)*.6;
  // the dog
  if(!PETS.dog){if(DOG.m)DOG.m.visible=false;return;}if(!DOG.m){DOG.m=makePet('dog');scene.add(DOG.m);DOG.x=W.x+1;DOG.z=W.z+1;DOG.y=W.y;}DOG.m.visible=S.started;const u=DOG.m.userData;
@@ -1503,8 +1503,8 @@ function walkStep(dt,t){if(W.ride){rideStep(dt,t);return;}if(W.sleep){sleepStep(
  if(W.swim)animSwim(me,W.ph,!!W.spd);else{animWalker(me,W.ph,W.spd?Math.min(1,W.spd/4):0);if(!W.ground){me.userData.legs[0].rotation.x=.55;me.userData.legs[1].rotation.x=-.35;}}
  swimRing.visible=W.swim&&S.night;if(swimRing.visible){swimRing.position.set(W.x,wy+.05,W.z);const sc=1+Math.sin(t*3)*.08;swimRing.scale.set(sc,sc,1);}
  if(moving)W.camYaw+=Math.atan2(Math.sin(W.h-W.camYaw),Math.cos(W.h-W.camYaw))*Math.min(1,dt*1.8);
- const back=W.inHouse||W.inRoom?3:W.swim?6:6.5,up=W.inHouse||W.inRoom?7.5:W.swim?3.6:3.2,ly=W.swim?Math.max(W.y+1,wy+.6):W.y+1.1;
- if(W.inRoom){const R=W.inRoom,ry=R.g.rotation.y;tmp.set(W.x-Math.sin(ry)*2.2,CEN.y+R.h+5.5,W.z-Math.cos(ry)*2.2);}else tmp.set(W.x+Math.sin(W.camYaw)*back,Math.max(ly+up-1.1,wy+1.6),W.z+Math.cos(W.camYaw)*back);camPos.lerp(tmp,1-Math.exp(-dt*5));camera.position.copy(camPos);if(!W.inHouse)camAvoid();camera.lookAt(W.x,ly,W.z);
+ const back=W.inRoom?4.4:W.inHouse?3:W.swim?6:6.5,up=W.inRoom?5.4:W.inHouse?7.5:W.swim?3.6:3.2,ly=W.swim?Math.max(W.y+1,wy+.6):W.y+1.1;
+ tmp.set(W.x+Math.sin(W.camYaw)*back,Math.max(ly+up-1.1,wy+1.6),W.z+Math.cos(W.camYaw)*back);camPos.lerp(tmp,1-Math.exp(-dt*5));camera.position.copy(camPos);if(!W.inHouse)camAvoid();camera.lookAt(W.x,ly,W.z);
  if(Math.abs(camera.fov-60)>.1){camera.fov=60;camera.updateProjectionMatrix();}
  hemi.intensity=S.night?(W.inHouse?.8:.25):.75;
  boatRoot.position.set(S.x,waveH(S.x,S.z,t),S.z);
