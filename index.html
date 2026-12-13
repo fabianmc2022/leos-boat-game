@@ -432,7 +432,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.12-7';
+const BUILD='2026.12.12-8';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#refresh').onclick=reloadGame;$('#upd').onclick=reloadGame;
@@ -520,7 +520,7 @@ function island(x,z,r,o){o=o||{};const g=new THREE.Group();g.position.set(x,0,z)
  const R=r*.8,sy=(o.flat?1.1:1.5+rnd())/R,hill=add(g,new THREE.Mesh(new THREE.SphereGeometry(R,16,8,0,Math.PI*2,0,Math.PI/2),mats.grass),0,.85,0);hill.scale.y=sy;
  const hy=d=>.6+sy*Math.sqrt(Math.max(0,R*R-d*d));
  const palms=[],n=o.palms!==undefined?o.palms:1+Math.floor(r/ISK/5);for(let i=0;i<n;i++){const a=o.flat?i*2.4+1:rnd()*6.28,d=o.flat?R*.78:R*.55*rnd(),px=Math.cos(a)*d,pz=Math.sin(a)*d;if(o.avoid&&o.avoid(px,pz)){for(let j=0;j<6;j++)rnd();continue;}palm(g,px,hy(d),pz,mats);palms.push([x+px,z+pz]);}
- for(let i=0;i<4;i++){const a=rnd()*6.28,k=add(g,new THREE.Mesh(new THREE.DodecahedronGeometry(.8+rnd()*1.2),rockM),Math.cos(a)*r*1.02,.2,Math.sin(a)*r*1.02);k.rotation.set(rnd(),rnd(),rnd());if(o.avoid&&o.avoid(Math.cos(a)*r*1.02,Math.sin(a)*r*1.02))k.visible=false;}
+ for(let i=0;i<4;i++){const a=rnd()*6.28,k=add(g,new THREE.Mesh(new THREE.DodecahedronGeometry(.8+rnd()*1.2),rockM),Math.cos(a)*r*1.02,.2,Math.sin(a)*r*1.02);k.rotation.set(rnd(),rnd(),rnd());if(o.avoid&&o.avoid(Math.cos(a)*r*1.02,Math.sin(a)*r*1.02,2.5))k.visible=false;}
  col.push({x,z,r:r*1.08});Object.assign(g.userData,{top:.85+R*sy,R,sy,mats,palms});return g;}
 function label(txt,bg,fg,w){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,256,64);x.fillStyle=fg;let fs=44;x.font=`bold ${fs}px Arial Black,Arial,sans-serif`;while(x.measureText(txt).width>236&&fs>14){fs-=2;x.font=`bold ${fs}px Arial Black,Arial,sans-serif`;}x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,34);return new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));}
 function sign(g,txt,bg,fg,x,y,z,ry){add(g,new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,y,6),M(0x6d4a2b)),x,y/2,z);for(const s of[0,Math.PI]){const l=label(txt,bg,fg,2.6);l.rotation.y=ry+s;add(g,l,x,y+.4,z);}}
@@ -535,7 +535,7 @@ const WS=1.3,EDGE=416;/* world spread 30% (Dec 2026) */
 const CEN={x:0,z:0,r:60,y:1},BRIDGES=[],SOLIDS=[],GROVES=[];
 function segDist(px,pz,ax,az,bx,bz){const vx=bx-ax,vz=bz-az,l2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((px-ax)*vx+(pz-az)*vz)/l2));return Math.hypot(px-ax-vx*t,pz-az-vz*t);}
 function homeLand(x,z,r){const d=Math.hypot(x,z),ux=-x/d,uz=-z/d,px=-uz,pz=ux,c=Math.SQRT1_2,dx=ux*c-px*c,dz=uz*c-pz*c,bx=x+dx*r*.7,bz=z+dz*r*.7,bl=Math.hypot(bx,bz),ka=35*Math.PI/180,kx=ux*Math.cos(ka)+px*Math.sin(ka),kz=uz*Math.cos(ka)+pz*Math.sin(ka);
- return{dx,dz,ux,uz,kx,kz,bx,bz,ax:bx/bl*CEN.r*.86,az:bz/bl*CEN.r*.86,y1:.9};}
+ const ax=bx/bl*CEN.r*.86,az=bz/bl*CEN.r*.86,vl=Math.hypot(bx-ax,bz-az);return{dx,dz,ux,uz,kx,kz,bx,bz,ax,az,vx:(bx-ax)/vl,vz:(bz-az)/vl,y1:.9};}
 function deckY(B,s){if(s<B.R)return B.y0+(B.H-B.y0)*(.5-.5*Math.cos(Math.PI*s/B.R));if(B.L-s<B.R)return B.y1+(B.H-B.y1)*(.5-.5*Math.cos(Math.PI*(B.L-s)/B.R));return B.H;}
 // lighthouse island
 const LHX=34*WS,LHZ=-78*WS,lh=island(LHX,LHZ,9*ISK);
@@ -548,7 +548,7 @@ const isles=[{x:LHX,z:LHZ,r:9*ISK,lh:true,tower:true,R:lh.userData.R,sy:lh.userD
 // home islands: one per player seat; you start here, refuel here, and only here can you change boats
 const HP=Math.round(128*WS),HOME_POS=[[HP,-HP,'Sunny'],[-HP,-HP,'Coral'],[-HP,HP,'Turtle'],[HP,HP,'Shell']];
 const HS=1.25;/* houses 25% bigger, home islands 12% bigger (Dec 2026) */
-const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK*1.12,land=homeLand(x,z,r),g=island(x,z,r,{flat:true,palms:3,avoid:(px,pz)=>segDist(px,pz,land.dx*5.2,land.dz*5.2,land.dx*(r+3),land.dz*(r+3))<5.8||segDist(px,pz,land.kx*3,land.kz*3,land.kx*(r+3),land.kz*(r+3))<2.8||segDist(px,pz,land.ux*4.5,land.uz*4.5,land.kx*r*.93,land.kz*r*.93)<1.6}),top=g.userData.top;
+const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK*1.12,land=homeLand(x,z,r),g=island(x,z,r,{flat:true,palms:3,avoid:(px,pz,ex)=>segDist(px,pz,land.bx-x-land.vx*9,land.bz-z-land.vz*9,land.bx-x+land.vx*9,land.bz-z+land.vz*9)<5.8+(ex||0)||segDist(px,pz,land.kx*3,land.kz*3,land.kx*(r+3),land.kz*(r+3))<2.8||segDist(px,pz,land.ux*4.5,land.uz*4.5,land.kx*r*.93,land.kz*r*.93)<1.6}),top=g.userData.top;
  land.y1=(()=>{const d=r*.7,R=g.userData.R,sy=g.userData.sy;return d<R?.85+sy*Math.sqrt(R*R-d*d):.9;})();
  const roofM=STD(0x8a8f98,.65),flagM=new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:.8,side:THREE.DoubleSide});
  const HW=7,HD=6,HH=3.4,hy0=top+.05,ang=Math.atan2(-x,-z),hs=add(g,new THREE.Group(),0,hy0,0);hs.rotation.y=ang;hs.scale.setScalar(HS);
@@ -572,7 +572,7 @@ const homes=HOME_POS.map(([x,z,name],slot)=>{const r=12*ISK*1.12,land=homeLand(x
  const magnet=add(fr,box(.03,.18,.18,STD(0xffc93c,.5)),-.44,1.6,-.15);
  const toW=(lx,lz)=>(lx*=HS,lz*=HS,{x:x+lx*Math.cos(ang)+lz*Math.sin(ang),z:z-lx*Math.sin(ang)+lz*Math.cos(ang)}),fridge=toW(2.0,-2.5),table=toW(1.7,-1.4),chair={...toW(.72,-1.4),yaw:ang-Math.PI/2,y:hy0+.1*HS},bed={c:toW(-2.3,-1.55),foot:toW(-2.3,-.6),side:toW(-1.05,-1.25),yaw:ang+Math.PI,y:hy0+.8*HS,cover};
  const cols=[[-HW/2,HW/2,-HD/2-.15,-HD/2+.15],[-HW/2-.15,-HW/2+.15,-HD/2,HD/2],[HW/2-.15,HW/2+.15,-HD/2,HD/2],[-HW/2,-.8,HD/2-.15,HD/2+.15],[.8,HW/2,HD/2-.15,HD/2+.15],
-  [-3.15,-1.45,-2.8,-.3],[.55,2.9,-2.1,-.7],[HW/2-.6,HW/2,.5,2.1],[-.8,.8,HD/2-.15,HD/2+.15,1],[2.55,3.45,-2.95,-2.05]];
+  [-3.15,-1.45,-2.8,-.3],[1.05,2.35,-2.05,-.75],[HW/2-.6,HW/2,.5,2.1],[-.8,.8,HD/2-.15,HD/2+.15,1],[2.55,3.45,-2.95,-2.05]];
  add(hs,new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,7,8),STD(0xdddddd,.3,.8)),-HW/2-1,3.5,HD/2+.8);
  const fg=new THREE.PlaneGeometry(2.2,1.3,8,1);fg.translate(-1.1,0,0);const flag=add(hs,new THREE.Mesh(fg,flagM),-HW/2-1.05,6.3,HD/2+.8);
  const I={x,z,r,home:true,slot};const dk=dockAt(I,12,Math.atan2(land.kz,land.kx));sign(dk.g,name.toUpperCase(),'#ffffff','#0d2236',-1.55,3.6,-3,-Math.PI/2);
@@ -689,13 +689,17 @@ LANDS.forEach((Ld,bi)=>{const L=Math.hypot(Ld.bx-Ld.ax,Ld.bz-Ld.az),B={ax:Ld.ax,
  for(let s2=0;s2<=L;s2+=3){const y=deckY(B,s2),x=B.ax+B.ux*s2,z=B.az+B.uz*s2;if(y<4.3&&overWater(x,z))col.push({x,z,r:5.2});}
  for(let s2=10,i=0;s2<L-6;s2+=24,i++){const sd=i%2?1:-1,y=deckY(B,s2),x=B.ax+B.ux*s2+nx*sd*4.85,z=B.az+B.uz*s2+nz*sd*4.85;add(scene,new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,2.6,6),M(0x333333)),x,y+1.3,z);const lb=add(scene,new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),G(0xfff3b0)),x,y+2.7,z);glow.push([lb,0xffe7a0]);}});
 // parking at every house: a driveway pad from the bridge to the house, with a P sign; refuel your car there
-homes.forEach(h=>{const L=h.land,B={ax:h.x+L.dx*6.2,az:h.z+L.dz*6.2,ux:L.dx,uz:L.dz,L:h.r*.7-6.2+.7},I=isles.find(q=>q.home&&q.slot===h.slot),yf=s2=>{const d=6.2+s2;return(d<I.R?.85+I.sy*Math.sqrt(I.R*I.R-d*d):.9);};
- ribbon(B,0,3.6,.06,-.3,concM,6,yf,0,2.2);ribbon(B,0,3.4,.075,.05,asphM,6,yf,0,2.2);ribbon(B,0,5.1,.06,-.3,concM,6,yf,1.9,B.L);ribbon(B,0,4.4,.075,.05,asphM,6,yf,1.9,B.L);
- {const gy=(x2,z2)=>{const d=Math.hypot(x2-h.x,z2-h.z);return d<I.R?.85+I.sy*Math.sqrt(I.R*I.R-d*d):.9;},sx=h.x+L.ux*4.3,sz=h.z+L.uz*4.3,ex=h.x+L.kx*(h.r*.93-.9),ez=h.z+L.kz*(h.r*.93-.9),pl=Math.hypot(ex-sx,ez-sz),PB={ax:sx,az:sz,ux:(ex-sx)/pl,uz:(ez-sz)/pl,L:pl};
+homes.forEach(h=>{const L=h.land,I=isles.find(q=>q.home&&q.slot===h.slot),gy=(x2,z2)=>{const d=Math.hypot(x2-h.x,z2-h.z);return d<I.R?.85+I.sy*Math.sqrt(I.R*I.R-d*d):.9;};
+ const fits=s2=>{const hw=s2<2.2?5.1:3.6;for(let o=-hw;o<=hw;o+=hw/5){const x2=L.bx+L.vx*s2-L.vz*o,z2=L.bz+L.vz*s2+L.vx*o,[lx,lz]=houseLocal(h,x2,z2);if(Math.abs(lx)<h.HW/2+.5&&Math.abs(lz)<h.HD/2+.5)return false;if(Math.hypot(x2-h.x,z2-h.z)>h.r*.92-.4)return false;}return true;};
+ let DL=0;while(DL<9&&fits(DL+.5))DL+=.5;DL=Math.max(DL,4);
+ const B={ax:L.bx,az:L.bz,ux:L.vx,uz:L.vz,L:DL},yf=s2=>gy(L.bx+L.vx*s2,L.bz+L.vz*s2);
+ ribbon(B,0,5.1,.06,-.3,concM,4,yf,0,2.4);ribbon(B,0,4.4,.075,.05,asphM,4,yf,0,2.4);ribbon(B,0,3.6,.06,-.3,concM,8,yf,2,DL);ribbon(B,0,3.4,.075,.05,asphM,8,yf,2,DL);
+ {const sx=h.x+L.ux*4.6,sz=h.z+L.uz*4.6,ex=h.x+L.kx*(h.r*.93-.9),ez=h.z+L.kz*(h.r*.93-.9),pl=Math.hypot(ex-sx,ez-sz),PB={ax:sx,az:sz,ux:(ex-sx)/pl,uz:(ez-sz)/pl,L:pl};
   ribbon(PB,0,.85,.045,-.1,STD(0xe3c88e,.95),10,s2=>gy(sx+PB.ux*s2,sz+PB.uz*s2));}
- const px=h.x+L.dx*7-L.dz*4.4,pz=h.z+L.dz*7+L.dx*4.4;const pg=add(scene,new THREE.Group(),px,yf(.7),pz);add(pg,new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,2.4,6),M(0x666666)),0,1.2,0);
- for(const rr of[0,Math.PI]){const l=label('P','#2f6bff','#ffffff',.9);l.scale.y=4;l.rotation.y=Math.atan2(L.dx,L.dz)+Math.PI/2+rr;add(pg,l,0,2.4,0);}
- h.park={x:h.x+L.dx*8.2,z:h.z+L.dz*8.2,h:Math.atan2(L.dx,L.dz)};CZONES.push({x:h.park.x,z:h.park.z,r:4.5,kind:'park',slot:h.slot});});
+ const side=(()=>{const x1=L.bx-L.vz*5,z1=L.bz+L.vx*5,x2=L.bx+L.vz*5,z2=L.bz-L.vx*5;return Math.hypot(x1-h.x,z1-h.z)>Math.hypot(x2-h.x,z2-h.z)?1:-1;})();
+ const px=L.bx+L.vx*1.4-L.vz*5.6*side,pz=L.bz+L.vz*1.4+L.vx*5.6*side;const pg=add(scene,new THREE.Group(),px,gy(px,pz),pz);add(pg,new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,2.4,6),M(0x666666)),0,1.2,0);
+ for(const rr of[0,Math.PI]){const l=label('P','#2f6bff','#ffffff',.9);l.scale.y=4;l.rotation.y=Math.atan2(L.vx,L.vz)+Math.PI/2+rr;add(pg,l,0,2.4,0);}
+ const pk=Math.max(2.4,DL-2.2);h.park={x:L.bx+L.vx*pk,z:L.bz+L.vz*pk,h:Math.atan2(L.vx,L.vz),vx:L.vx,vz:L.vz};CZONES.push({x:h.park.x,z:h.park.z,r:4.5,kind:'park',slot:h.slot});});
 
 function fuelDock(I,a){const dk=dockAt(I,a!==undefined?14:11,a),g=dk.g;
  add(g,box(1,1.8,.8,M(0xe8342a)),0,2.2,-3.6);add(g,box(1.15,.3,.95,M(0xffc93c)),0,3.25,-3.6);add(g,box(.6,.5,.06,M(0x1b2a40)),0,2.5,-3.18);
@@ -1252,7 +1256,7 @@ function eatStep(dt,t){const E=W.eat,c=E.h.chair,u=me.userData;E.t+=dt;
  if(Math.floor(E.t*3)!==Math.floor((E.t-dt)*3)&&bite>.5)tone([300+Math.random()*80],'triangle',.06,.03,1200);
  const cx=c.x+Math.sin(c.yaw)*3.2,cz=c.z+Math.cos(c.yaw)*3.2;tmp.set(cx,c.y+3.2,cz);camPos.lerp(tmp,1-Math.exp(-dt*3));camera.position.copy(camPos);camera.lookAt(c.x,c.y+.9,c.z);
  hemi.intensity=S.night?.8:.75;drawMap();
- if(E.t>=E.dur){const f=FOODS.find(q=>q.id===E.id);S.hunger=Math.min(100,S.hunger+f.fill);store.set('hunger',S.hunger.toFixed(0));dropCarry();W.eat=null;W.x=c.x+Math.sin(c.yaw)*.8;W.z=c.z+Math.cos(c.yaw)*.8;W.y=c.y;W.vy=0;me.rotation.x=0;
+ if(E.t>=E.dur){const f=FOODS.find(q=>q.id===E.id);S.hunger=Math.min(100,S.hunger+f.fill);store.set('hunger',S.hunger.toFixed(0));dropCarry();W.eat=null;W.x=c.x+Math.sin(c.yaw)*1.1;W.z=c.z+Math.cos(c.yaw)*1.1;W.y=c.y;W.vy=0;W.h=c.yaw+Math.PI;W.camYaw=W.h;camPos.set(W.x+Math.sin(W.h)*3,W.y+5,W.z+Math.cos(W.h)*3);me.rotation.x=0;
   tip(`Yum! That ${f.name.toLowerCase()} was ${f.id==='water'?'refreshing':'tasty'}!`,2.5);tone([523,659,784,1046],'sine',.35,.05,4000);}}
 function hungerTick(dt){if(S.mode!=='drive'||!S.started)return;const before=S.hunger;S.hunger=Math.max(0,S.hunger-dt*100/720);if(Math.floor(S.hunger)!==Math.floor(before)&&Math.floor(S.hunger)%5===0)store.set('hunger',S.hunger.toFixed(0));
  $('#tumFill').style.width=S.hunger+'%';$('#fuel').classList.toggle('hungry',S.hunger<25);
@@ -1373,7 +1377,7 @@ function dressCar(m,look){const ud=m.userData;if(ud.seat==='bike'||ud.seat==='st
 const CAR={on:false,id:null,d:null,x:0,z:0,y:CEN.y,h:0,v:0,pitch:0,fuel:100,bumpT:0,fill:false};
 const carRoot=new THREE.Group();carRoot.visible=false;carRoot.rotation.order='YXZ';scene.add(carRoot);const carModels={},dispModels={};
 CARS.forEach(d=>{const m=makeCar(d);m.visible=false;carRoot.add(m);carModels[d.id]=m;const dm=makeCar(d),p=DISP[d.id];dm.position.set(p.x,CEN.y,p.z);dm.rotation.y=p.h;scene.add(dm);dispModels[d.id]=dm;});
-function placeHomeRides(){const h=myHome(),L=h.land,I=isles.find(q=>q.home&&q.slot===h.slot),hb=Math.atan2(-L.dx,-L.dz);
+function placeHomeRides(){const h=myHome(),L={dx:h.park.vx,dz:h.park.vz},I=isles.find(q=>q.home&&q.slot===h.slot),hb=h.park.h;
  [['bike',-1.3],['scooter',1.3]].forEach(([id,o])=>{const x=h.park.x-L.dz*o,z=h.park.z+L.dx*o,g=groundAt(x,z);DISP[id]={x,z,h:hb,y:g?g.y:1};const m=dispModels[id];m.position.set(x,DISP[id].y,z);m.rotation.y=hb;});}
 placeHomeRides();
 function setSpecial(def){const sp=$('#special');sp.classList.toggle('hide',!def.special);sp.classList.remove('on');sp.innerHTML=def.special?ICON[def.special]:'';}
