@@ -457,7 +457,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.14-2';
+const BUILD='2026.12.14-3';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#upd').onclick=reloadGame;
@@ -1896,7 +1896,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   let zone=null;for(const z of zones)if(Math.hypot(S.x-z.x,S.z-z.z)<(z.r||10.5)){zone=z;break;}
   const atDock=!!zone&&!!zone.spot&&Math.abs(S.v)<3;S.dockZone=atDock?zone:null;
   if(atDock!==S.atHome){S.atHome=atDock;$('#chgBoat').classList.toggle('hide',!atDock);if(atDock&&S.tipT<=0)tip('Dock! Tap Change boat to switch',2.5);}
-  if((S.outT=(S.outT||0)-dt)<=0){S.outT=.2;const can=Math.abs(S.v)<2&&!!nearShore();if(can&&$('#outBtn').classList.contains('hide')&&S.tipT<=0&&!atHome)tip('Tap Get out to walk on the island',2);$('#outBtn').classList.toggle('hide',!can);}
+  if((S.outT=(S.outT||0)-dt)<=0){S.outT=.2;const can=Math.abs(S.v)<2&&!!nearShore();if(can&&$('#outBtn').classList.contains('hide')&&S.tipT<=0&&!atDock)tip('Tap Get out to walk on the island',2);$('#outBtn').classList.toggle('hide',!can);}
   if(!zone)S.filling=false;else if(b.fuel<97)S.filling=true;
   if(S.filling){if(Math.abs(S.v)<4){b.fuel=Math.min(100,b.fuel+30*dt);if(b.fuel>=100){S.filling=false;tip('Full tank!',1.5);tone([1046],'sine',.18,.05,4000);}else tip('Filling up... '+Math.round(b.fuel)+'%',1);}else tip('Slow down to fill up',1);}
   if(pf>25&&b.fuel<=25)tip('Low fuel! Find a yellow fuel dock or go home',3.5);
