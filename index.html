@@ -194,6 +194,11 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 #hud{position:fixed;inset:0;pointer-events:none}
 #fixing{position:fixed;inset:0;display:grid;place-items:center;background:#0d1626;color:#fff;font:700 22px system-ui;z-index:99}
 #petBubble{position:fixed;z-index:3;transform:translate(-50%,-100%);background:#21a35a;color:#fff;border:3px solid #fff;border-radius:999px;padding:8px 14px;font:800 16px system-ui;box-shadow:0 4px 12px rgba(0,0,0,.3);white-space:nowrap}#petBubble:after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#catchCard{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6}#catchCard .cc{background:#fff;border:4px solid #ffc93c;border-radius:24px;padding:16px 28px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:ccPop .35s ease-out}#ccE{font-size:64px;line-height:1}#ccN{font:900 24px system-ui;color:#0d2236;margin-top:6px}#ccS{font:700 18px system-ui;color:#2f6bff}
+@keyframes ccPop{0%{transform:scale(.4)}80%{transform:scale(1.08)}100%{transform:scale(1)}}
+#fishBtn.bite{background:#ff8a1f!important;animation:biteP .4s infinite alternate}@keyframes biteP{to{transform:scale(1.12)}}
+#fishBook{position:fixed;inset:0;background:rgba(3,20,40,.65);display:grid;place-items:center;padding:12px;z-index:7}#fishBook .sheet{max-height:85vh;overflow:auto;min-width:min(420px,92vw)}#fbList{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.fbi{background:#eef6ff;border-radius:14px;padding:8px;text-align:center;font:700 14px system-ui;color:#0d2236}.fbi b{display:block;font-size:34px}.fbi.no{opacity:.4}.fbi small{display:block;color:#2f6bff;font-weight:700}
 #doorFade{position:fixed;inset:0;pointer-events:none;background:#0d1626;opacity:0;transition:opacity .22s;z-index:4}#doorFade.on{opacity:1}
 #sleepFade{position:fixed;inset:0;pointer-events:none;background:#07122a;opacity:0;transition:opacity 1.5s}#sleepFade.on{opacity:.72;transition:opacity 2.5s}
 body.sleeping #joy,body.sleeping #jump{opacity:.45}
@@ -335,6 +340,7 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
     <button id="todMenu" class="ib" aria-label="Switch to night"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#8fb4ff"/></svg></span><span class="il">Night</span></button>
     <button id="mpOpen" class="ib" aria-label="Change world"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0d2236" stroke-width="2.4"/><path d="M3.5 12h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0d2236" stroke-width="2"/></svg></span><span class="il">World</span></button>
     <button id="homeBtn" class="ib" aria-label="My home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#0d2236"/></svg></span><span class="il">Home</span></button>
+    <button id="fishBookBtn" class="ib" aria-label="Fish book"><span class="ic" style="font-size:22px;line-height:1">🎣</span><span class="il">Fish</span></button>
     <button id="charBtn" class="ib" aria-label="My character"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#0d2236"/><path d="M4 21c.6-5 4-7.5 8-7.5s7.4 2.5 8 7.5z" fill="#0d2236"/></svg></span><span class="il">Me</span></button>
   </div>
   <div id="mpChip" class="hide"><span id="mpInfo"></span><button id="mpLeave">Leave</button></div>
@@ -343,6 +349,8 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
   <div id="cards"></div>
 </div>
 
+<div id="catchCard" class="hide"><div class="cc"><div id="ccE">🐟</div><div id="ccN">Salmon</div><div id="ccS">52 cm</div></div></div>
+<div id="fishBook" class="hide" role="dialog" aria-modal="true" aria-labelledby="fbTitle"><div class="sheet"><div class="sh"><h2 id="fbTitle">🎣 Fish book</h2><button type="button" id="fbClose" class="x">Close</button></div><div id="fbList"></div></div></div>
 <div id="petName" class="hide" role="dialog" aria-modal="true" aria-labelledby="pnTitle">
   <div class="sheet">
     <div class="sh"><h2 id="pnTitle">Name your pet</h2></div>
@@ -405,6 +413,7 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
     <button id="petBtn" class="rb go hide"><span class="emo">🐶</span><span>Adopt</span></button>
     <button id="pplayBtn" class="rb go hide"><span class="emo">🎾</span><span>Play</span></button>
     <button id="hotdogBtn" class="rb go hide"><span class="emo">🌭</span><span>Get a hot dog</span></button>
+    <button id="fishBtn" class="rb go hide"><span class="emo">🎣</span><span>Fish</span></button>
     <button id="uniBtn" class="rb go hide"><span class="emo">👮</span><span>Uniform</span></button>
     <button id="exitBtn" class="rb go hide"><span class="emo">🚪</span><span>Go outside</span></button>
     <button id="closetBtn" class="rb go hide"><span class="emo">👕</span><span>Change clothes</span></button>
@@ -457,7 +466,7 @@ water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
 const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.15-1';
+const BUILD='2026.12.15-2';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
 $('#upd').onclick=reloadGame;
@@ -840,7 +849,7 @@ function fuelDock(I,a){const dk=dockAt(I,a!==undefined?14:11,a),g=dk.g;
  sign(g,'FUEL','#ffc93c','#0d2236',1.5,3.8,-1.5,0);
  const mk=add(g,new THREE.Mesh(new THREE.ConeGeometry(.9,1.6,4),G(0xffc93c,0x8a5a00)),0,6.5,-3.6);mk.rotation.x=Math.PI;markers.push(mk);
  zones.push({x:dk.cx,z:dk.cz,kind:'fuel',spot:dk.spot});I.fuel=true;}
-[0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>fuelDock(CENI,a));
+[0,Math.PI].forEach(a=>fuelDock(CENI,a));[Math.PI/2,-Math.PI/2].forEach(a=>{const dk=dockAt(CENI,14,a);zones.push({x:dk.cx,z:dk.cz,kind:'dock',spot:dk.spot});});
 homes.forEach(h=>zones.push(h.zone));
 const buoys=[];
 for(let k=0,tries=0;k<26&&tries<500;tries++){const a=rnd()*6.28,d=(20+rnd()*230)*WS,x=Math.cos(a)*d,z=Math.sin(a)*d;if(col.some(c=>Math.hypot(c.x-x,c.z-z)<c.r+6))continue;
@@ -1151,7 +1160,7 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
   if(!peerLook(p,String(d.b),String(d.n||'').slice(0,12),clamp(d.c|0,0,7),d.o===undefined?-1:clamp(d.o|0,0,3),String(d.lk||'')))return;
   Object.assign(p,{tx:clamp(+d.x||0,-560,560),tz:clamp(+d.z||0,-560,560),th:+d.h||0,pd:clamp(d.pd|0,-1,1),v:clamp(+d.v||0,-40,40),s:!!d.s,l:!!d.l,w:!!d.w,seen:S.t,nb:!!d.nb,walk:!!d.f,cr:d.cr&&CARS.some(c=>c.id===d.cr)?String(d.cr):null,co:!!d.co,cs:!!d.cs,cw:!!d.cw});
   if(d.cr)Object.assign(p,{tcx:clamp(+d.cx||0,-560,560),tcz:clamp(+d.cz||0,-560,560),tcy:clamp(+d.cy||0,-5,30),tch:+d.ch||0,cv:clamp(+d.cv||0,-30,30)});
-  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-560,560),twz:clamp(+d.pz||0,-560,560),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw,sl:!!d.sl,si:!!d.si,rd:typeof d.rd==='string'?d.rd.slice(0,12):null,rs:clamp(d.rs|0,0,3),inn:typeof d.in==='string'?d.in.slice(0,12):'',ix:clamp(+d.ix||0,-560,560),iz:clamp(+d.iz||0,-560,560)});
+  if(d.f)Object.assign(p,{twx:clamp(+d.px||0,-560,560),twz:clamp(+d.pz||0,-560,560),twy:clamp(+d.py||0,-5,30),twh:+d.ph||0,wm:clamp(+d.pm||0,0,10),sw:!!d.sw,sl:!!d.sl,si:!!d.si,rd:typeof d.rd==='string'?d.rd.slice(0,12):null,rs:clamp(d.rs|0,0,3),fb:Array.isArray(d.fb)&&d.fb.length===2?[clamp(+d.fb[0]||0,-560,560),clamp(+d.fb[1]||0,-560,560)]:null,inn:typeof d.in==='string'?d.in.slice(0,12):'',ix:clamp(+d.ix||0,-560,560),iz:clamp(+d.iz||0,-560,560)});
   Object.assign(p,{dg:d.dg?String(d.dg).slice(0,12):null,tdx:clamp(+d.dx||0,-560,560),tdz:clamp(+d.dz||0,-560,560),tdy:clamp(+d.dy||0,-5,30),tdh:+d.dh||0});
   if(!p.placed){p.x=p.tx;p.z=p.tz;p.h=p.th;p.placed=true;}});
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(+d.c,true);});
@@ -1184,7 +1193,7 @@ $('#mpLeave').onclick=()=>{leaveWorld();tip('Back to your own ocean',2);};
 function spray(noz,fx,fz,v,n){noz.getWorldPosition(tmp);for(let k=0;k<n;k++){const p=drops[di++%drops.length];p.on=true;p.m.visible=true;p.m.position.copy(tmp);p.vx=fx*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vz=fz*(22+Math.random()*3+v)+(Math.random()-.5)*2;p.vy=9+Math.random()*2.5;}}
 function netTick(dt,t){
  if(NET.ch&&S.mode==='drive'){NET.sendT-=dt;NET.idle-=dt;if(NET.sendT<=0){NET.sendT=.15;
-  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,lk:encLook(LOOK),b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),nb:S.hasBoat?0:1,v:+S.v.toFixed(2),s:S.siren&&!CAR.on?1:0,l:S.lights?1:0,w:S.spray&&!CAR.on?1:0};if(CAR.id)Object.assign(d,{cr:CAR.id,cx:+CAR.x.toFixed(2),cz:+CAR.z.toFixed(2),cy:+CAR.y.toFixed(2),ch:+CAR.h.toFixed(3),cv:+CAR.v.toFixed(2),co:CAR.on?1:0,cs:CAR.on&&S.siren?1:0,cw:CAR.on&&S.spray?1:0});if(S.b.paddle&&S.pt>0)d.pd=S.pSide;if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1),sw:W.swim?1:0,sl:W.sleep?1:0,si:W.play&&(W.play.k!=='slide'||W.play.t>1.4)||W.eat?1:0});if(W.ride)Object.assign(d,{rd:W.ride.id,rs:W.ride.seat});if(W.inside)Object.assign(d,{in:W.inside.key,ix:+W.inside.door.x.toFixed(1),iz:+W.inside.door.z.toFixed(1)});if(PETS.dog&&DOG.m)Object.assign(d,{dg:String(PETS.dog),dx:+DOG.x.toFixed(2),dz:+DOG.z.toFixed(2),dy:+DOG.y.toFixed(2),dh:+DOG.h.toFixed(2)});const k=JSON.stringify(d);
+  const d={i:NET.me,n:NET.name,c:NET.color,o:NET.slot,lk:encLook(LOOK),b:S.b.id,x:+S.x.toFixed(2),z:+S.z.toFixed(2),h:+S.h.toFixed(3),nb:S.hasBoat?0:1,v:+S.v.toFixed(2),s:S.siren&&!CAR.on?1:0,l:S.lights?1:0,w:S.spray&&!CAR.on?1:0};if(CAR.id)Object.assign(d,{cr:CAR.id,cx:+CAR.x.toFixed(2),cz:+CAR.z.toFixed(2),cy:+CAR.y.toFixed(2),ch:+CAR.h.toFixed(3),cv:+CAR.v.toFixed(2),co:CAR.on?1:0,cs:CAR.on&&S.siren?1:0,cw:CAR.on&&S.spray?1:0});if(S.b.paddle&&S.pt>0)d.pd=S.pSide;if(W.on)Object.assign(d,{f:1,px:+W.x.toFixed(2),pz:+W.z.toFixed(2),py:+W.y.toFixed(2),ph:+W.h.toFixed(2),pm:+W.spd.toFixed(1),sw:W.swim?1:0,sl:W.sleep?1:0,si:W.play&&(W.play.k!=='slide'||W.play.t>1.4)||W.eat?1:0});if(W.ride)Object.assign(d,{rd:W.ride.id,rs:W.ride.seat});if(W.fish&&W.fish.bx!==undefined)d.fb=[+W.fish.bx.toFixed(1),+W.fish.bz.toFixed(1)];if(W.inside)Object.assign(d,{in:W.inside.key,ix:+W.inside.door.x.toFixed(1),iz:+W.inside.door.z.toFixed(1)});if(PETS.dog&&DOG.m)Object.assign(d,{dg:String(PETS.dog),dx:+DOG.x.toFixed(2),dz:+DOG.z.toFixed(2),dy:+DOG.y.toFixed(2),dh:+DOG.h.toFixed(2)});const k=JSON.stringify(d);
   if(Math.abs(S.v)>.05||(CAR.on&&Math.abs(CAR.v)>.05)||S.spray||k!==NET.last||NET.idle<=0){NET.ch.send({type:'broadcast',event:'p',payload:d});NET.last=k;NET.idle=2;}}}
  let repaint=false;
  for(const p of NET.peers.values()){if(!p.model)continue;const vis=t-p.seen<6;if(vis!==p.root.visible||p.repaint){repaint=true;p.repaint=false;}p.root.visible=vis;if(!vis){if(p.tagS)p.tagS.visible=false;if(p.wk)p.wk.visible=false;if(p.cm)p.cm.visible=false;continue;}
@@ -1245,7 +1254,7 @@ function goHome(){const H=myHome();S.x=H.spot.x;S.z=H.spot.z;S.h=H.spot.h;S.v=0;
 function renderMenu(){const lock=!S.unlock;$('#cards').classList.toggle('hide',lock);
  document.querySelectorAll('.card').forEach((c,i)=>{c.classList.toggle('locked',lock&&BOATS[i]!==S.b);c.classList.toggle('cur',!!S.hasBoat&&BOATS[i]===S.b);});
  $('#menu').appendChild($('#cards'));$('#menu h1').textContent=lock?'Menu':'Pick a boat';
- $('#sub').textContent=lock?`Boats: walk onto any dock to pick one · Robbers caught: ${MIS.caught} · People helped: ${MIS.saved}`:'Tap a boat. It waits for you at this dock';
+ $('#sub').textContent=lock?`Boats: walk onto any dock to pick one · Robbers caught: ${MIS.caught} · People helped: ${MIS.saved} · Fish caught: ${Object.values(FBOOK).reduce((a,q)=>a+q.n,0)}`:'Tap a boat. It waits for you at this dock';
  $('#resume').classList.toggle('hide',!S.started);}
 function openMenu(atHome){S.mode='menu';setSiren(false);S.spray=false;S.unlock=!!atHome;WZ.on=false;renderMenu();$('#wiz').classList.add('hide');$('#menu').classList.remove('hide');$('#hud').classList.add('hide');}
 function drive(){S.mode='drive';WZ.on=false;WZ.charOnly=false;clearInterval(NET.listT);NET.listT=null;$('#wiz').classList.add('hide');$('#menu').classList.add('hide');$('#hud').classList.remove('hide');}
@@ -1256,7 +1265,7 @@ function pick(i){initAudio();const D=S.pickDock;S.pickDock=null;if(D){S.x=D.spot
  const sp=$('#special');sp.classList.toggle('hide',!S.b.special);sp.classList.remove('on');sp.innerHTML=S.b.special?ICON[S.b.special]:'';
  head.position.set(0,models[S.b.id].userData.lightY,-S.b.len/2+.3);headT.position.set(0,-1.5,-S.b.len/2-25);
  snapCam();drive();tip(S.night?'Tap Lights, then hold Gas!':`${S.b.name}! Hold Gas to go`,3);}
-function startAtHome(){initAudio();S.started=true;if(W.inside)leaveInside(true,true);if(W.ride)endRide();if(soloSlot<0){soloSlot=mySlot();store.set('homeSlot',soloSlot);}paintHomes();placeHomeRides();
+function startAtHome(){initAudio();S.started=true;if(W.fish)endFish(true);if(W.inside)leaveInside(true,true);if(W.ride)endRide();if(soloSlot<0){soloSlot=mySlot();store.set('homeSlot',soloSlot);}paintHomes();placeHomeRides();
  if(CAR.on)carLeave();if(W.sleep)endSleep();if(W.inHouse){W.inHouse.roof.visible=true;W.inHouse=null;}boatRoot.visible=!!S.hasBoat;setDriver(false);S.v=0;setSiren(false);S.spray=false;
  const h=myHome(),c=Math.cos(h.ang),sn=Math.sin(h.ang),lx=1.2,lz=h.HD/2+1.6,x=h.x+lx*c+lz*sn,z=h.z-lx*sn+lz*c,g=groundAt(x,z);
  Object.assign(W,{on:true,x,z,y:(g?g.y:1)+.2,vy:0,ground:false,spd:0,swim:false,dive:0,h:h.ang,camYaw:h.ang});me.visible=true;me.rotation.x=0;
@@ -1564,6 +1573,42 @@ $('#uniBtn').onclick=()=>{const q=UNC;if(!q)return;LOOK.u=LOOK.u===q.u?0:q.u;app
 $('#exitBtn').onclick=()=>{if(W.inside&&!W.fading){W.sleep=null;W.eat=null;dropCarry();leaveInside();}};
 $('#closetBtn').onclick=()=>{WZ.charOnly=true;WZ.cpage=1;WZ.keepPage=true;wizShow(2);};
 $('#hotdogBtn').onclick=()=>{carryFood('hotdog');tone([523,659,784],'sine',.25,.04,3000);tip('Hot dog! Sit at a picnic table to eat it',2.5);};
+/* fishing from any dock: cast, wait for a bite, reel it in fast */
+const FISHES=[{id:'sardine',n:'Sardine',e:'🐟',a:10,b:20,w:30},{id:'mackerel',n:'Mackerel',e:'🐟',a:25,b:40,w:22},{id:'salmon',n:'Salmon',e:'🐟',a:45,b:80,w:14},{id:'tuna',n:'Tuna',e:'🐟',a:80,b:150,w:6},{id:'clown',n:'Clownfish',e:'🐠',a:8,b:12,w:10},{id:'puffer',n:'Pufferfish',e:'🐡',a:15,b:30,w:8},{id:'crab',n:'Crab',e:'🦀',a:10,b:25,w:7},{id:'octopus',n:'Octopus',e:'🐙',a:30,b:70,w:5},{id:'gold',n:'Golden fish',e:'🌟',a:30,b:50,w:2},{id:'boot',n:'Old boot',e:'👢',a:28,b:30,w:5}];
+let FBOOK;try{FBOOK=JSON.parse(store.get('fishbook')||'{}')||{};}catch(e){FBOOK={};}
+function rodKit(){const g=new THREE.Group();const rod=add(g,new THREE.Mesh(new THREE.CylinderGeometry(.012,.025,1.9,6),STD(0x3a2a1a,.5)),0,.95,0);rod.userData.rod=1;add(g,new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.06,10),STD(0x9aa0a8,.3,.7)),0,.35,.04).rotation.x=Math.PI/2;
+ const bob=new THREE.Group();add(bob,new THREE.Mesh(new THREE.SphereGeometry(.09,12,8,0,Math.PI*2,0,Math.PI/2),STD(0xd9261c,.4)),0,0,0);add(bob,new THREE.Mesh(new THREE.SphereGeometry(.09,12,8,0,Math.PI*2,Math.PI/2,Math.PI/2),STD(0xffffff,.4)),0,0,0);
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0],3));const line=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xeeeeee}));line.frustumCulled=false;
+ scene.add(g);scene.add(bob);scene.add(line);return{g,bob,line};}
+function placeKit(K,x,y,z,h,bx,by,bz){const fx=-Math.sin(h),fz=-Math.cos(h),rx=Math.cos(h),rz=-Math.sin(h);K.g.position.set(x+fx*.3+rx*.22,y+.85,z+fz*.3+rz*.22);K.g.rotation.set(0,h,0);K.g.rotateX(-.75);
+ const tip=new THREE.Vector3(0,1.9,0);K.g.updateMatrixWorld(true);K.g.localToWorld(tip);K.bob.position.set(bx,by,bz);const P=K.line.geometry.attributes.position;P.setXYZ(0,tip.x,tip.y,tip.z);P.setXYZ(1,bx,by+.05,bz);P.needsUpdate=true;}
+function kitVis(K,v){K.g.visible=K.bob.visible=K.line.visible=v;}
+let MYKIT=null;
+function fishNear(g){const b=$('#fishBtn');const ok=!!(g&&g.D)&&!W.carry&&!W.swim&&!W.inside;b.classList.toggle('hide',!ok);if(ok){b.classList.remove('bite');b.querySelector('span:last-child').textContent='Fish';b.dataset.d=JSON.stringify([g.D.cx,g.D.cz,g.D.ux,g.D.uz,g.D.half]);}}
+function startFish(){const d=JSON.parse($('#fishBtn').dataset.d||'null');if(!d)return;const[cx,cz,ux,uz,half]=d;initAudio();
+ W.x=cx+ux*(half-.7);W.z=cz+uz*(half-.7);W.y=1.28;W.h=Math.atan2(-ux,-uz);const bx=W.x+ux*5,bz=W.z+uz*5;
+ W.fish={t:0,ph:'cast',bx,bz,bite:2.5+Math.random()*4,ux,uz};if(!MYKIT)MYKIT=rodKit();kitVis(MYKIT,true);me.userData.legs.forEach(l=>l.rotation.x=0);
+ const b=$('#fishBtn');b.querySelector('span:last-child').textContent='Waiting…';tone([392,523],'sine',.2,.04,3000);tip('Wait for the bobber to dip…',2.5);}
+function endFish(quiet){W.fish=null;if(MYKIT)kitVis(MYKIT,false);const b=$('#fishBtn');b.classList.remove('bite');if(!quiet)tip('Done fishing',1.2);}
+function catchFish(){let tw=FISHES.reduce((a,f)=>a+f.w,0),r=Math.random()*tw,F=FISHES[0];for(const f of FISHES){r-=f.w;if(r<=0){F=f;break;}}
+ const cm=Math.round(F.a+Math.random()*(F.b-F.a)),bk=FBOOK[F.id]||{n:0,best:0};bk.n++;const best=cm>bk.best;bk.best=Math.max(bk.best,cm);FBOOK[F.id]=bk;store.set('fishbook',JSON.stringify(FBOOK));
+ $('#ccE').textContent=F.e;$('#ccN').textContent=F.id==='boot'?'An old boot! 😄':(bk.n===1?'New! ':'')+F.n;$('#ccS').textContent=F.id==='boot'?'Try again!':cm+' cm'+(best&&bk.n>1?' · your biggest!':'');
+ const cc=$('#catchCard');cc.classList.remove('hide');const k=cc.querySelector('.cc');k.style.animation='none';void k.offsetWidth;k.style.animation='';clearTimeout(catchFish.t);catchFish.t=setTimeout(()=>cc.classList.add('hide'),2600);
+ tone(F.id==='gold'?[523,659,784,1046,1318]:[523,659,784,1046],'sine',.3,.05,4000);if(F.id!=='boot')hearts(W.x,W.y+2,W.z);}
+function fishStep(dt,t){const F=W.fish,u=me.userData,K=S.keys;F.t+=dt;const mv=Math.hypot(J.x,J.y)>.45||K.arrowup||K.arrowdown||K.arrowleft||K.arrowright||K.w||K.a||K.s||K.d;
+ if(mv&&(F.ph!=='cast'||F.t>.4)){endFish();return;}const wy=waveH(F.bx,F.bz,t);let by=wy+.05,bx=F.bx,bz=F.bz;const b=$('#fishBtn');
+ if(F.ph==='cast'){const k=Math.min(1,F.t/.7);bx=W.x+(F.bx-W.x)*k;bz=W.z+(F.bz-W.z)*k;by=W.y+2.6*(1-k)+wy*k+Math.sin(k*Math.PI)*1.2;if(k>=1){F.ph='wait';F.t=0;tone([220],'sine',.12,.05,2000);}}
+ else if(F.ph==='wait'){by=wy+.05+Math.sin(t*3)*.03;if(F.t>F.bite){F.ph='bite';F.t=0;b.classList.add('bite');b.querySelector('span:last-child').textContent='Reel it in!';tone([880,660],'square',.08,.04,3000);}}
+ else if(F.ph==='bite'){by=wy-.12+Math.sin(t*22)*.06;if(F.t>2.3){F.ph='wait';F.t=0;F.bite=2+Math.random()*4;b.classList.remove('bite');b.querySelector('span:last-child').textContent='Waiting…';tip('It got away! Wait for the next one…',2);}}
+ else if(F.ph==='reel'){const k=Math.min(1,F.t/.8);bx=F.bx+(W.x-F.bx)*k;bz=F.bz+(W.z-F.bz)*k;by=wy+(W.y+1.6-wy)*k;if(k>=1){catchFish();F.ph='wait';F.t=0;F.bite=2.5+Math.random()*4;b.querySelector('span:last-child').textContent='Waiting…';}}
+ placeKit(MYKIT,W.x,W.y,W.z,W.h,bx,by,bz);
+ me.position.set(W.x,W.y,W.z);me.rotation.set(0,W.h,0);u.legs.forEach(l=>l.rotation.x=0);u.knees.forEach(k=>k.rotation.x=0);u.arms.forEach((a,i)=>{a.rotation.x=-1.0+(F.ph==='reel'?Math.sin(t*20)*.3:0);a.rotation.z=i?-.35:.35;});
+ const fx=-Math.sin(W.h),fz=-Math.cos(W.h),rx=Math.cos(W.h),rz=-Math.sin(W.h);tmp.set(W.x-fx*4.2+rx*2,W.y+2.8,W.z-fz*4.2+rz*2);camPos.lerp(tmp,1-Math.exp(-dt*3));camera.position.copy(camPos);camera.lookAt(W.x+fx*2.5,W.y,W.z+fz*2.5);
+ hemi.intensity=S.night?.25:.75;drawMap();}
+$('#fishBtn').onclick=()=>{if(!W.fish){startFish();return;}if(W.fish.ph==='bite'){W.fish.ph='reel';W.fish.t=0;const b=$('#fishBtn');b.classList.remove('bite');b.querySelector('span:last-child').textContent='Reeling…';tone([660,880,990],'sine',.15,.04,3000);}else if(W.fish.ph==='wait'&&W.fish.t>.5)tip('Not yet! Wait for the bobber to dip',1.5);};
+function renderFishBook(){$('#fbList').innerHTML=FISHES.map(f=>{const q=FBOOK[f.id];return q?`<div class="fbi"><b>${f.e}</b>${f.n}<small>× ${q.n}${f.id!=='boot'?' · best '+q.best+' cm':''}</small></div>`:`<div class="fbi no"><b>❔</b>???<small>not caught yet</small></div>`;}).join('');}
+$('#fishBookBtn').onclick=()=>{renderFishBook();$('#fishBook').classList.remove('hide');};$('#fbClose').onclick=()=>$('#fishBook').classList.add('hide');
+function peersFish(t){for(const p of NET.peers.values()){const on=!!(p.fb&&p.wk&&p.wk.visible&&p.root.visible);if(on){if(!p.fk)p.fk=rodKit();kitVis(p.fk,true);const w=p.wk.position;placeKit(p.fk,w.x,w.y,w.z,p.wk.rotation.y,p.fb[0],waveH(p.fb[0],p.fb[1],t)+.05,p.fb[1]);}else if(p.fk)kitVis(p.fk,false);}}
 function petNear(){if(W.swim||W.carry)return $('#petBtn').classList.add('hide');let sp=null,bd=1.3;for(const q of PETSHOP.spots){const d=Math.hypot(W.x-q.x,W.z-q.z);if(!PETS[q.k]&&d<bd){sp=q;bd=d;}}
  const b=$('#petBtn');b.classList.toggle('hide',!sp);if(sp&&b.dataset.k!==sp.k){b.dataset.k=sp.k;b.querySelector('span:last-child').textContent='Adopt the '+PNOUN[sp.k];b.querySelector('.emo').textContent={dog:'🐶',cat:'🐱',hamster:'🐹',fish:'🐟'}[sp.k];}}
 $('#petBtn').onclick=()=>{const k=$('#petBtn').dataset.k;if(!k||PETS[k])return;$('#pnTitle').textContent=`Name your ${PNOUN[k]}`;$('#pnIn').value=PNAMES[k];$('#petName').dataset.k=k;$('#petName').classList.remove('hide');};
@@ -1590,7 +1635,7 @@ function rideStep(dt,t){const R=W.ride,q=NET.peers.get(R.id),v=q?vehOf(q):null;R
  const cd=v.boat?q.b.cam[0]:CARS.find(c=>c.id===v.vid).cam[0],ch=v.boat?q.b.cam[1]:CARS.find(c=>c.id===v.vid).cam[1];tmp.set(sw.x+Math.sin(sw.yaw)*cd,sw.y+ch,sw.z+Math.cos(sw.yaw)*cd);camPos.lerp(tmp,1-Math.exp(-dt*4));camera.position.copy(camPos);camera.lookAt(sw.x-Math.sin(sw.yaw)*4,sw.y+1,sw.z-Math.cos(sw.yaw)*4);
  $('#outBtn').classList.remove('hide');hemi.intensity=S.night?.25:.75;if(S.hasBoat)boatRoot.position.set(S.x,waveH(S.x,S.z,t),S.z);drawMap();}
 function poseWalker(m,swim,moving,dt){const tx=swim&&moving?-1.3:0;m.rotation.x+=(tx-m.rotation.x)*Math.min(1,dt*6);if(!swim){m.userData.arms[0].rotation.z=m.userData.arms[1].rotation.z=0;}}
-function walkStep(dt,t){if(me.userData.shadow)me.userData.shadow.visible=!W.sleep&&!W.swim&&!W.ride;if(W.ride||W.sleep||W.eat||W.play)['#pplayBtn','#hotdogBtn','#closetBtn','#exitBtn','#uniBtn'].forEach(q=>$(q).classList.add('hide'));if(W.ride){rideStep(dt,t);return;}if(W.sleep){sleepStep(dt,t);return;}if(W.eat){eatStep(dt,t);return;}if(W.play){playStep(dt,t);return;}me.scale.set(1,1,1);const K=S.keys;let jx=J.x,jy=J.y;if(K.arrowup||K.w)jy=-1;if(K.arrowdown||K.s)jy=1;if(K.arrowleft||K.a)jx=-1;if(K.arrowright||K.d)jx=1;
+function walkStep(dt,t){if(me.userData.shadow)me.userData.shadow.visible=!W.sleep&&!W.swim&&!W.ride;if(W.ride||W.sleep||W.eat||W.play||W.fish)['#pplayBtn','#hotdogBtn','#closetBtn','#exitBtn','#uniBtn'].forEach(q=>$(q).classList.add('hide'));if(W.ride){rideStep(dt,t);return;}if(W.sleep){sleepStep(dt,t);return;}if(W.eat){eatStep(dt,t);return;}if(W.play){playStep(dt,t);return;}if(W.fish){fishStep(dt,t);return;}me.scale.set(1,1,1);const K=S.keys;let jx=J.x,jy=J.y;if(K.arrowup||K.w)jy=-1;if(K.arrowdown||K.s)jy=1;if(K.arrowleft||K.a)jx=-1;if(K.arrowright||K.d)jx=1;
  const mag=Math.min(1,Math.hypot(jx,jy)),moving=mag>.12,cy=W.camYaw,fx=-Math.sin(cy),fz=-Math.cos(cy),rx=Math.cos(cy),rz=-Math.sin(cy);
  if(moving){let mx=-fx*jy+rx*jx,mz=-fz*jy+rz*jx;const l=Math.hypot(mx,mz)||1;mx/=l;mz/=l;const sp=(W.swim?2.6:(mag>.85||K.shift?6.5:3.8))*Math.max(.35,mag)*(S.hunger<25?.7:1);
   const th=Math.atan2(-mx,-mz);W.h+=Math.atan2(Math.sin(th-W.h),Math.cos(th-W.h))*Math.min(1,dt*(W.swim?5:10));
@@ -1625,7 +1670,7 @@ function walkStep(dt,t){if(me.userData.shadow)me.userData.shadow.visible=!W.slee
  if(Math.abs(camera.fov-60)>.1){camera.fov=60;camera.updateProjectionMatrix();}
  if(W.inside)sunL.intensity=.6;hemi.intensity=W.inside?.4:S.night?(W.inHouse?.8:.25):.75;doorCheck(dt);
  boatRoot.position.set(S.x,waveH(S.x,S.z,t),S.z);
- $('#inBtn').classList.toggle('hide',!S.hasBoat||Math.hypot(W.x-S.x,W.z-S.z)>S.b.rad+4.5);carNear();homeNear(g);PGO=playNear();petNear();rideNear();petPlayNear();$('#sleepBtn').classList.toggle('hide',!(W.inHouse&&!W.swim&&Math.hypot(W.x-W.inHouse.bed.c.x,W.z-W.inHouse.bed.c.z)<2.3));drawMap();
+ $('#inBtn').classList.toggle('hide',!S.hasBoat||Math.hypot(W.x-S.x,W.z-S.z)>S.b.rad+4.5);carNear();homeNear(g);PGO=playNear();petNear();rideNear();petPlayNear();fishNear(g);$('#sleepBtn').classList.toggle('hide',!(W.inHouse&&!W.swim&&Math.hypot(W.x-W.inHouse.bed.c.x,W.z-W.inHouse.bed.c.z)<2.3));drawMap();
  if(AC)engG.gain.setTargetAtTime(0,AC.currentTime,.2);}
 
 /* who's here: players list, finder arrow, big map */
@@ -1882,7 +1927,7 @@ padBtn('#padL','padL',()=>({side:1,back:false}));padBtn('#padR','padR',()=>({sid
 /* loop */
 let last=performance.now();const perf={t:0,n:0,done:store.get('quality')!==''};
 const FG={n:0,sum:0,slow:0,low:false};
-function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;cloudsTick(dt);if(S.mode==='drive'&&raw<1){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;FG.slow=avg>1/24?FG.slow+1:0;FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
+function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;cloudsTick(dt);peersFish(S.t);if(S.mode==='drive'&&raw<1){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;FG.slow=avg>1/24?FG.slow+1:0;FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
  if(S.mode==='drive'&&CAR.on)carStep(dt,t);
  else if(S.mode==='drive'&&W.on)walkStep(dt,t);
  else if(S.mode==='drive'&&!S.hasBoat)startAtHome();
@@ -1900,7 +1945,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   const atDock=!!zone&&!!zone.spot&&Math.abs(S.v)<3;S.dockZone=atDock?zone:null;
   if(atDock!==S.atHome){S.atHome=atDock;$('#chgBoat').classList.toggle('hide',!atDock);if(atDock&&S.tipT<=0)tip('Dock! Tap Change boat to switch',2.5);}
   if((S.outT=(S.outT||0)-dt)<=0){S.outT=.2;const can=Math.abs(S.v)<2&&!!nearShore();if(can&&$('#outBtn').classList.contains('hide')&&S.tipT<=0&&!atDock)tip('Tap Get out to walk on the island',2);$('#outBtn').classList.toggle('hide',!can);}
-  if(!zone)S.filling=false;else if(b.fuel<97)S.filling=true;
+  if(!zone||zone.kind==='dock')S.filling=false;else if(b.fuel<97)S.filling=true;
   if(S.filling){if(Math.abs(S.v)<4){b.fuel=Math.min(100,b.fuel+30*dt);if(b.fuel>=100){S.filling=false;tip('Full tank!',1.5);tone([1046],'sine',.18,.05,4000);}else tip('Filling up... '+Math.round(b.fuel)+'%',1);}else tip('Slow down to fill up',1);}
   if(pf>25&&b.fuel<=25)tip('Low fuel! Find a yellow fuel dock or go home',3.5);
   if(pf>0&&b.fuel<=0){tip('Out of fuel! Drive slow to a fuel dock',4);tone([196,147],'triangle',.6,.1,1200);}
