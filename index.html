@@ -202,6 +202,13 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 .fbi{background:#eef6ff;border-radius:14px;padding:8px;text-align:center;font:700 14px system-ui;color:#0d2236}.fbi b{display:block;font-size:34px}.fbi.no{opacity:.4}.fbi small{display:block;color:#2f6bff;font-weight:700}
 #heliUD{position:fixed;left:calc(16px + var(--sl));bottom:calc(30px + var(--sb) + clamp(150px,36vmin,240px));display:none;flex-direction:column;align-items:center;gap:6px;z-index:3}body.heli #heliUD{display:flex}#heliUD .ud{width:74px;height:62px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 0 #b9c4d4;font:800 22px system-ui;display:grid;place-items:center;line-height:1;touch-action:none}#heliUD .ud span{font-size:12px;color:#0d2236}#heliUD .ud.on{background:#ffd23f}#alt{background:#0d2236;color:#fff;border-radius:10px;padding:2px 8px;font:800 13px system-ui}
 #xmasBtn.off{opacity:.45}
+.dlg{position:fixed;inset:0;background:rgba(3,20,40,.65);display:grid;place-items:center;padding:calc(12px + var(--st)) 12px calc(12px + var(--sb));z-index:7;overflow:auto}.dlg .sheet{max-height:88vh;overflow:auto;grid-template-columns:minmax(0,1fr)!important;width:min(460px,100%)}
+.lkP{margin:0;font-weight:700;color:#35506b}#lkCode{font:40px 'Lilita One',system-ui;letter-spacing:2px;text-align:center;background:#eef6ff;border-radius:16px;padding:8px;color:#0d2236}
+.lkRow{display:flex;gap:8px}.lkRow input{flex:1;min-width:0;text-transform:uppercase;font-size:22px!important;letter-spacing:1px}#lkMsg{margin:0;min-height:1.3em;font-weight:800}#lkMsg.ok{color:#1b7a43}
+#esOn.off{background:#8a97a6}#esList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.esi{background:#eef6ff;border-radius:14px;padding:8px 10px;text-align:left;font:800 16px Nunito,system-ui;color:#0d2236;min-height:52px}.esi small{display:block;font-weight:700;color:#2f6bff;font-size:13px}
+#esWord{position:fixed;left:50%;top:calc(64px + var(--st));transform:translate(-50%,-6px);background:#fff;color:#0d2236;font:24px 'Lilita One',system-ui;padding:8px 16px;border-radius:999px;box-shadow:0 5px 0 rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#esWord.show{opacity:1;transform:translate(-50%,0)}#esWord.at{top:var(--ey);left:var(--ex)}
 #doorFade{position:fixed;inset:0;pointer-events:none;background:#0d1626;opacity:0;transition:opacity .22s;z-index:4}#doorFade.on{opacity:1}
 #sleepFade{position:fixed;inset:0;pointer-events:none;background:#07122a;opacity:0;transition:opacity 1.5s}#sleepFade.on{opacity:.72;transition:opacity 2.5s}
 body.sleeping #joy,body.sleeping #jump{opacity:.45}
@@ -344,6 +351,8 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
     <button id="mpOpen" class="ib" aria-label="Change world"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0d2236" stroke-width="2.4"/><path d="M3.5 12h17M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#0d2236" stroke-width="2"/></svg></span><span class="il">World</span></button>
     <button id="homeBtn" class="ib" aria-label="My home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#0d2236" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" fill="#0d2236"/></svg></span><span class="il">Home</span></button>
     <button id="xmasBtn" class="ib" aria-label="Snow and Christmas on or off"><span class="ic" style="font-size:22px;line-height:1">🎄</span><span class="il">Snow</span></button>
+    <button id="esBtn" class="ib" aria-label="Spanish words"><span class="ic" style="font-size:22px;line-height:1">🗣️</span><span class="il">Español</span></button>
+    <button id="linkBtn" class="ib" aria-label="Link iPad and phone"><span class="ic" style="font-size:22px;line-height:1">🔗</span><span class="il">Link</span></button>
     <button id="fishBookBtn" class="ib" aria-label="Fish book"><span class="ic" style="font-size:22px;line-height:1">🎣</span><span class="il">Fish</span></button>
     <button id="charBtn" class="ib" aria-label="My character"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#0d2236"/><path d="M4 21c.6-5 4-7.5 8-7.5s7.4 2.5 8 7.5z" fill="#0d2236"/></svg></span><span class="il">Me</span></button>
   </div>
@@ -356,6 +365,14 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
 <div id="icePick" class="hide pickD" role="dialog" aria-modal="true" aria-labelledby="ipTitle"><div class="sheet"><div class="sh"><h2 id="ipTitle">🍦 Pick your ice cream</h2><button type="button" id="ipClose" class="x">Close</button></div><div class="seg" id="ipCup"><button type="button" data-c="c" class="on">Cone</button><button type="button" data-c="u">Cup</button></div><div id="ipList" class="pgrid"></div></div></div>
 <div id="balPick" class="hide pickD" role="dialog" aria-modal="true" aria-labelledby="bpTitle"><div class="sheet"><div class="sh"><h2 id="bpTitle">🎈 Pick a balloon</h2><button type="button" id="bpClose" class="x">Close</button></div><div id="bpShapes" class="seg"></div><div id="bpList" class="pgrid"></div></div></div>
 <div id="catchCard" class="hide"><div class="cc"><div id="ccE">🐟</div><div id="ccN">Salmon</div><div id="ccS">52 cm</div></div></div>
+<div id="esWord" aria-live="polite"></div>
+<div id="esDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="esTitle"><div class="sheet"><div class="sh"><h2 id="esTitle">🗣️ Español</h2><button type="button" id="esClose" class="x">Close</button></div>
+ <button type="button" id="esOn" class="big alt">🔊 Spanish voice: On</button><p class="lkP">Words Leo has heard. Tap one to hear it again.</p><div id="esList"></div></div></div>
+<div id="linkDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="lkTitle"><div class="sheet"><div class="sh"><h2 id="lkTitle">🔗 Link iPad and phone</h2><button type="button" id="lkClose" class="x">Close</button></div>
+ <p class="lkP">This device's family code</p><div id="lkCode">…</div>
+ <p class="lkP">On the other iPad or phone, open Menu → Link and type this code. Coins, fish, pets, clothes, snowmen and Spanish words become the same on both.</p>
+ <div class="lkRow"><input id="lkIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-1234" aria-label="Family code from the other device"><button type="button" id="lkGo" class="big">Link</button></div>
+ <p id="lkMsg" class="msg dark" role="status"></p></div></div>
 <div id="fishBook" class="hide" role="dialog" aria-modal="true" aria-labelledby="fbTitle"><div class="sheet"><div class="sh"><h2 id="fbTitle">🎣 Fish book</h2><button type="button" id="fbClose" class="x">Close</button></div><div id="fbList"></div></div></div>
 <div id="petName" class="hide" role="dialog" aria-modal="true" aria-labelledby="pnTitle">
   <div class="sheet">
@@ -481,11 +498,33 @@ siren:'<svg viewBox="0 0 24 24"><path d="M6 18v-6a6 6 0 0 1 12 0v6z" fill="#ff2b
 water:'<svg viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" fill="#2a8fe0"/></svg><span>Water</span>'};
 $('#mute').innerHTML=ICON.snd;$('#todBtn').innerHTML=ICON.moon;
 
-const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
-const BUILD='2026.12.15-8';
+/* progress shared between devices with a family code (Supabase table progress) */
+const SYNCK=['boatName','boatColor','look','homeSlot','coins','caught','saved','fishbook','fishbox','food','pets','snowmen','eswords'],SYMAX={coins:1,caught:1,saved:1};
+const SY={t:null,busy:false,ts:{},sb:()=>{throw new Error('not ready');}};try{SY.ts=JSON.parse(localStorage.getItem('_syncts')||'{}')||{};}catch(e){}
+const store={get:k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}if(SYNCK.includes(k)){SY.ts[k]=Date.now();try{localStorage.setItem('_syncts',JSON.stringify(SY.ts));}catch(e){}syncSoon();}}};
+function syncCode(){try{return localStorage.getItem('famCode')||'';}catch(e){return '';}}
+function syncSoon(){if(!syncCode())return;clearTimeout(SY.t);SY.t=setTimeout(()=>syncPush(),4000);}
+function syncMerge(rem,preferRemote){const R=rem&&rem.data||{},RT=rem&&rem.ts||{},data={},ts={},changed={};const J=v=>{try{return JSON.parse(v)||{};}catch(e){return{};}};
+ for(const k of SYNCK){let lv='';try{lv=localStorage.getItem(k)||'';}catch(e){}const lt=preferRemote?0:(SY.ts[k]||0),rv=R[k],rt=RT[k]||0;let v=lv,t=SY.ts[k]||0;
+  if(typeof rv==='string'&&rv!==''){
+   if(SYMAX[k]){v=String(Math.max(parseInt(lv)||0,parseInt(rv)||0));t=Math.max(t,rt);}
+   else if(k==='fishbook'){const a=J(lv),b=J(rv);for(const id in b){const x=a[id]||{n:0,best:0},y=b[id]||{};a[id]={n:Math.max(x.n||0,y.n||0),best:Math.max(x.best||0,y.best||0)};}v=JSON.stringify(a);t=Math.max(t,rt);}
+   else if(k==='eswords'){const a=J(lv),b=J(rv);for(const w in b){const x=a[w],y=b[w];a[w]=x?{en:x.en||y.en,n:Math.max(x.n||0,y.n||0)}:y;}v=JSON.stringify(a);t=Math.max(t,rt);}
+   else if(rt>lt||lv===''){v=rv;t=rt;}}
+  if(v!==''){data[k]=v;ts[k]=t;}if(v!==lv)changed[k]=v;}
+ return{data,ts,changed};}
+function syncApply(M){for(const k in M.changed){try{localStorage.setItem(k,M.changed[k]);}catch(e){}SY.ts[k]=M.ts[k]||Date.now();}try{localStorage.setItem('_syncts',JSON.stringify(SY.ts));}catch(e){}return Object.keys(M.changed).length;}
+async function syncGet(code){const r=await SY.sb().rpc('get_progress',{p_code:code});if(r.error)throw r.error;return r.data;}
+async function syncPush(){const code=syncCode();if(!code||SY.busy)return;SY.busy=true;try{const rem=await syncGet(code);if(rem===null){SY.busy=false;return;}const M=syncMerge(rem,false);await SY.sb().rpc('save_progress',{p_code:code,p_data:M.data,p_ts:M.ts});SY.last=Date.now();}catch(e){}SY.busy=false;}
+async function syncPull(){const code=syncCode();if(!code)return;try{const rem=await syncGet(code);if(!rem)return;const M=syncMerge(rem,false);
+  if(Object.keys(M.changed).length&&!S.started){let rl=0;try{rl=+sessionStorage.getItem('syRl')||0;}catch(e){}if(Date.now()-rl>15000){syncApply(M);try{sessionStorage.setItem('syRl',Date.now());}catch(e){}location.reload();return;}}
+  await SY.sb().rpc('save_progress',{p_code:code,p_data:M.data,p_ts:M.ts});}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(SY.t);syncPush();}else if(Date.now()-(SY.last||0)>60000)syncSoon();});
+const BUILD='2026.12.16-1';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
-const reloadGame=()=>{try{if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n)));}catch(e){}location.reload();};
+const reloadGame=()=>{let done=false;const go=()=>{if(!done){done=true;location.reload();}};setTimeout(go,1500);try{if(window.caches)caches.delete('leo-pages-v1').finally(go);else go();}catch(e){go();}};
 $('#upd').onclick=reloadGame;
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 checkUpdate();setInterval(()=>{if(S.mode==='menu'&&!document.hidden)checkUpdate();},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 function main(){
@@ -1167,7 +1206,7 @@ function paintHomes(){const own={},ownN={};if(NET.world){own[NET.slot]=NET.color
  HSIGN.forEach((H,sl)=>{const c=own[sl],n=ownN[sl],txt=c!==undefined&&n?(String(n).toUpperCase()+"'S"):H.def,bg=c!==undefined?hex(PCOL[c]):'#ffffff',fg=c!==undefined?'#ffffff':'#0d2236',k=txt+bg;if(H.cur!==k){H.cur=k;H.ms.forEach(m=>relabel(m,txt,bg,fg));}});
  homes.forEach(h=>{const c=own[h.slot];h.owner=c===undefined?null:c;h.roofM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.flagM.color.setHex(c===undefined?0xf2f2f2:PCOL[c]);h.blanketM.color.setHex(c===undefined?0x8a8f98:PCOL[c]);h.doorP.rotation.y=-1.75;});
  BOATS.forEach(b=>{const v=models[b.id].userData.vestM;if(v)v.color.setHex(PCOL[NET.color]);});}
-const getSb=()=>{if(!window.supabase)throw new Error('offline');return sb=sb||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});};
+const getSb=()=>{if(!window.supabase)throw new Error('offline');return sb=sb||window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});};SY.sb=getSb;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mpMsg=(t,ok)=>{$('#mpMsg').textContent=t||'';$('#mpMsg').classList.toggle('ok',!!ok);};
 let takenHint=[];
@@ -1460,7 +1499,7 @@ function renderFoods(){$('#foods').innerHTML=FOODS.filter(f=>!f.stand).map(f=>`<
 function openFridge(){renderFoods();$('#foodPick').classList.remove('hide');tone([660,880],'sine',.15,.03,3000);}
 $('#fpClose').onclick=()=>$('#foodPick').classList.add('hide');
 $('#foods').onclick=e=>{const b=e.target.closest('.food');if(!b||b.disabled)return;const id=b.dataset.f;if(!(STOCK[id]>0))return;STOCK[id]--;saveStock();$('#foodPick').classList.add('hide');carryFood(id);tip(`Take the ${FOODS.find(f=>f.id===id).name.toLowerCase()} to the table`,2.5);};
-function carryFood(id){dropCarry();const m=L1(makeFood(id));m.position.set(0,-.24,-.06);me.userData.elbows[1].add(m);W.carry={id,m};}
+function carryFood(id){dropCarry();esFood(id);const m=L1(makeFood(id));m.position.set(0,-.24,-.06);me.userData.elbows[1].add(m);W.carry={id,m};}
 function dropCarry(){if(W.carry){W.carry.m.parent&&W.carry.m.parent.remove(W.carry.m);W.carry=null;}}
 function homeNear(g){const h=W.inHouse,show=(id,on)=>$(id).classList.toggle('hide',!on);
  show('#fridgeBtn',!!h&&!W.carry&&Math.hypot(W.x-h.fridge.x,W.z-h.fridge.z)<1.7);
@@ -1619,7 +1658,7 @@ renderer.domElement.addEventListener('pointerup',e=>{const d=PB.dn;PB.dn=null;if
  RV.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);RC.setFromCamera(RV,camera);RC.layers.mask=camera.layers.mask;let best=null,bd=1e9;
  for(const T of petTargets()){const P=T.pos();if(Math.hypot(W.x-P.x,W.z-P.z)>12)continue;const hits=RC.intersectObject(T.o,true);
   let dist=hits.length?hits[0].distance:1e9;if(!hits.length){const sp=new THREE.Vector3(P.x,P.y-.5,P.z);if(RC.ray.distanceToPoint(sp)<.7)dist=camera.position.distanceTo(sp);}if(dist<bd){bd=dist;best=T;}}
- if(best){PB.c=best.c;PB.pos=best.pos;PB.t0=performance.now();const b=$('#petBubble');b.innerHTML=`<button type="button" data-a="0">${best.c.txt}</button>`+(best.c.alt?`<button type="button" class="alt" data-a="1">${best.c.alt.txt}</button>`:'');b.classList.remove('hide');tone([880],'sine',.08,.03,2000);}});
+ if(!best){esTap(e);return;}{const ep=ESPET[best.c.k];if(ep)esSay(ep[0],ep[1],{at:[e.clientX,e.clientY],cd:800});}if(best){PB.c=best.c;PB.pos=best.pos;PB.t0=performance.now();const b=$('#petBubble');b.innerHTML=`<button type="button" data-a="0">${best.c.txt}</button>`+(best.c.alt?`<button type="button" class="alt" data-a="1">${best.c.alt.txt}</button>`:'');b.classList.remove('hide');tone([880],'sine',.08,.03,2000);}});
 $('#petBubble').onclick=e=>{const bt=e.target.closest('button');if(!bt||!PB.c)return;const c=bt.dataset.a==='1'?PB.c.alt:PB.c;PB.c=null;$('#petBubble').classList.add('hide');
  if(c.k==='dogcome'){DOG.stay=false;DOG.idle=0;tone([659,880],'sine',.2,.04,3000);tip(`${PETS.dog} is coming with you!`,2);hearts(DOG.x,DOG.y+.9,DOG.z);return;}
  if(c.k==='dogstay'){DOG.stay=true;DOG.idle=0;tone([523,392],'sine',.2,.04,3000);tip(`${PETS.dog} will wait at the dog house`,2);return;}
@@ -1653,7 +1692,7 @@ function startFish(){const d=JSON.parse($('#fishBtn').dataset.d||'null');if(!d)r
  const b=$('#fishBtn');b.querySelector('span:last-child').textContent='Waiting…';tone([392,523],'sine',.2,.04,3000);tip('Wait for the bobber to dip…',2.5);}
 function endFish(quiet){W.fish=null;if(MYKIT)kitVis(MYKIT,false);const b=$('#fishBtn');b.classList.remove('bite');if(!quiet)tip('Done fishing',1.2);}
 function catchFish(){let tw=FISHES.reduce((a,f)=>a+f.w,0),r=Math.random()*tw,F=FISHES[0];for(const f of FISHES){r-=f.w;if(r<=0){F=f;break;}}
- const cm=Math.round(F.a+Math.random()*(F.b-F.a)),bk=FBOOK[F.id]||{n:0,best:0};bk.n++;const best=cm>bk.best;bk.best=Math.max(bk.best,cm);FBOOK[F.id]=bk;store.set('fishbook',JSON.stringify(FBOOK));
+ esFish(F);const cm=Math.round(F.a+Math.random()*(F.b-F.a)),bk=FBOOK[F.id]||{n:0,best:0};bk.n++;const best=cm>bk.best;bk.best=Math.max(bk.best,cm);FBOOK[F.id]=bk;store.set('fishbook',JSON.stringify(FBOOK));
  $('#ccE').textContent=F.e;$('#ccN').textContent=F.id==='boot'?'An old boot! 😄':(bk.n===1?'New! ':'')+F.n;$('#ccS').textContent=F.id==='boot'?'Try again!':cm+' cm'+(best&&bk.n>1?' · your biggest!':'');
  const cc=$('#catchCard');cc.classList.remove('hide');const k=cc.querySelector('.cc');k.style.animation='none';void k.offsetWidth;k.style.animation='';clearTimeout(catchFish.t);catchFish.t=setTimeout(()=>cc.classList.add('hide'),2600);
  tone(F.id==='gold'?[523,659,784,1046,1318]:[523,659,784,1046],'sine',.3,.05,4000);if(F.id!=='boot')hearts(W.x,W.y+2,W.z);}
@@ -1743,7 +1782,7 @@ function netToggle(){if(S.b.id!=='fishing')return;initAudio();const R=models.fis
  if(!SEA.net){if(nearShore()||S.dockZone){tip('Go out to sea to drop the net',2);return;}if(W.fish)endBoatFish(true);SEA.net=1;SEA.netT=0;SEA.netD=0;SEA.full=false;tone([330,262],'sine',.3,.05,2500);tip('Net down! Drive slowly to fill it',2.5);return;}
  const n=Math.min(6,Math.floor(SEA.netD/12));SEA.net=0;spb.classList.remove('on');R.cable.scale.y=1;R.cable.position.y=-.5;R.net.position.y=-1;
  if(n<1){tip('The net is empty. Drive around with it down',2.2);return;}let big=null;for(let i=0;i<n;i++){const F=pickSea(),cm=Math.round(F.a+Math.random()*(F.b-F.a));logCatch(F,cm);if(!big||cm>big.cm)big={F,cm};}
- saveBox();showCard('🕸️',`Net catch: ${n} fish!`,`Biggest: ${big.F.n} ${big.cm} cm`);tone([523,659,784,1046,1318],'sine',.35,.05,4000);hearts(S.x,3,S.z);}
+ esSay('¡Una red llena de peces!','A net full of fish!',{cd:300});saveBox();showCard('🕸️',`Net catch: ${n} fish!`,`Biggest: ${big.F.n} ${big.cm} cm`);tone([523,659,784,1046,1318],'sine',.35,.05,4000);hearts(S.x,3,S.z);}
 function startBoatFish(){initAudio();const d=deckSpot(),fx=-Math.sin(S.h),fz=-Math.cos(S.h),rx=Math.cos(S.h),rz=-Math.sin(S.h);
  W.fish={t:0,ph:'cast',boat:true,ox:rx*6.5+fx*.5,oz:rz*6.5+fz*.5,bite:2+Math.random()*4};W.fish.bx=S.x+W.fish.ox;W.fish.bz=S.z+W.fish.oz;if(!MYKIT)MYKIT=rodKit();kitVis(MYKIT,true);
  me.visible=true;const b=$('#fishBtn');b.querySelector('span:last-child').textContent='Waiting…';tone([392,523],'sine',.2,.04,3000);tip('Fishing at sea! Big fish live out here…',2.5);}
@@ -1838,6 +1877,81 @@ $('#snowBtn').onclick=()=>{if(W.snowB)return;initAudio();const fx=-Math.sin(W.h)
  const m=snowman(NET.color);m.position.set(x,g.y,z);m.rotation.y=W.h+Math.PI;scene.add(m);W.snowB={t:0,x,z,y:g.y,h:W.h+Math.PI,m};tone([392,523],'sine',.2,.04,3000);};
 $('#xmasBtn').onclick=()=>{setXmas(!XMAS.on);tip(XMAS.on?'Merry Christmas! ❄️🎄':'Snow is off',2);};
 function loadSnowmen(){try{const L=JSON.parse(store.get('snowmen')||'[]');for(const[x,z,y,h]of L.slice(-5)){const m=snowman(NET.color);m.position.set(x,y,z);m.rotation.y=h;scene.add(m);MYSNOW.push({x,z,y,h,g:m});SOLIDS.push({x,z,a:0,hw:.5,hd:.5});}}catch(e){}}
+/* Spanish words: spoken with the device voice (Chilean words), shown in a bubble, kept in the word book */
+const ES={on:store.get('spanish')!=='0',v:null,last:{},words:(()=>{try{return JSON.parse(store.get('eswords')||'{}')||{};}catch(e){return{};}})()};
+function esVoice(){if(!window.speechSynthesis)return null;const V=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));const by=re=>V.find(v=>re.test(v.lang.replace('_','-')));ES.v=by(/es-CL/i)||by(/es-419/i)||by(/es-US/i)||by(/es-MX/i)||by(/es-(AR|CO|PE)/i)||V[0]||null;return ES.v;}
+if(window.speechSynthesis){esVoice();speechSynthesis.onvoiceschanged=esVoice;}
+function esSay(es,en,o){o=o||{};if(!es)return;const now=performance.now(),cd=o.cd||1500;if(ES.last[es]!==undefined&&now-ES.last[es]<cd)return;if(o.soft&&window.speechSynthesis&&speechSynthesis.speaking)return;ES.last[es]=now;
+ const w=$('#esWord');w.textContent='🗣️ '+es;w.classList.toggle('at',!!o.at);if(o.at){w.style.setProperty('--ex',o.at[0]+'px');w.style.setProperty('--ey',Math.max(60,o.at[1]-70)+'px');}w.classList.add('show');clearTimeout(esSay.t);esSay.t=setTimeout(()=>w.classList.remove('show'),1800);
+ const q=ES.words[es]||{en,n:0};q.n++;q.en=en||q.en;ES.words[es]=q;clearTimeout(esSay.s);esSay.s=setTimeout(()=>store.set('eswords',JSON.stringify(ES.words)),1500);
+ if(!ES.on||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(es.replace(/[¡!]/g,''));u.lang=(ES.v&&ES.v.lang)||'es-CL';if(ES.v)u.voice=ES.v;u.rate=.85;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
+// action buttons: matched on the button's current English text (first match wins)
+const ESB=[[/reel/i,'¡Tira, tira!','Reel it in!'],[/ride with/i,'¡Voy con mi amigo!','Ride along'],[/ride along/i,'¡Voy con mi amigo!','Ride along'],[/come with/i,'¡Ven conmigo!','Come with me!'],[/stay home/i,'¡Quédate en casa!','Stay home'],[/fetch/i,'¡Busca la pelota!','Fetch!'],
+ [/play with/i,'¡A jugar con el gato!','Play with the cat'],[/pet /i,'¡Acariciar al hámster!','Pet the hamster'],[/feed/i,'¡Dar de comer a los peces!','Feed the fish'],
+ [/^jump/i,'¡Saltar!','Jump'],[/^dive/i,'¡Bucear!','Dive'],[/get out/i,'¡Bajarse!','Get out'],[/go outside/i,'¡Salir!','Go outside'],[/get in boat/i,'¡Subirse al bote!','Get in the boat'],[/get in car/i,'¡Subirse al auto!','Get in the car'],
+ [/ride bike/i,'¡Andar en bicicleta!','Ride the bike'],[/ride scooter/i,'¡Andar en monopatín!','Ride the scooter'],[/police car/i,'¡Manejar el auto de policía!','Drive the police car'],[/ambulance/i,'¡Manejar la ambulancia!','Drive the ambulance'],[/fire truck/i,'¡Manejar el carro bomba!','Drive the fire truck'],
+ [/rescue helicopter/i,'¡Volar el helicóptero de rescate!','Fly the rescue helicopter'],[/police helicopter/i,'¡Volar el helicóptero de policía!','Fly the police helicopter'],[/fire helicopter/i,'¡Volar el helicóptero de bomberos!','Fly the fire helicopter'],[/fly/i,'¡Volar el helicóptero!','Fly the helicopter'],[/drive/i,'¡Manejar!','Drive'],
+ [/pick a boat/i,'¡Elegir un bote!','Pick a boat'],[/change boat/i,'¡Cambiar de bote!','Change boat'],[/fridge/i,'¡El refri!','The fridge'],[/^\W*eat/i,'¡A comer!','Eat'],[/get food/i,'¡Comprar comida!','Buy food'],
+ [/rope/i,'¡Rescate con cuerda!','Rope rescue'],[/catch/i,'¡Atrapa al ladrón!','Catch the robber'],[/help/i,'¡Vamos a ayudar!','Help'],[/slide/i,'¡Por el resbalín!','Down the slide'],[/swing/i,'¡A columpiarse!','Swing'],[/spin/i,'¡A dar vueltas!','Spin'],[/push/i,'¡Empuja!','Push'],
+ [/adopt/i,'¡Adoptar una mascota!','Adopt a pet'],[/play/i,'¡A jugar!','Play'],[/hot dog/i,'¡Un completo, por favor!','A hot dog, please'],[/ice cream/i,'¡Un helado, por favor!','An ice cream, please'],[/get a balloon/i,'¡Un globo, por favor!','A balloon, please'],[/let it go/i,'¡Chao, globo!','Bye, balloon!'],
+ [/sell/i,'¡Vender pescado!','Sell fish'],[/snowman/i,'¡Hacer un mono de nieve!','Build a snowman'],[/fish/i,'¡A pescar!','Go fishing'],[/take off/i,'¡Sacarse el uniforme!','Take off the uniform'],[/uniform/i,'¡Ponerse el uniforme!','Put on the uniform'],[/clothes/i,'¡Cambiarse de ropa!','Change clothes'],
+ [/sleep/i,'¡A dormir!','Go to sleep'],[/lights/i,'¡Las luces!','The lights'],[/horn/i,'¡La bocina!','The horn'],[/paddle left/i,'¡Remar a la izquierda!','Paddle left'],[/paddle right/i,'¡Remar a la derecha!','Paddle right'],[/^\W*back/i,'¡Hacia atrás!','Back'],
+ [/up/i,'¡Arriba!','Up'],[/down/i,'¡Abajo!','Down'],[/brake/i,'¡Frenar!','Brake'],[/^gas/i,'¡Acelerar!','Go faster']];
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hud button,#acts button,#petBubble button');if(!b||['back','todBtn','mute'].includes(b.id))return;
+ if(b.id==='special'){const k=S.b&&S.b.special||(CAR.on&&CAR.d.special)||'';const m={siren:['¡La sirena!','The siren'],water:['¡Agua!','Water'],net:[SEA&&SEA.net?'¡Subir la red!':'¡Tirar la red!',SEA&&SEA.net?'Pull up the net':'Drop the net']}[CAR.on?(CAR.d.special||''):k]||['¡Ahora!','Now!'];esSay(m[0],m[1]);return;}
+ const t=(b.textContent||'').trim();for(const[re,es,en]of ESB)if(re.test(t)){esSay(es,en,{cd:/gas|brake|paddle|^\W*(up|down)/i.test(t)?6000:1200});return;}},true);
+// names of things: food, catches, pets, vehicles, places
+const ESF={burger:['una hamburguesa','a burger'],fries:['papas fritas','fries'],water:['agua','water'],fruit:['una manzana','an apple'],pizza:['una pizza','a pizza'],hotdog:['un completo','a hot dog']};
+const ESI=[['helado de frutilla','strawberry ice cream'],['helado de chocolate','chocolate ice cream'],['helado de vainilla','vanilla ice cream'],['helado de menta','mint ice cream']];
+const ESFISH={sardine:['¡Una sardina!','A sardine!'],mackerel:['¡Una caballa!','A mackerel!'],salmon:['¡Un salmón!','A salmon!'],tuna:['¡Un atún!','A tuna!'],clown:['¡Un pez payaso!','A clownfish!'],clownfish:['¡Un pez payaso!','A clownfish!'],puffer:['¡Un pez globo!','A pufferfish!'],pufferfish:['¡Un pez globo!','A pufferfish!'],
+ crab:['¡Una jaiba!','A crab!'],octopus:['¡Un pulpo!','An octopus!'],gold:['¡Un pez dorado!','A golden fish!'],golden:['¡Un pez dorado!','A golden fish!'],boot:['¡Una bota vieja!','An old boot!'],sword:['¡Un pez espada!','A swordfish!'],swordfish:['¡Un pez espada!','A swordfish!'],shark:['¡Un tiburón!','A shark!'],chest:['¡Un cofre del tesoro!','A treasure chest!']};
+function esFood(id){if(!id)return;if(id.startsWith('ice')){const f=ESI[+id[3]||0];if(f)esSay(f[0],f[1],{cd:300});return;}const f=ESF[id];if(f)esSay(f[0],f[1],{cd:300});}
+function esFish(F){const f=ESFISH[F.id]||[('¡Un pez!'),'A fish!'];esSay(f[0],f[1],{cd:300});}
+const ESPET={dog:['el perro','the dog'],dogcome:['el perro','the dog'],cat:['el gato','the cat'],hamster:['el hámster','the hamster'],fish:['los peces','the fish']};
+const ESCAR={police:['el auto de policía','the police car'],ambulance:['la ambulancia','the ambulance'],firetruck:['el carro bomba','the fire truck'],heli_rescue:['el helicóptero de rescate','the rescue helicopter'],heli_police:['el helicóptero de policía','the police helicopter'],heli_fire:['el helicóptero de bomberos','the fire helicopter'],bike:['la bicicleta','the bike'],scooter:['el monopatín','the scooter']};
+const ESBOAT={speed:['la lancha','the speed boat'],police:['la lancha de policía','the police boat'],jet:['la moto de agua','the jet ski'],fire:['la lancha de bomberos','the fire boat'],fishing:['el barco pesquero','the fishing boat'],canoe:['la canoa','the canoe']};
+const ESROOM={home:['¡Mi casa!','My house!'],shop:['la tienda','the shop'],police:['la comisaría','the police station'],fire:['el cuartel de bomberos','the fire station'],pet:['la tienda de mascotas','the pet shop'],hosp:['el hospital','the hospital']};
+function esPlaces(){const L=[];const P=(x,z,r,es,en)=>{if(isFinite(x)&&isFinite(z))L.push({x,z,r,es,en});};
+ P(SX,SZ,8,'la comisaría','the police station');P(-SX,SZ,8,'el hospital','the hospital');P(-SX,-SZ,8,'el cuartel de bomberos','the fire station');P(18.75,-18.75,6,'la bencinera','the gas station');
+ for(const D of DOORS){if(D.I&&D.I.key==='shop')P(D.x,D.z,5,'la tienda','the shop');if(D.I&&D.I.key==='pet')P(D.x,D.z,5,'la tienda de mascotas','the pet shop');}
+ if(PG)P(PG.x,PG.z,7,'la plaza de juegos','the playground');if(HOTDOG)P(HOTDOG.x,HOTDOG.z,4,'el carro de completos','the hot dog stand');if(MARKET)P(MARKET.x,MARKET.z,4,'la pescadería','the fish market');if(BALST)P(BALST.x,BALST.z,3.5,'los globos','the balloons');
+ if(typeof LHX!=='undefined')P(LHX,LHZ,8,'el faro','the lighthouse');homes.forEach(h=>P(h.x,h.z,Math.max(h.HW,h.HD)*.6+1,h.slot===mySlot()?'mi casa':'la casa','the house'));
+ return L;}
+const ESP={t:0,last:'',L:null};
+function esPlaceTick(dt){if((ESP.t-=dt)>0||S.mode!=='drive')return;ESP.t=.5;if(!ESP.L)ESP.L=esPlaces();let cur='';
+ if(W.on&&!W.inside){const g=groundAt(W.x,W.z,W.y);if(W.swim)cur='¡A nadar!|Swim!';else if(g&&g.B)cur='el puente|the bridge';else if(g&&g.D)cur='el muelle|the dock';
+  else if(XMAS.on&&RINK&&W.onIce)cur='la pista de hielo|the ice rink';else if(XMAS.on&&Math.hypot(W.x,W.z)<6)cur='el árbol de Navidad|the Christmas tree';
+  else for(const q of ESP.L)if(Math.hypot(W.x-q.x,W.z-q.z)<q.r){cur=q.es+'|'+q.en;break;}}
+ else if(!W.on&&S.hasBoat&&!CAR.on&&Math.hypot(S.x,S.z)>CEN.r+25&&!isles.some(I=>Math.hypot(S.x-I.x,S.z-I.z)<I.r+12))cur='el mar|the sea';
+ if(cur&&cur!==ESP.last){const[es,en]=cur.split('|');esSay(es,en,{cd:60000,soft:true});}ESP.last=cur;}
+function esTap(e){RC.params.Points={threshold:0};const hits=RC.intersectObjects(scene.children,true).filter(h=>h.distance<160&&!h.object.isPoints&&!h.object.isSprite&&h.object.visible!==false);const at=[e.clientX,e.clientY];
+ const say=(a)=>{if(a)esSay(a[0],a[1],{at,cd:800});return !!a;};
+ if(!hits.length){if(RC.ray.direction.y>.1)say(['el cielo','the sky']);return;}const h=hits[0],p=h.point;
+ for(let o=h.object;o;o=o.parent){if(o===me)return say(['¡Yo!','Me!']);if(o===XTREE)return say(['el árbol de Navidad','the Christmas tree']);if(RINK&&o===RINK.g)return say(['la pista de hielo','the ice rink']);if(o===DOG.m)return say(['el perro','the dog']);
+  if(MYSNOW.some(q=>q.g===o))return say(['el mono de nieve','the snowman']);for(const pp of NET.peers.values()){if(pp.snG===o)return say(['el mono de nieve','the snowman']);if(pp.root===o)return say([pp.wk&&h.object.parent&&pp.b&&!pp.f?'el bote de mi amigo':'mi amigo',pp.f?'my friend':"my friend's boat"]);}
+  for(const id in carModels)if(carModels[id]===o||dispModels[id]===o)return say(ESCAR[id]);if(o===boatRoot)return say(S.b&&ESBOAT[S.b.id]);for(const id in models)if(models[id]===o)return say(ESBOAT[id]);if(ICE.g&&o===ICE.g)return say(['el carro de helados','the ice cream truck']);
+  if(o===ocean)return say(['el mar','the sea']);if(CLOUDS.includes(o))return say(['las nubes','the clouds']);}
+ if(p.y>30)return say(['las nubes','the clouds']);
+ if(!ESP.L)ESP.L=esPlaces();let best=null,bd=1e9;for(const q of ESP.L){const d=Math.hypot(p.x-q.x,p.z-q.z);if(d<q.r&&d<bd){bd=d;best=q;}}if(best)return say([best.es,best.en]);
+ for(const I of isles){const pl=I.palms||[];for(const t of pl){const tx=Array.isArray(t)?t[0]:t.x,tz=Array.isArray(t)?t[1]:t.z;if(Math.hypot(p.x-tx,p.z-tz)<1.8&&p.y>(I.flatY||1)+.8)return say(['la palmera','the palm tree']);}}
+ const g=groundAt(p.x,p.z,p.y+.5);if(!g)return say(['el mar','the sea']);if(g.B)return say(['el puente','the bridge']);if(g.D)return say(['el muelle','the dock']);if(g.IN)return;if(g.h)return say(['la casa','the house']);
+ if(g.I){if(XMAS.on)return say(['la nieve','the snow']);const d=Math.hypot(p.x-g.I.x,p.z-g.I.z);return say(d>g.I.r*.78&&!g.I.cen?['la arena','the sand']:['el pasto','the grass']);}}
+function renderEs(){$('#esOn').textContent=ES.on?'🔊 Spanish voice: On':'🔈 Spanish voice: Off';$('#esOn').classList.toggle('off',!ES.on);const W2=Object.entries(ES.words).sort((a,b)=>a[0].replace(/[¡!]/g,'').localeCompare(b[0].replace(/[¡!]/g,''),'es'));
+ $('#esList').innerHTML=W2.length?W2.map(([es,q])=>`<button type="button" class="esi" data-es="${esc(es)}">🔊 ${esc(es)}<small>${esc(q.en||'')}</small></button>`).join(''):'<p class="lkP">No words yet. Tap buttons and things in the game to hear Spanish.</p>';}
+$('#esBtn').onclick=()=>{renderEs();$('#esDlg').classList.remove('hide');};$('#esClose').onclick=()=>$('#esDlg').classList.add('hide');
+$('#esOn').onclick=()=>{ES.on=!ES.on;store.set('spanish',ES.on?'1':'0');renderEs();if(ES.on)esSay('¡Hola, Leo!','Hello, Leo!',{cd:0});};
+$('#esList').onclick=e=>{const b=e.target.closest('.esi');if(!b)return;const es=b.dataset.es,q=ES.words[es];delete ES.last[es];const on=ES.on;ES.on=true;esSay(es,q&&q.en,{cd:0});ES.on=on;renderEs();};
+// link two devices with a family code
+const lkMsg=(t,ok)=>{$('#lkMsg').textContent=t||'';$('#lkMsg').classList.toggle('ok',!!ok);};
+async function openLink(){$('#linkDlg').classList.remove('hide');lkMsg('');$('#lkIn').value='';let c=syncCode();$('#lkCode').textContent=c||'…';
+ if(!c){try{const r=await getSb().rpc('new_progress');if(r.error||!r.data)throw r.error;c=String(r.data);localStorage.setItem('famCode',c);$('#lkCode').textContent=c;syncPush();}catch(e){$('#lkCode').textContent='—';lkMsg('Needs internet to make a code. Try again when online.');}}}
+$('#linkBtn').onclick=openLink;$('#lkClose').onclick=()=>$('#linkDlg').classList.add('hide');
+$('#lkGo').onclick=async()=>{let v=$('#lkIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length===7)v=v.slice(0,3)+'-'+v.slice(3);if(!/^[A-Z]{3}-\d{4}$/.test(v)){lkMsg('Type the code like ABC-1234');return;}
+ if(v===syncCode()){lkMsg('That is this device\'s own code. Type it on the other device.');return;}lkMsg('Linking…',true);$('#lkGo').disabled=true;
+ try{const rem=await syncGet(v);if(!rem){lkMsg('Code not found. Check the letters and numbers.');$('#lkGo').disabled=false;return;}
+  localStorage.setItem('famCode',v);const M=syncMerge(rem,true);syncApply(M);await getSb().rpc('save_progress',{p_code:v,p_data:M.data,p_ts:M.ts});lkMsg('Linked! Loading the same progress…',true);try{sessionStorage.setItem('syRl',Date.now());}catch(e){}setTimeout(()=>location.reload(),1200);}
+ catch(e){lkMsg('Needs internet to link. Try again when online.');$('#lkGo').disabled=false;}};
+setTimeout(syncPull,300);
 function petNear(){if(W.swim||W.carry)return $('#petBtn').classList.add('hide');let sp=null,bd=1.3;for(const q of PETSHOP.spots){const d=Math.hypot(W.x-q.x,W.z-q.z);if(!PETS[q.k]&&d<bd){sp=q;bd=d;}}
  const b=$('#petBtn');b.classList.toggle('hide',!sp);if(sp&&b.dataset.k!==sp.k){b.dataset.k=sp.k;b.querySelector('span:last-child').textContent='Adopt the '+PNOUN[sp.k];b.querySelector('.emo').textContent={dog:'🐶',cat:'🐱',hamster:'🐹',fish:'🐟'}[sp.k];}}
 $('#petBtn').onclick=()=>{const k=$('#petBtn').dataset.k;if(!k||PETS[k])return;$('#pnTitle').textContent=`Name your ${PNOUN[k]}`;$('#pnIn').value=PNAMES[k];$('#petName').dataset.k=k;$('#petName').classList.remove('hide');};
@@ -2237,7 +2351,7 @@ padBtn('#padL','padL',()=>({side:1,back:false}));padBtn('#padR','padR',()=>({sid
 /* loop */
 let last=performance.now();const perf={t:0,n:0,done:store.get('quality')!==''};
 const FG={n:0,sum:0,slow:0,low:false};
-function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;BLKY=-1e9;cullTick(dt);cloudsTick(dt);vehTick(dt);xmasTick(dt,S.t);peersFish(S.t);iceTick(dt,S.t);balTick(dt,S.t);standTick(dt,S.t);if(S.mode==='drive'&&raw<1){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;FG.slow=avg>1/24?FG.slow+1:0;FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
+function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;BLKY=-1e9;cullTick(dt);cloudsTick(dt);vehTick(dt);xmasTick(dt,S.t);esPlaceTick(dt);peersFish(S.t);iceTick(dt,S.t);balTick(dt,S.t);standTick(dt,S.t);if(S.mode==='drive'&&raw<1){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;FG.slow=avg>1/24?FG.slow+1:0;FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
  if(S.mode==='drive'&&CAR.on)carStep(dt,t);
  else if(S.mode==='drive'&&W.on)walkStep(dt,t);
  else if(S.mode==='drive'&&!S.hasBoat)startAtHome();
@@ -2390,7 +2504,7 @@ function buildInteriors(){[['home','Home',16,12,0],['shop','The shop',16,12,1],[
  const amb=new THREE.AmbientLight(0xfff1dc,.12);amb.layers.set(1);scene.add(amb);hemi.layers.enable(1);sunL.layers.enable(1);placeHomePets();}
 let HOMEI=null;
 function enterInside(D){if(W.inside||W.fading)return;buildRoom(D.I);W.fading=true;$('#doorFade').classList.add('on');tone([440,660],'sine',.15,.03,3000);
- setTimeout(()=>{const I=D.I,home=I.key==='home';W.inside={I,door:{x:D.x,z:D.z,ox:D.ox,oz:D.oz},key:I.key+(home?D.slot:''),home,slot:D.slot};
+ setTimeout(()=>{const I=D.I,home=I.key==='home';{const r=ESROOM[I.key];if(r)esSay(home&&D.slot!==mySlot()?'la casa de mi amigo':r[0],home&&D.slot!==mySlot()?'my friend\'s house':r[1],{cd:20000});}W.inside={I,door:{x:D.x,z:D.z,ox:D.ox,oz:D.oz},key:I.key+(home?D.slot:''),home,slot:D.slot};
   const p=I.P(0,I.D/2-1.8);Object.assign(W,{x:p.x,z:p.z,y:.3,vy:0,h:0,camYaw:0,swim:false});if(W.inRoom){W.inRoom.roof.visible=true;W.inRoom=null;}
   if(home){const h=homes[D.slot];Object.assign(HOMEINT,{slot:D.slot,name:h.name});const col=h.owner!==null&&h.owner!==undefined?PCOL[h.owner]:D.slot===mySlot()?PCOL[NET.color]:0xd9d4c8;I.blanket.material.color.setHex(col);I.cover.material.color.setHex(col);I.pets.visible=D.slot===mySlot();}
   camera.layers.set(1);scene.background.setHex(0x2b2433);scene.fog.near=900;scene.fog.far=2000;camPos.set(I.x,I.D+2,I.z+I.D);W.doorCD=1;
@@ -2423,7 +2537,7 @@ function buildHotdog(){const A=-22*Math.PI/180,R=CEN.r*.86-2.6,x=Math.cos(A)*R,z
  const cw=toWorld(g,0,0);SOLIDS.push({x:cw.x,z:cw.z,a:g.rotation.y,hw:1.45,hd:.75});mergeTree(g);stander(decLook('b1104200'.slice(0,7)),0,0,-1.05,Math.PI,g);const sp=toWorld(g,0,1.7);HOTDOG={x:sp.x,z:sp.z,g};}
 function picnicSeat(){if(W.inHouse)return null;for(const P of PICNIC)if(Math.hypot(W.x-P.table.x,W.z-P.table.z)<2.6){let best=null,bd=1e9;for(const q of P.seats){if([...NET.peers.values()].some(p=>p.root.visible&&p.walk&&Math.hypot(p.twx-q.x,p.twz-q.z)<.35))continue;const d=Math.hypot(W.x-q.x,W.z-q.z);if(d<bd){bd=d;best=q;}}if(best)return{table:P.table,chair:best};}return null;}
 buildHotdog();buildIce();buildBalStand();buildMarket();showBox();loadSnowmen();setXmas(XMAS.on);
-buildInteriors();if(window.__dbg)__dbgA({XMAS,setXmas,MYSNOW,SPK,get RINK(){return RINK},get XTREE(){return XTREE},homesPads:()=>homes.map(h=>h.pad),CAR,DISP,PLATS,carIn,Sx:S,SEA,get FBOX(){return FBOX},get MARKET(){return MARKET},models,netToggle,ICE,BALST,get MYBAL(){return MYBAL},PG,carModels:dispModels,scr:(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},HOTDOG,PICNIC,picnicSeat,HPT:()=>HPT,INTS,DOORS,get HOMEINT(){return HOMEINT},PATIENTS,enterInside,leaveInside,get HOMEPETS(){return HOMEPETS}});
+buildInteriors();if(window.__dbg)__dbgA({ES,esSay,SY,syncMerge,syncPush,syncPull,get ESPL(){return ESP.L},XMAS,setXmas,MYSNOW,SPK,get RINK(){return RINK},get XTREE(){return XTREE},homesPads:()=>homes.map(h=>h.pad),CAR,DISP,PLATS,carIn,Sx:S,SEA,get FBOX(){return FBOX},get MARKET(){return MARKET},models,netToggle,ICE,BALST,get MYBAL(){return MYBAL},PG,carModels:dispModels,scr:(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},HOTDOG,PICNIC,picnicSeat,HPT:()=>HPT,INTS,DOORS,get HOMEINT(){return HOMEINT},PATIENTS,enterInside,leaveInside,get HOMEPETS(){return HOMEPETS}});
 BOATS.forEach(b=>dressDriver(models[b.id],LOOK,PCOL[NET.color]));CARS.forEach(d=>dressCar(carModels[d.id],LOOK));paintHomes();setNight(false);renderMenu();wizShow(1);requestAnimationFrame(loop);
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{sessionStorage.setItem('lbResume',S.started?'1':'');}catch(x){}const o=document.createElement('div');o.id='fixing';o.textContent='Fixing the picture…';document.body.appendChild(o);setTimeout(()=>location.reload(),1500);},false);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){store.set('hunger',S.hunger.toFixed(0));saveStock();}});
