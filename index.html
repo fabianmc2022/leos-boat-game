@@ -572,7 +572,7 @@ async function syncPull(){const code=syncCode();if(!code)return;try{const rem=aw
   if(Object.keys(M.changed).length&&!S.started){let rl=0;try{rl=+sessionStorage.getItem('syRl')||0;}catch(e){}if(Date.now()-rl>15000){syncApply(M);try{sessionStorage.setItem('syRl',Date.now());}catch(e){}location.reload();return;}}
   await SY.sb().rpc('save_progress',{p_code:code,p_data:M.data,p_ts:M.ts});}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(SY.t);syncPush();}else if(Date.now()-(SY.last||0)>60000)syncSoon();});
-const BUILD='2026.12.20-9';
+const BUILD='2026.12.20-10';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{let done=false;const go=()=>{if(!done){done=true;location.reload();}};setTimeout(go,1500);try{if(window.caches)caches.delete('leo-pages-v1').finally(go);else go();}catch(e){go();}};
 $('#upd').onclick=reloadGame;
@@ -2710,8 +2710,8 @@ function seasClassify(){if(SEAS.kind)return;buildXmas();SEAS.kind=new Map();cons
  let i=0;for(const[m,c0]of XMAS.mats){const I=info.get(m)||{g:1,l:0};const hex=c0.getHex();SEAS.kind.set(m,hex===0x22a85a?'x':I.l>I.g?(I.ball?'b':'l'):'g');i++;}}
 const FALLC=[0xe0762a,0xd23f2a,0xe8b52a,0xc9581f];
 function applySeason(s){seasClassify();const win=s==='winter';setXmas(win);if(win)return;
- const T={spring:{g:[0x8fe86e,.4],l:[0x9be06a,.4],b:[0xffb4d2,.65],ig:[0x8fe86e,.4],il:[0x9be06a,.35]},summer:{g:[0x3fae3a,.25],l:[0x2a8a34,.2],b:[0x2a8a34,.2],ig:[0x3fae3a,.25],il:[0x2a8a34,.18]},fall:{g:[0xc2a14a,.6],l:[0xd9822b,.65],b:[0xe0762a,.7],ig:[0xc2a14a,.6],il:[0xc9a43a,.5]}}[s];let i=0;
- for(const[m,c0]of XMAS.mats){const k=SEAS.kind.get(m);if(k==='x'){m.color.copy(c0);continue;}let t=T[k==='g'?'g':k==='b'?'b':'l'];if(s==='fall'&&k!=='g')t=[FALLC[i%4],t[1]];m.color.copy(c0).lerp(_c2.setHex(t[0]),t[1]);i++;}
+ const T={spring:{g:[0x8fe86e,.4],l:[0x9be06a,.4],b:[0xff7fb8,.8],ig:[0x8fe86e,.4],il:[0x9be06a,.35]},summer:{g:[0x3fae3a,.25],l:[0x2a8a34,.2],b:[0x2a8a34,.2],ig:[0x3fae3a,.25],il:[0x2a8a34,.18]},fall:{g:[0xc2a14a,.6],l:[0xd9822b,.65],b:[0xe0762a,.7],ig:[0xc2a14a,.6],il:[0xc9a43a,.5]}}[s];let i=0;
+ for(const[m,c0]of XMAS.mats){const k=SEAS.kind.get(m);if(k==='x'){m.color.copy(c0);continue;}let t=T[k==='g'?'g':k==='b'?'b':'l'];if(s==='fall'&&k!=='g')t=[FALLC[i%4],t[1]];if(s==='spring'&&k==='b'&&i%2)t=[0x6fd04e,.45];m.color.copy(c0).lerp(_c2.setHex(t[0]),t[1]);i++;}
  isles.forEach(I=>{if(I.mats&&I.mats.g0s){I.mats.g0.copy(I.mats.g0s).lerp(_c2.setHex(T.ig[0]),T.ig[1]);I.mats.l0.copy(I.mats.l0s).lerp(_c2.setHex(T.il[0]),T.il[1]);paintBurn(I,0);}});}
 function setSeason(s,quiet,remote){if(!SEASONS.includes(s))return;SEAS.s=s;store.set('season',s);buildSeasonProps();applySeason(s);seasVis();$('#xmasBtn .ic').textContent=SEAS_UI[s][0];$('#xmasBtn .il').textContent=SEAS_UI[s][1];$('#xmasBtn').classList.remove('off');
  if(!quiet){tip({spring:'Spring! 🌸 Flowers and blossoms',summer:'Summer! ☀️ Beach time',fall:'Fall! 🍂 Jump in the leaf piles',winter:'Winter! ❄️ Snow and Christmas'}[s],2.5);esSay('¡'+SEAS_UI[s][2][0].toUpperCase()+SEAS_UI[s][2].slice(1)+'!',SEAS_UI[s][1],{cd:0});}if(!remote)envSend();}
