@@ -225,6 +225,7 @@ body.night .pic{background:linear-gradient(#18295a,#2c4a86)}
 #arcEnd{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,3,15,.55)}#arcEnd .cc{background:#fff;border-radius:24px;padding:22px 26px;text-align:center;color:#0d2236;min-width:260px}#arcEndT{font:900 30px system-ui}#arcEndS{font:800 20px system-ui;margin-top:6px}#arcEndK{font:700 17px system-ui;color:#b8541c;margin-top:6px}#arcEnd .row{display:flex;gap:10px;margin-top:16px;justify-content:center}#arcEnd .row button{border:0;border-radius:999px;padding:12px 18px;font:900 17px system-ui;background:#eef6ff;color:#0d2236}#arcAgain{background:#21a35a!important;color:#fff!important}
 body.arcOn #ui,body.arcOn #joy,body.arcOn #esWord{visibility:hidden}
 #przTk{font:900 20px system-ui;color:#b8541c;margin:4px 0 10px}#przList{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#przList button{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:0;background:#eef6ff;color:#0d2236;font:800 13px system-ui}#przList .e{font-size:34px;line-height:1.1}#przList small{font:700 12px system-ui;color:#b8541c}#przList button:disabled{opacity:.4}#przMine{margin-top:10px;font:700 16px system-ui;color:#0d2236}
+#chkDlg h3{margin:12px 0 4px;font:800 17px system-ui;color:#0d2236}.cr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e3ecf5;font:600 15px system-ui;color:#0d2236}.cr small{color:#4a5b6c;white-space:nowrap}.cr .g{color:#14793f}.cr .y{color:#9a5b00}.cr .r{color:#c0271c}.chkRow{display:flex;gap:10px;align-items:center;margin-top:10px}#spdOv{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:60;background:#0d2236;color:#fff;padding:14px 22px;border-radius:999px;font:800 18px system-ui;white-space:nowrap}
 #rkList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#rkList button{display:grid;justify-items:center;gap:4px;padding:14px 6px;border-radius:20px;background:#eef6ff;color:#0d2236;border:3px solid transparent;font:800 17px system-ui}#rkList .e{font-size:46px;line-height:1}#rkList small{font:600 12px system-ui;color:#4a5b6c}#rkList button.on{border-color:#2f6bff;background:#dbe8ff}
 #ssList{display:grid;grid-template-columns:1fr 1fr;gap:12px}#ssList button{display:grid;justify-items:center;gap:4px;padding:16px 8px;border-radius:20px;background:#eef6ff;font:800 20px system-ui;color:#0d2236;border:3px solid transparent}#ssList button span{font-size:42px;line-height:1}#ssList button.on{border-color:#2f6bff;background:#dbe8ff}
 #todBtn.auto::after{content:'A';position:absolute;right:2px;bottom:1px;font:900 11px system-ui;color:#fff;background:#2f6bff;border-radius:8px;padding:0 4px}#todBtn{position:relative}
@@ -395,6 +396,7 @@ window.BOOT=(function(){const W=[['el barco','the boat'],['la isla','the island'
     <button id="xmasBtn" class="ib" aria-label="Snow and Christmas on or off"><span class="ic" style="font-size:22px;line-height:1">🎄</span><span class="il">Snow</span></button>
     <button id="esBtn" class="ib" aria-label="Spanish words"><span class="ic" style="font-size:22px;line-height:1">🗣️</span><span class="il">Español</span></button>
     <button id="linkBtn" class="ib" aria-label="Link iPad and phone"><span class="ic" style="font-size:22px;line-height:1">🔗</span><span class="il">Link</span></button>
+    <button id="chkBtn" class="ib" aria-label="Check speed and problems"><span class="ic" style="font-size:22px;line-height:1">🩺</span><span class="il">Check</span></button>
     <button id="fishBookBtn" class="ib" aria-label="Fish book"><span class="ic" style="font-size:22px;line-height:1">🎣</span><span class="il">Fish</span></button>
     <button id="charBtn" class="ib" aria-label="My character"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#0d2236"/><path d="M4 21c.6-5 4-7.5 8-7.5s7.4 2.5 8 7.5z" fill="#0d2236"/></svg></span><span class="il">Me</span></button>
   </div>
@@ -419,6 +421,9 @@ window.BOOT=(function(){const W=[['el barco','the boat'],['la isla','the island'
 <div id="ssDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="ssTitle"><div class="sheet"><div class="sh"><h2 id="ssTitle">Pick a season</h2><button type="button" id="ssClose" class="x">Close</button></div><div id="ssList"></div></div></div>
 <div id="esDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="esTitle"><div class="sheet"><div class="sh"><h2 id="esTitle">🗣️ Español</h2><button type="button" id="esClose" class="x">Close</button></div>
  <button type="button" id="esOn" class="big alt">🔊 Spanish voice: On</button><p class="lkP">Words Leo has heard. Tap one to hear it again.</p><div id="esList"></div></div></div>
+<div id="chkDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="chkT"><div class="sheet"><div class="sh"><h2 id="chkT">🩺 Game check</h2><button type="button" id="chkX" class="x">Close</button></div>
+ <div id="chkSpd"></div><button type="button" id="chkRun" class="big">Run speed check (20 s)</button><h3>Problems</h3><div id="chkLog"></div>
+ <div class="chkRow"><button type="button" id="chkCopy" class="big">Copy report</button><button type="button" id="chkClr" class="x">Clear</button></div><p id="chkMsg" class="msg dark" role="status"></p></div></div>
 <div id="linkDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="lkTitle"><div class="sheet"><div class="sh"><h2 id="lkTitle">🔗 Link iPad and phone</h2><button type="button" id="lkClose" class="x">Close</button></div>
  <p class="lkP">This device's family code</p><div id="lkCode">…</div>
  <p class="lkP">On the other iPad or phone, open Menu → Link and type this code. Coins, fish, pets, clothes, snowmen and Spanish words become the same on both.</p>
@@ -587,19 +592,31 @@ async function syncPull(){const code=syncCode();if(!code)return;try{const rem=aw
   if(Object.keys(M.changed).length&&!S.started){let rl=0;try{rl=+sessionStorage.getItem('syRl')||0;}catch(e){}if(Date.now()-rl>15000){syncApply(M);try{sessionStorage.setItem('syRl',Date.now());}catch(e){}location.reload();return;}}
   await SY.sb().rpc('save_progress',{p_code:code,p_data:M.data,p_ts:M.ts});}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(SY.t);syncPush();}else if(Date.now()-(SY.last||0)>60000)syncSoon();});
-const BUILD='2026.12.21-2';
+const BUILD='2026.12.22-1';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{let done=false;const go=()=>{if(!done){done=true;location.reload();}};setTimeout(go,1500);try{if(window.caches)caches.delete('leo-pages-v1').finally(go);else go();}catch(e){go();}};
 $('#upd').onclick=reloadGame;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 checkUpdate();setInterval(()=>{if(S.mode==='menu'&&!document.hidden)checkUpdate();},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
+/* problem log: stays on this device, shown in Menu > Check. No names, chat or typing are kept */
+const DIAG={taps:[],state:null,recover:null,run:0,
+ list(){try{const a=JSON.parse(localStorage.getItem('diaglog')||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}},
+ snap(){try{return this.state?this.state():{};}catch(e){return{bad:String(e.message).slice(0,60)};}},
+ log(k,m,st){try{const L=this.list(),key=k+'|'+String(m).slice(0,160),o=L.find(q=>q.key===key&&q.b===BUILD);if(o){o.n++;o.t=Date.now();if(Date.now()-(o.w||0)<2000)return;o.w=Date.now();}else L.push({key,k,m:String(m).slice(0,300),at:String(st||'').slice(0,500),b:BUILD,t:Date.now(),w:Date.now(),n:1,s:this.snap(),taps:this.taps.slice(-10)});while(L.length>20)L.shift();localStorage.setItem('diaglog',JSON.stringify(L));}catch(e){}},
+ beat(){try{if(!document.hidden)localStorage.setItem('diagalive',JSON.stringify({t:Date.now(),b:BUILD,s:this.snap(),taps:this.taps.slice(-10)}));}catch(e){}},
+ rest(){try{localStorage.removeItem('diagalive');}catch(e){}}};
+try{const a=JSON.parse(localStorage.getItem('diagalive')||'null');if(a&&a.t){const L=DIAG.list();L.push({key:'closed|'+a.t,k:'closed',m:'The game stopped while playing (frozen or closed by the device)',at:'',b:a.b,t:a.t,n:1,s:a.s||{},taps:a.taps||[]});while(L.length>20)L.shift();localStorage.setItem('diaglog',JSON.stringify(L));}DIAG.rest();}catch(e){}
+addEventListener('error',e=>{if(e.message)DIAG.log('error',e.message,(e.error&&e.error.stack)||e.lineno);});
+addEventListener('unhandledrejection',e=>DIAG.log('promise',(e.reason&&e.reason.message)||e.reason,e.reason&&e.reason.stack));
+addEventListener('pagehide',()=>DIAG.rest());document.addEventListener('visibilitychange',()=>{if(document.hidden)DIAG.rest();});
+addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,#joy,canvas');if(b){DIAG.taps.push((b.id||(b.dataset&&(b.dataset.m||b.dataset.k||b.dataset.id))||b.tagName).slice(0,20));if(DIAG.taps.length>20)DIAG.taps.shift();}},true);
 async function main(){
 BOOT.set(12,'Making the sea…');
 if(!window.THREE){$('#sub').textContent='The 3D ocean could not load. Check the internet and reload the page.';return;}
 let HQ=store.get('quality')?store.get('quality')!=='low':Math.min(screen.width,screen.height)>=600;
 const renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,powerPreference:'high-performance'});
-const PHONE=Math.min(screen.width,screen.height)<600;const DPR=()=>HQ?Math.min(devicePixelRatio,PHONE?1.5:2):Math.min(devicePixelRatio,1);
+const PHONE=Math.min(screen.width,screen.height)<600;let DPRK=1;const DPR=()=>HQ?Math.max(1,Math.min(devicePixelRatio,PHONE?1.5:2)*DPRK):Math.min(devicePixelRatio,1);
 renderer.setPixelRatio(DPR());
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xcfeafa);
@@ -1142,7 +1159,7 @@ function makeChar(L,vestCol){const g=new THREE.Group(),girl=L.g==='g',skin=STD(S
  const sh0=blob(g,.3,.3,.015);
  mergeTree(g,new Set([sh0]));g.rotation.order='YXZ';g.userData={legs,knees,arms,elbows,vestM,hipY:HIP,shadow:sh0};return g;}
 function poseSeated(c,mode){c.userData.legs.forEach(h=>h.rotation.x=1.45);c.userData.knees.forEach(k=>k.rotation.x=-1.45);c.userData.arms.forEach(a=>a.rotation.x=mode==='bars'?1.25:1.0);c.userData.elbows.forEach(e=>e.rotation.x=.5);}
-function dressDriver(model,look,vestCol){const ud=model.userData,h=ud.driver;if(!h||!ud.seat)return;while(h.children.length)h.remove(h.children[0]);const c=makeChar(look||DEF_LOOK,vestCol);poseSeated(c,ud.seat);c.position.y=.23-c.userData.hipY;h.add(c);ud.vestM=c.userData.vestM;}
+function dressDriver(model,look,vestCol){const ud=model.userData,h=ud.driver;if(!h||!ud.seat)return;while(h.children.length){const c0=h.children[0];h.remove(c0);freeGeo(c0);}const c=makeChar(look||DEF_LOOK,vestCol);poseSeated(c,ud.seat);c.position.y=.23-c.userData.hipY;h.add(c);ud.vestM=c.userData.vestM;}
 function person(g,x,y,z,vest,hat,helmet){const p=add(g,new THREE.Group(),x,y,z);
  add(p,new THREE.Mesh(new THREE.CylinderGeometry(.2,.25,.55,10),MAT.pants),0,.28,0);add(p,new THREE.Mesh(new THREE.CylinderGeometry(.23,.27,.66,12),STD(vest,.7)),0,.86,0);
  add(p,new THREE.Mesh(new THREE.SphereGeometry(.19,14,10),MAT.skin),0,1.36,0);
@@ -1359,7 +1376,7 @@ function peerLook(p,boatId,name,ci,slot,lk){if(lk!==p.lk){p.lk=lk;p.look=decLook
 function dropPeer(id){const p=NET.peers.get(id);if(p){scene.remove(p.root);if(p.tagS)scene.remove(p.tagS);if(p.wk)scene.remove(p.wk);if(p.cm)scene.remove(p.cm);if(p.dm)scene.remove(p.dm);if(p.ck){scene.remove(p.ck.stick);scene.remove(p.ck.smore);}if(W.pig&&W.pig.id===id)pigEnd(false);if(W.act&&W.act.tg&&W.act.tg.p===id)W.act=null;NET.peers.delete(id);if(S.focus&&S.focus.id===id)S.focus=null;paintHomes();}}
 function updChip(){const on=!!NET.world;$('#mpChip').classList.toggle('hide',!on);
  if(on){const n=NET.ch?Math.min(4,Math.max(1,Object.keys(NET.ch.presenceState()).length)):1;$('#mpInfo').textContent=`${NET.world.name} · ${n}/4`;$('#mpInfo').style.color=hex(PCOL[NET.color]);}}
-function leaveWorld(){if(NET.world&&sb)sb.rpc('leave_world',{p_token:NET.token}).then(()=>{},()=>{});if(NET.ch&&sb)sb.removeChannel(NET.ch);clearInterval(NET.hb);NET.hb=null;NET.ch=null;NET.world=null;for(const id of[...NET.peers.keys()])dropPeer(id);updChip();paintHomes();renderMenu();}
+function leaveWorld(){ARC.now.clear();ARCG.forEach(G=>ARC.hs[G.id].length=0);arcBoard();if(NET.world&&sb)sb.rpc('leave_world',{p_token:NET.token}).then(()=>{},()=>{});if(NET.ch&&sb)sb.removeChannel(NET.ch);clearInterval(NET.hb);NET.hb=null;NET.ch=null;NET.world=null;for(const id of[...NET.peers.keys()])dropPeer(id);updChip();paintHomes();renderMenu();}
 addEventListener('pagehide',()=>{if(!NET.world)return;try{fetch(SB_URL+'/rest/v1/rpc/leave_world',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:NET.token})});}catch(e){}});
 async function seat(w){const{data,error}=await getSb().rpc('join_world',{p_world:w.id,p_token:NET.token,p_color:NET.color,p_slot:Math.max(0,soloSlot)});if(error)throw error;return data&&data[0]||{ok:false,reason:'missing',colors:[],slot:-1};}
 async function heartbeat(){if(!NET.world||!sb)return;const w=NET.world;try{const{data}=await sb.rpc('heartbeat_world',{p_token:NET.token});if(data===false&&NET.world===w){const r=await seat(w);if(r.ok&&r.slot!==NET.slot){NET.slot=r.slot;paintHomes();}if(!r.ok&&NET.world===w){leaveWorld();tip(r.reason==='full'?'Your world filled up. Join again later':'Pick a new colour and join again',3.5);}}}catch(e){}}
@@ -1381,8 +1398,8 @@ async function subscribe(w){NET.known=new Map();NET.synced=false;const ch=sb.cha
  ch.on('broadcast',{event:'out'},({payload:d})=>{if(d&&NET.ch===ch)fireOut(String(d.c).slice(0,16),true);});
  ch.on('broadcast',{event:'npc'},({payload:d})=>{if(d&&NET.ch===ch&&typeof d.id==='string')MIS.gone.add(d.id.slice(0,16));});
  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState(),ids=new Set(Object.keys(st));
-  for(const id of ids)if(id!==NET.me&&!NET.known.has(id)){const n=String(((st[id]||[])[0]||{}).n||'Someone').slice(0,12);NET.known.set(id,n);if(NET.synced)tip(`${n} joined your world`,3);}
-  for(const[id,n]of[...NET.known])if(!ids.has(id)){NET.known.delete(id);tip(`${n} left the world`,2.5);}NET.synced=true;
+  for(const id of ids)if(id!==NET.me&&!NET.known.has(id)){const n=String(((st[id]||[])[0]||{}).n||'Someone').slice(0,12);NET.known.set(id,n);if(NET.synced)tip(`${n} joined your world`,3);arcShare();}
+  for(const[id,n]of[...NET.known])if(!ids.has(id)){NET.known.delete(id);if(ARC.now.delete(id))arcBoard();tip(`${n} left the world`,2.5);}NET.synced=true;
   if(WZ.on&&WZ.step===4)renderHomeMap($('#wzMap'));for(const id of[...NET.peers.keys()])if(!ids.has(id))dropPeer(id);updChip();});
  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),12000);
   ch.subscribe(async st=>{if(st==='SUBSCRIBED'){clearTimeout(to);try{await ch.track({n:NET.name,c:NET.color,o:NET.slot});}catch(e){}res();}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(to);rej(new Error(st));}});});}
@@ -1556,8 +1573,11 @@ function walkerModel(look){return makeChar(look||LOOK,null);}
 function animWalker(m,ph,amt){const{legs,arms,knees,elbows}=m.userData,sn=Math.sin(ph);legs[0].rotation.x=sn*.65*amt;legs[1].rotation.x=-sn*.65*amt;knees[0].rotation.x=-Math.max(0,-sn)*amt-.05;knees[1].rotation.x=-Math.max(0,sn)*amt-.05;
  arms[0].rotation.x=-sn*.55*amt;arms[1].rotation.x=sn*.55*amt;elbows[0].rotation.x=elbows[1].rotation.x=.2+.3*amt;}
 let me=L1(walkerModel(LOOK));me.visible=false;scene.add(me);
-function applyLook(){store.set('look',encLook(LOOK));const v=me.visible,pos=me.position.clone(),rot=me.rotation.clone();scene.remove(me);me=L1(walkerModel(LOOK));me.visible=v;me.position.copy(pos);me.rotation.copy(rot);scene.add(me);
- BOATS.forEach(b=>dressDriver(models[b.id],LOOK,PCOL[NET.color]));CARS.forEach(d=>{dressCar(carModels[d.id],LOOK);carModels[d.id].userData.driver.visible=CAR.on;});if(W.on||CAR.on)setDriver(false);}
+const DRESSQ=[];function freeGeo(o){o.traverse(q=>{if(q.isMesh&&q.geometry&&!q.geometry.userData.keep)q.geometry.dispose();});}
+function applyLook(){store.set('look',encLook(LOOK));const v=me.visible,pos=me.position.clone(),rot=me.rotation.clone();scene.remove(me);freeGeo(me);me=L1(walkerModel(LOOK));me.visible=v;me.position.copy(pos);me.rotation.copy(rot);scene.add(me);
+ DRESSQ.length=0;const jobs=[];BOATS.forEach(b=>jobs.push([!!S.b&&S.b.id===b.id,()=>{dressDriver(models[b.id],LOOK,PCOL[NET.color]);if(W.on||CAR.on)setDriver(false);}]));CARS.forEach(d=>jobs.push([CAR.id===d.id,()=>{dressCar(carModels[d.id],LOOK);carModels[d.id].userData.driver.visible=CAR.on;}]));
+ jobs.sort((a,b)=>b[0]-a[0]).forEach(j=>DRESSQ.push(j[1]));if(!S.started)dressAll();if(W.on||CAR.on)setDriver(false);}
+function dressAll(){while(DRESSQ.length)DRESSQ.shift()();}
 function houseLocal(h,x,z){const dx=x-h.x,dz=z-h.z,c=Math.cos(h.ang),sn=Math.sin(h.ang);return[dx*c-dz*sn,dx*sn+dz*c];}
 function groundAt(x,z,cy){if(x<-3000){if(MOONI&&Math.abs(x-MOONW.x)<900&&Math.abs(z-MOONW.z)<900){return{y:moonH(x,z),I:MOONI,moon:true};}return null;}if(x>2000){for(const I of INTS)if(Math.abs(x-I.x)<I.W/2-.3&&z-I.z>-I.D/2+.05&&z-I.z<I.D/2+(Math.abs(x-I.x)<1.5?1.5:-.05))return{y:0,IN:I};return null;}let br=null;for(const B of BRIDGES){const dx=x-B.ax,dz=z-B.az,s2=dx*B.ux+dz*B.uz,q=-dx*B.uz+dz*B.ux;if(s2>=0&&s2<=B.L&&Math.abs(q)<B.w/2-.3){const y=deckY(B,s2)+.03;if(cy===undefined||cy>y-2.2){if(!br||y>br.y)br={y,B};}}}
  for(const P of PLATS){const dx=x-P.x,dz=z-P.z,c=Math.cos(P.a),sn=Math.sin(P.a),lx=dx*c-dz*sn,lz=dx*sn+dz*c;if(Math.abs(lx)<P.hw&&Math.abs(lz)<P.hd){const y=P.y0+(P.y1-P.y0)*(lz/P.hd+1)/2;if(cy!==undefined&&cy>y-1.4){if(!br||y>br.y)br={y,P};}}}
@@ -2262,7 +2282,7 @@ function makeTownieOld(L){const g=new THREE.Group(),skin=STD(SKIN[L.st],.62),hai
  for(const sd of[-1,1])add(g,new THREE.Mesh(new THREE.SphereGeometry(.035,6,4),STD(0x1b1b1b,.5)),sd*.09,1.53,-.24);mergeTree(g);g.userData={legs,arms,knees:[]};g.rotation.order='YXZ';return g;}
 function buildTown(){const looks=['b204312','g311223','b022451','g130534','b403140'];for(let i=0;i<5;i++){const L=decLook(looks[i]),m=makeTownie(L);scene.add(m);const ax=i%2,sd=i%4<2?1:-1,dir=i<3?1:-1,off=(i%3===0?-1:1)*5.9;
   TOWN.push({m,ax,sd,off,dir,r:12+i*11,spd:1.1+(i%3)*.18,ph:i,wave:0});}}
-function townTick(dt,t){if(!TOWN.length)return;const far=Math.hypot(...viewPos())>CEN.r+60;for(const q of TOWN){q.m.visible=!far&&!W.inside;if(far||W.inside)continue;const u=q.m.userData,near=W.on&&Math.hypot(W.x-q.m.position.x,W.z-q.m.position.z)<3.2;
+function townTick(dt,t){if(!TOWN.length)return;const far=Math.hypot(...viewPos())>CEN.r+60;for(const q of TOWN){const fq=far||Math.hypot(camera.position.x-q.m.position.x,camera.position.z-q.m.position.z)>95;q.m.visible=!fq&&!W.inside;if(far||W.inside)continue;const u=q.m.userData,near=W.on&&Math.hypot(W.x-q.m.position.x,W.z-q.m.position.z)<3.2;
   if(q.act){q.act.t+=dt;const h=Math.atan2(-(W.x-q.m.position.x),-(W.z-q.m.position.z));q.m.rotation.y+=Math.atan2(Math.sin(h-q.m.rotation.y),Math.cos(h-q.m.rotation.y))*Math.min(1,dt*6);u.legs.forEach(l=>l.rotation.x=0);u.arms.forEach(a=>{a.rotation.x=0;a.rotation.z=0;});actPose(q.m,q.act.k,q.act.t);if(q.act.t>ACTS[q.act.k].dur){q.act=null;q.wave=3;}continue;}
   if(near&&q.wave<=0){q.wave=2.2;esSay('¡Hola!','Hello!',{cd:15000,soft:true});}
   if(q.wave>0){q.wave-=dt;const h=Math.atan2(-(W.x-q.m.position.x),-(W.z-q.m.position.z));q.m.rotation.y+=Math.atan2(Math.sin(h-q.m.rotation.y),Math.cos(h-q.m.rotation.y))*Math.min(1,dt*6);u.arms[1].rotation.x=-2.6+Math.sin(t*10)*.3;u.arms[1].rotation.z=-.3;u.arms[0].rotation.x=0;u.legs.forEach(l=>l.rotation.x=0);u.knees.forEach(k=>k.rotation.x=0);continue;}
@@ -2411,7 +2431,7 @@ function applyDetail(){const skip=new Set([me,carRoot,boatRoot,DOG.m,...Object.v
   for(const c of o.children)walk(c);};walk(scene);return n;}
 async function bootBg(){try{const yl=()=>new Promise(r=>setTimeout(r,30));for(const I of INTS){if(I.key==='home'||I.built)continue;BOOT.set(70+INTS.indexOf(I)*2,'Building rooms…');await yl();try{buildRoom(I);}catch(e){console.error(e);}}
  BOOT.set(82,'Painting textures…');await yl();const nd=applyDetail();window.__detailN=nd;
- BOOT.set(84,'Getting the rocket ready…');await yl();try{buildMoon();}catch(e){console.error(e);}
+ BOOT.set(84,'Getting the rocket ready…');await yl();try{buildMoon();}catch(e){console.error(e);}try{trimDraws();}catch(e){console.error(e);DIAG.log('error',e.message,e.stack);}
  BOOT.set(86,'Getting space ready…');await yl();if(!EARTH&&typeof buildEarth==='function'){try{buildEarth();if(EARTH)EARTH.visible=false;}catch(e){console.error(e);}}
  BOOT.set(90,'Warming up the lights…');await yl();const lm=camera.layers.mask;camera.layers.enableAll();try{renderer.compile(scene,camera);const n0=S.night;setNight(!n0);renderer.compile(scene,camera);setNight(n0);}catch(e){console.error(e);}camera.layers.mask=lm;
  BOOT.set(97,'Almost ready…');await yl();}catch(e){console.error(e);}BOOT.done();}
@@ -2487,8 +2507,11 @@ function arcBoard(){if(!ARCADE)return;const c=ARCADE.bc,x=c.getContext('2d');x.f
  const nowL=[...ARC.now.entries()].map(([id,g])=>{const p=NET.peers.get(id),G=ARCG.find(q=>q.id===g);return p&&G?`${p.name||'Friend'}: ${G.e}`:'';}).filter(Boolean);
  x.fillStyle='#7df9ff';x.font='700 20px system-ui';x.fillText(nowL.length?'Playing now: '+nowL.join(' · '):'Tap a game to play!',256,300);x.fillStyle='#ffe14a';x.font='800 22px system-ui';x.fillText(`🎟️ ${ARC.tk} tickets`,256,348);ARCADE.bt.needsUpdate=true;}
 function arcTop(g){const m=new Map();const me=(NET.name||store.get('boatName')||'Me').slice(0,12);if(ARC.best[g])m.set(me,ARC.best[g]|0);(ARC.hs[g]||[]).forEach(r=>{if(!m.has(r.n)||m.get(r.n)<r.s)m.set(r.n,r.s);});return[...m.entries()].map(([n,s])=>({n,s})).sort((a,b)=>b.s-a.s);}
-function arcRecv(d){if(!d||typeof d.f!=='string'||d.f===NET.me)return;const f=d.f.slice(0,12),G=ARCG.find(q=>q.id===d.g);if(d.ph==='on'&&G)ARC.now.set(f,G.id);else if(d.ph==='off')ARC.now.delete(f);
- if(G&&d.s>0){const p=NET.peers.get(f),n=String(d.n||(p&&p.name)||'Friend').slice(0,12),L=ARC.hs[G.id];const s=Math.min(999999,d.s|0),o=L.find(r=>r.n===n);if(o)o.s=Math.max(o.s,s);else L.push({n,s});L.sort((a,b)=>b.s-a.s);L.length=Math.min(L.length,8);}arcBoard();}
+/* when someone joins, everybody sends the scores they know, so a late friend sees the full board */
+let arcShT=0;function arcShare(){clearTimeout(arcShT);arcShT=setTimeout(()=>{if(!NET.ch)return;const b={};let any=false;ARCG.forEach(G=>{b[G.id]=arcTop(G.id).slice(0,6);if(b[G.id].length)any=true;});if(any)arcSend({ph:'hs',b});if(ARC.open&&ARC.g)arcSend({ph:'on',g:ARC.g.G.id});},1200+Math.random()*1200);}
+function arcAdd(g,n,s){n=String(n||'Friend').slice(0,12);s=Math.min(999999,s|0);if(s<=0)return;const L=ARC.hs[g],o=L.find(r=>r.n===n);if(o)o.s=Math.max(o.s,s);else L.push({n,s});L.sort((a,b)=>b.s-a.s);L.length=Math.min(L.length,8);}
+function arcRecv(d){if(!d||typeof d.f!=='string'||d.f===NET.me)return;if(d.ph==='hs'){if(d.b&&typeof d.b==='object')ARCG.forEach(G=>{const L=d.b[G.id];if(Array.isArray(L))L.slice(0,6).forEach(r=>{if(r)arcAdd(G.id,r.n,r.s);});});arcBoard();return;}const f=d.f.slice(0,12),G=ARCG.find(q=>q.id===d.g);if(d.ph==='on'&&G)ARC.now.set(f,G.id);else if(d.ph==='off')ARC.now.delete(f);
+ if(G&&d.s>0){const p=NET.peers.get(f);arcAdd(G.id,d.n||(p&&p.name),d.s);}arcBoard();}
 const arcSend=p=>{if(NET.ch)NET.ch.send({type:'broadcast',event:'arc',payload:Object.assign({f:NET.me,n:(NET.name||'').slice(0,12)},p)});};
 function buildArcade(){const cand=[],Wb=16,Db=12,avoid=[CSTORE,HOTDOG,PG,CAMP,PETSHOP,SHOP,MARKET,rinkSpot(),typeof DTHRU!=='undefined'?DTHRU:null,BALST].filter(Boolean);
  for(let a=0;a<6.283;a+=.03)for(let r=RO+9;r<=CEN.r*.86-8;r+=1){const x=Math.cos(a)*r,z=Math.sin(a)*r,fx=-Math.cos(a),fz=-Math.sin(a),rx=-fz,rz=fx;let ok=Math.abs(x)>16&&Math.abs(z)>16;
@@ -3468,7 +3491,7 @@ function makeCar0(d){if(d.id==='buggy')return makeBuggy(d);if(d.ride)return make
   for(const z of[-2.65,2.0,2.4+.0])for(const sd of[-1,1])wheel(sd*(Wd/2-.22),z,.55);
   lamp(-.85,1.0,-H-.04,0xfff6d0,ud.heads);lamp(.85,1.0,-H-.04,0xfff6d0,ud.heads);lamp(-.95,1.0,H+.02,0xff2a2a,ud.tails,.22,.4);lamp(.95,1.0,H+.02,0xff2a2a,ud.tails,.22,.4);seat=[-.5,1.2,-2.6];}
  blob(g,Wd*.68,L*.55,.03);mergeTree(g,new Set([...ud.flash,...ud.heads,...ud.tails].map(q=>q[0])));ud.driver=add(g,new THREE.Group(),...seat);ud.seat='wheel';g.userData=ud;g.rotation.order='YXZ';return g;}
-function dressCar(m,look){const ud=m.userData;if(ud.seat==='bike'||ud.seat==='stand'){const h=ud.driver;while(h.children.length)h.remove(h.children[0]);const c=makeChar(look||DEF_LOOK,null);h.add(c);h.scale.setScalar(.82);
+function dressCar(m,look){const ud=m.userData;if(ud.seat==='bike'||ud.seat==='stand'){const h=ud.driver;while(h.children.length){const c0=h.children[0];h.remove(c0);freeGeo(c0);}const c=makeChar(look||DEF_LOOK,null);h.add(c);h.scale.setScalar(.82);
   if(ud.seat==='stand'){c.position.y=0;c.userData.arms.forEach(a=>a.rotation.x=1.1);c.userData.elbows.forEach(e=>e.rotation.x=.3);}
   else{c.position.y=-c.userData.hipY+.38;c.userData.legs.forEach(l=>l.rotation.x=.9);c.userData.knees.forEach(k=>k.rotation.x=-1.1);c.userData.arms.forEach(a=>a.rotation.x=1.15);c.userData.elbows.forEach(e=>e.rotation.x=.2);c.rotation.x=.15;}
   ud.rider=c;return;}
@@ -3494,7 +3517,16 @@ const REGIONS=[];{const skip=new Set([me,DOG.m,boatRoot,carRoot,...Object.values
  for(const c of [...scene.children]){if(skip.has(c)||!(c.isMesh||c.isGroup)||c.userData.noCull)continue;bx.setFromObject(c);if(bx.isEmpty())continue;bx.getBoundingSphere(sp);if(sp.radius>70)continue;
   const k=far.findIndex(I=>Math.hypot(sp.center.x-I.x,sp.center.z-I.z)<I.r+8);if(k<0)continue;REGIONS[k].add(c);}
  REGIONS.forEach(R=>{if(R.children.length)scene.add(R);});}
-let cullT=0;function cullTick(dt){if((cullT-=dt)>0)return;cullT=.3;const c=camera.position,F=(scene.fog?scene.fog.far:200)+20;for(const R of REGIONS){const I=R.userData.I;R.visible=Math.hypot(c.x-I.x,c.z-I.z)-I.r-12<F;}}
+const FARH=[];
+function trimDraws(){const by=(root,mats)=>{const B=new Map();root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();root.traverse(o=>{if(!o.isMesh||!mats.has(o.material)||o.children.length)return;for(let q=o;q&&q!==root;q=q.parent)if(!q.visible)return;if(!B.has(o.material))B.set(o.material,[]);B.get(o.material).push(o);});
+  for(const[m,L]of B){if(L.length<3)continue;let n=0;const gs=L.map(o=>{const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));n+=g.attributes.position.count;return g;});const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2);let k=0;for(const g of gs){P.set(g.attributes.position.array,k*3);N.set(g.attributes.normal.array,k*3);if(g.attributes.uv)U.set(g.attributes.uv.array,k*2);k+=g.attributes.position.count;g.dispose();}
+   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(P,3));bg.setAttribute('normal',new THREE.BufferAttribute(N,3));bg.setAttribute('uv',new THREE.BufferAttribute(U,2));bg.computeBoundingSphere();const mm=new THREE.Mesh(bg,m);mm.layers.mask=L[0].layers.mask;root.add(mm);L.forEach(o=>o.parent.remove(o));}};
+ REGIONS.forEach(R=>{const I=R.userData.I,ms=new Set([I.mats&&I.mats.leaf,trunkM,rockM].filter(Boolean));R.children.forEach(c=>{if(c.userData.mats&&c.userData.mats.leaf)ms.add(c.userData.mats.leaf);});by(R,ms);});
+ if(ROCKET.tower&&!ROCKET.ph)flattenLocal(ROCKET.tower,[ROCKET.elev,ROCKET.arm,ROCKET.arm2,ROCKET.bea]);
+ if(ROCKET.models&&!ROCKET.ph)for(const k in ROCKET.models){const M=ROCKET.models[k],fl=[M.flCore,M.flUp,...M.flB].filter(Boolean),v=M.g.visible;M.g.visible=true;[M.core,M.upper,...M.boosters].forEach(p=>{const pv=p.visible;p.visible=true;flattenLocal(p,fl);p.visible=pv;});M.g.visible=v;}
+ if(ARCADE)ARCADE.cabs.forEach(C=>flattenLocal(C.cb));
+ if(CAMP.g)FARH.push({o:CAMP.g,x:CAMP.x,z:CAMP.z,r:95});if(ARCADE)ARCADE.cabs.forEach(C=>FARH.push({o:C.cb,x:C.x,z:C.z,r:85}));}
+let cullT=0;function cullTick(dt){if(DRESSQ.length)DRESSQ.shift()();if((cullT-=dt)>0)return;for(const q of FARH)q.o.visible=Math.hypot(camera.position.x-q.x,camera.position.z-q.z)<q.r;cullT=.3;const c=camera.position,F=(scene.fog?scene.fog.far:200)+20;for(const R of REGIONS){const I=R.userData.I;R.visible=Math.hypot(c.x-I.x,c.z-I.z)-I.r-12<F;}}
 /* glue each home's still parts together: far fewer draw calls */
 homes.forEach(h=>{let g=h.hs;while(g.parent&&g.parent!==scene&&!REGIONS.includes(g.parent))g=g.parent;const keep=new Set([h.flag,h.roof,...glow.map(q=>q[0])]);if(h.bed&&h.bed.cover)keep.add(h.bed.cover);mergeTree(g,keep);});
 const SHARED=['police','ambulance','firetruck','heli_rescue','heli_police','heli_fire','excavator','dumptruck'];
@@ -3710,7 +3742,36 @@ padBtn('#padL','padL',()=>({side:1,back:false}));padBtn('#padR','padR',()=>({sid
 /* loop */
 let last=performance.now();const perf={t:0,n:0,done:store.get('quality')!==''};
 const FG={n:0,sum:0,slow:0,low:false};
-function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;BLKY=-1e9;cullTick(dt);cloudsTick(dt);vehTick(dt);xmasTick(dt,S.t);esPlaceTick(dt);townTick(dt,S.t);frTick();bubTick();misTick(dt);dtTick(dt);rocketTick(dt,S.t);moonEdge();cozyTick(dt,S.t);carStoreTick(dt);arcTick(dt);radioTick(dt);seasonTick(dt,S.t);spaceTick(dt);camoTick(dt);campTick(dt,S.t);siteTick(dt,S.t);gardTick(dt,S.t);peersFish(S.t);iceTick(dt,S.t);balTick(dt,S.t);standTick(dt,S.t);if(S.mode==='drive'&&raw<1){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;FG.slow=avg>1/24?FG.slow+1:0;FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
+const LP={bad:0,beat:0,st:0,sx:0,sz:0,saidT:0};
+function loop(now){requestAnimationFrame(loop);const gap=(now-last)/1000;
+ try{loopBody(now);LP.bad=0;}catch(e){LP.bad++;DIAG.log('loop',e&&e.message,e&&e.stack);console.error(e);
+  try{if(!ARC.open)renderer.render(scene,camera);}catch(_){}
+  if(LP.bad===20){try{W.sleep=W.eat=W.play=W.fish=W.snowB=W.crane=W.gard=W.camp=W.lick=null;if(W.act)W.act=null;J.x=J.y=0;J.id=null;knob.style.transform='';}catch(_){}}
+  if(LP.bad===120){let ok=true;try{const p=+sessionStorage.getItem('diagRe')||0;ok=Date.now()-p>60000;if(ok){sessionStorage.setItem('diagRe',String(Date.now()));sessionStorage.setItem('lbResume',S.started?'1':'');}}catch(_){ok=false;}if(ok)location.reload();}}
+ if(gap>2.5&&gap<60&&!document.hidden&&S.started&&LP.vis&&now-LP.vis>5000)DIAG.log('pause','The game stood still for a moment','about '+Math.round(gap)+' s');if(document.hidden)LP.vis=0;else if(!LP.vis)LP.vis=now;
+ if(now-LP.beat>4000){LP.beat=now;if(S.started)DIAG.beat();}
+ const free=S.mode==='drive'&&W.on&&!CAR.on&&!ROCKET.ph&&!ARC.open&&!SPD.on&&!W.ride&&!W.pig&&!W.sleep&&!W.eat&&!W.play&&!W.fish&&!W.snowB&&!W.crane&&!W.gard&&!W.camp&&!W.act;
+ if(free&&Math.hypot(J.x,J.y)>.5&&gap<.5){if(Math.hypot(W.x-LP.sx,W.z-LP.sz)>.25){LP.sx=W.x;LP.sz=W.z;LP.st=0;}else if((LP.st+=gap)>5){LP.st=0;const b=blockedAt(W.x,W.z,.35);DIAG.log('stuck','Joystick pushed but Leo did not move for 5 s',b?'inside something solid':'next to something, or too steep');}}else{LP.st=0;LP.sx=W.x;LP.sz=W.z;}}
+DIAG.state=()=>({mode:S.mode,pos:[+W.x.toFixed(1),+W.y.toFixed(1),+W.z.toFixed(1)],on:W.on?'foot':CAR.on?'car '+CAR.id:'boat',doing:['ride','pig','sleep','eat','play','fish','snowB','crane','gard','camp','act','swim','carry','inside','fading'].filter(k=>W[k]).join(' '),rocket:ROCKET.ph||'',moon:!!MOON.on,suit:LOOK.u|0,joy:[+J.x.toFixed(1),+J.y.toFixed(1),J.id],arcade:ARC.open,open:[...document.querySelectorAll('.dlg:not(.hide)')].map(d=>d.id).join(' '),q:HQ?'high':'low',world:!!NET.world,geo:renderer.info.memory.geometries,fps:LP.fps||0});
+/* speed check: looks at 6 places and counts pictures per second */
+const SPD={on:false,res:null};
+function spdViews(){const V=[],v=(n,x,z,o,h)=>V.push([n,x+o,h,z+o*.8,x,3,z]),H=myHome();v('Home',H.x,H.z,16,9);v('Main island',0,0,34,14);v('Car store',CSTORE.x,CSTORE.z,18,8);v('Arcade',ARCADE.x,ARCADE.z,18,8);v('Rocket Island',ROCKET.pad.x,ROCKET.pad.z,34,16);v('Building site',lhSite().x,lhSite().z,24,12);return V;}
+function lhSite(){return siteP(0,0);}
+async function spdRun(){if(SPD.on)return;if(!S.started||ROCKET.ph||MOON.on||W.inside||ARC.open){spdMsg('Start playing first, outside on an island, then run the check.');return;}
+ const list=spdViews(),old=window.__camv,md=S.mode;SPD.on=true;$('#chkDlg').classList.add('hide');if(md!=='drive'){drive();}const o=document.createElement('div');o.id='spdOv';document.body.appendChild(o);const out=[];
+ try{for(let i=0;i<list.length;i++){const q=list[i];o.textContent=`Speed check ${i+1} of ${list.length}: ${q[0]}`;window.__camv=q.slice(1);await new Promise(r=>setTimeout(r,900));
+  const r=await new Promise(res=>{let n=0,t0=0,pv=0,mx=0;const f=t=>{if(!t0)t0=t;else{n++;mx=Math.max(mx,t-pv);}pv=t;if(t-t0<2600)requestAnimationFrame(f);else res({fps:Math.round(n/((t-t0)/1000)),worst:Math.round(mx)});};requestAnimationFrame(f);});out.push({n:q[0],...r,calls:renderer.info.render.calls,tris:renderer.info.render.triangles});}}
+ finally{if(old)window.__camv=old;else delete window.__camv;SPD.on=false;o.remove();}
+ SPD.res={t:Date.now(),b:BUILD,q:HQ?'high':'low',px:renderer.getPixelRatio(),w:innerWidth,h:innerHeight,v:out};store.set('speedres',JSON.stringify(SPD.res));openCheck();}
+function spdMsg(t){$('#chkMsg').textContent=t;}
+function openCheck(){const R=SPD.res||(()=>{try{return JSON.parse(store.get('speedres')||'null');}catch(e){return null;}})(),L=DIAG.list().slice().reverse();SPD.res=R;spdMsg('');const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+ $('#chkSpd').innerHTML=R&&R.v?R.v.map(q=>`<div class="cr"><span>${esc(q.n)}</span><b class="${q.fps>=45?'g':q.fps>=28?'y':'r'}">${q.fps} fps</b></div>`).join('')+`<p class="lkP">45 or more is smooth. Under 28 feels slow.</p>`:'<p class="lkP">Not checked on this device yet.</p>';
+ $('#chkLog').innerHTML=L.length?L.slice(0,8).map(q=>`<div class="cr"><span>${esc(q.m)}${q.n>1?' ×'+q.n:''}</span><small>${esc(new Date(q.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</small></div>`).join(''):'<p class="lkP">No problems saved. 👍</p>';$('#chkDlg').classList.remove('hide');}
+function chkReport(){return JSON.stringify({build:BUILD,ua:navigator.userAgent,screen:[screen.width,screen.height,devicePixelRatio],speed:SPD.res,now:DIAG.snap(),log:DIAG.list().map(({key,w,...q})=>q)},null,1);}
+$('#chkBtn').onclick=openCheck;$('#chkX').onclick=()=>$('#chkDlg').classList.add('hide');$('#chkRun').onclick=()=>spdRun();
+$('#chkCopy').onclick=async()=>{const t=chkReport();let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy');}catch(_){}a.remove();}spdMsg(ok?'Copied! Paste it to Claude.':'Could not copy. Take a screenshot instead.');};
+$('#chkClr').onclick=()=>{try{localStorage.removeItem('diaglog');}catch(e){}openCheck();};
+function loopBody(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=dt;BLKY=-1e9;cullTick(dt);cloudsTick(dt);vehTick(dt);xmasTick(dt,S.t);esPlaceTick(dt);townTick(dt,S.t);frTick();bubTick();misTick(dt);dtTick(dt);rocketTick(dt,S.t);moonEdge();cozyTick(dt,S.t);carStoreTick(dt);arcTick(dt);radioTick(dt);seasonTick(dt,S.t);spaceTick(dt);camoTick(dt);campTick(dt,S.t);siteTick(dt,S.t);gardTick(dt,S.t);peersFish(S.t);iceTick(dt,S.t);balTick(dt,S.t);standTick(dt,S.t);if(S.mode==='drive'&&raw<1&&!SPD.on&&!ARC.open){FG.n++;FG.sum+=raw;if(FG.sum>4){const avg=FG.sum/FG.n;LP.fps=Math.round(1/avg);FG.slow=avg>1/24?FG.slow+1:0;FG.mid=avg>1/42?(FG.mid||0)+1:0;if(FG.mid>=2&&HQ&&DPRK>.55){DPRK=Math.max(.55,DPRK-.2);FG.mid=0;FG.slow=0;renderer.setPixelRatio(DPR());resize();}FG.n=0;FG.sum=0;if(FG.slow>=2&&HQ){setQuality(false);FG.slow=0;tip('Made the picture lighter so the game runs smoother',2.5);}}}const t=S.t,b=S.b,K=S.keys;
  if(S.mode==='drive'&&CAR.on)carStep(dt,t);
  else if(S.mode==='drive'&&W.on)walkStep(dt,t);
  else if(S.mode==='drive'&&!S.hasBoat)startAtHome();
@@ -3775,7 +3836,7 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;S.t+=
   if(ARCADE&&W.on&&!CAR.on&&!W.inside){const A=ARCADE,c=Math.cos(A.g.rotation.y),sn=Math.sin(A.g.rotation.y),dx=W.x-A.x,dz=W.z-A.z,inA=Math.abs(dx*c-dz*sn)<7.9&&Math.abs(dx*sn+dz*c)<5.9;if(inA!==A.inn){A.inn=inA;A.rf.visible=!inA;A.cvOn=false;}
    if(inA){const cy=W.camYaw!==undefined?W.camYaw:W.h;A.cv=A.cv||new THREE.Vector3();A.cv.lerp(tmp.set(W.x+Math.sin(cy)*4.6,A.y+7.2,W.z+Math.cos(cy)*4.6),A.cvOn?Math.min(1,dt*4):1);A.cvOn=true;camera.position.copy(A.cv);camera.lookAt(W.x,W.y+.8,W.z);}}else if(ARCADE&&ARCADE.inn){ARCADE.inn=false;ARCADE.rf.visible=true;}
  if(window.__camv){const v=window.__camv;camera.position.set(v[0],v[1],v[2]);camera.lookAt(v[3],v[4],v[5]);}
- if(!ARC.open)renderer.render(scene,camera);requestAnimationFrame(loop);}
+ if(!ARC.open)renderer.render(scene,camera);}
 if(location.hash==="#debug")window.__dbg={renderer,scene,WZ,wizShow,S,FIRE,NET,fireIsles,drops,homes,setQuality,goHome,FL,SM,GL,W,J,getOut,getIn,nearShore,groundAt,isles,pv:()=>PV,PG,ROOMS,JAIL,PETSHOP,PETS,DOG,seatWorld,CAR,carIn,carOut,BRIDGES,CEN,DISP,GROVES,blockedAt,MIS,NPCS,DROP,SHOP,STOCK,startAtHome,walkDocks};
 /* bigger rooms inside: walking through a door fades into a separate room; the outside is hidden (camera layer 1) */
 const INT_NAMES={home:'a house',shop:'the shop',police:'the police station',fire:'the fire station',pet:'the pet shop',hosp:'the hospital'},MC={};
@@ -3901,7 +3962,7 @@ function buildHotdog(){const A=-22*Math.PI/180,R=CEN.r*.86-2.6,x=Math.cos(A)*R,z
 function picnicSeat(){if(W.inHouse)return null;for(const P of PICNIC)if(Math.hypot(W.x-P.table.x,W.z-P.table.z)<2.6){let best=null,bd=1e9;for(const q of P.seats){if([...NET.peers.values()].some(p=>p.root.visible&&p.walk&&Math.hypot(p.twx-q.x,p.twz-q.z)<.35))continue;const d=Math.hypot(W.x-q.x,W.z-q.z);if(d<bd){bd=d;best=q;}}if(best)return{table:P.table,chair:best};}return null;}
 await BOOT.step(60,'Opening the shops…');
 soft(buildHotdog,.16);soft(buildIce,.32);soft(buildBalStand,.14);soft(buildMarket,.16);showBox();loadSnowmen();soft(buildSite,.12);buildGardens();setXmas(XMAS.on);flattenAll();buildTown();await BOOT.step(66,'Lighting the campfire…');buildCampfire();soft(buildCarStore,.16);soft(buildDriveThru,.16);soft(buildArcade,.16);soft(buildRocketSite,.2);buildPaths();try{setSeason(SEAS.s,true,true);}catch(e){console.error(e);}buildCozy();
-buildInteriors();if(window.__dbg)__dbgA({ARC,arcOpen,arcClose,get ARCADE(){return ARCADE},rkSetModel,RKMODELS,SPC,STMn:()=>STM.parts.filter(p=>p.age<1).length,SEAS,TOD,setSeason,setTod,todPhase,seasonTick,PATHS,ICE,TOWN,get HOTDOG(){return HOTDOG},get CSTORE(){return CSTORE},rkRecv,rkLaunch,ASK,ROCKET,MOON,MOONW,RKI,rkStart,buildMoon,get MOONI(){return MOONI},carPen,get DTHRU(){return DTHRU},dtServe,RINK:()=>RINK,MIS,NPCS,FIRE,misList,misStart,missionDone,mcRecv,activeMissions,get MS(){return MS},get COINS(){return COINS},get CSTORE(){return CSTORE},get MYCAR(){return MYCAR},CAR,carModels,dispModels,DISP,COZY,CHIMS,LANTM,ACTS,FB,ASK,actStart,actRecv,sayRecv,showSay,BUBS,friendTap,actFree,pigEnd,me,get W(){return W},NET,CHAT,CAMP,CAMO,SPACE,get EARTH(){return EARTH},campSeat,esTap,esCands,RC,camera,TOWN,carIn,carOut,get VASEG(){return VASEG},SITE,CRANE,GARD,GB,GT,get VASE(){return VASE},gardSave,siteP,siteY,SITEH,addCoins,setPlants,ES,esSay,SY,syncMerge,syncPush,syncPull,get ESPL(){return ESP.L},XMAS,setXmas,MYSNOW,SPK,get RINK(){return RINK},get XTREE(){return XTREE},homesPads:()=>homes.map(h=>h.pad),CAR,DISP,PLATS,carIn,Sx:S,SEA,get FBOX(){return FBOX},get MARKET(){return MARKET},models,netToggle,ICE,BALST,get MYBAL(){return MYBAL},PG,carModels:dispModels,scr:(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},HOTDOG,PICNIC,picnicSeat,HPT:()=>HPT,INTS,DOORS,get HOMEINT(){return HOMEINT},PATIENTS,enterInside,leaveInside,get HOMEPETS(){return HOMEPETS}});
+buildInteriors();if(window.__dbg)__dbgA({DIAG,SPD,spdRun,DRESSQ,W,LP,ARC,arcOpen,arcClose,get ARCADE(){return ARCADE},rkSetModel,RKMODELS,SPC,STMn:()=>STM.parts.filter(p=>p.age<1).length,SEAS,TOD,setSeason,setTod,todPhase,seasonTick,PATHS,ICE,TOWN,get HOTDOG(){return HOTDOG},get CSTORE(){return CSTORE},rkRecv,rkLaunch,ASK,ROCKET,MOON,MOONW,RKI,rkStart,buildMoon,get MOONI(){return MOONI},carPen,get DTHRU(){return DTHRU},dtServe,RINK:()=>RINK,MIS,NPCS,FIRE,misList,misStart,missionDone,mcRecv,activeMissions,get MS(){return MS},get COINS(){return COINS},get CSTORE(){return CSTORE},get MYCAR(){return MYCAR},CAR,carModels,dispModels,DISP,COZY,CHIMS,LANTM,ACTS,FB,ASK,actStart,actRecv,sayRecv,showSay,BUBS,friendTap,actFree,pigEnd,me,get W(){return W},NET,CHAT,CAMP,CAMO,SPACE,get EARTH(){return EARTH},campSeat,esTap,esCands,RC,camera,TOWN,carIn,carOut,get VASEG(){return VASEG},SITE,CRANE,GARD,GB,GT,get VASE(){return VASE},gardSave,siteP,siteY,SITEH,addCoins,setPlants,ES,esSay,SY,syncMerge,syncPush,syncPull,get ESPL(){return ESP.L},XMAS,setXmas,MYSNOW,SPK,get RINK(){return RINK},get XTREE(){return XTREE},homesPads:()=>homes.map(h=>h.pad),CAR,DISP,PLATS,carIn,Sx:S,SEA,get FBOX(){return FBOX},get MARKET(){return MARKET},models,netToggle,ICE,BALST,get MYBAL(){return MYBAL},PG,carModels:dispModels,scr:(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];},HOTDOG,PICNIC,picnicSeat,HPT:()=>HPT,INTS,DOORS,get HOMEINT(){return HOMEINT},PATIENTS,enterInside,leaveInside,get HOMEPETS(){return HOMEPETS}});
 BOATS.forEach(b=>dressDriver(models[b.id],LOOK,PCOL[NET.color]));CARS.forEach(d=>dressCar(carModels[d.id],LOOK));paintHomes();setNight(false);renderMenu();coinHud();MIS.done=+store.get('misdone')||0;wizShow(1);requestAnimationFrame(loop);BOOT.set(70,'Getting the world ready…');BOOT.hideBig();bootBg();
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{sessionStorage.setItem('lbResume',S.started?'1':'');}catch(x){}const o=document.createElement('div');o.id='fixing';o.textContent='Fixing the picture…';document.body.appendChild(o);setTimeout(()=>location.reload(),1500);},false);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){store.set('hunger',S.hunger.toFixed(0));saveStock();}});
