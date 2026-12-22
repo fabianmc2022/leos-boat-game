@@ -11,6 +11,8 @@ t python3 wiz.py
 t python3 suit_leak.py
 t python3 arc_t.py
 t python3 arc2.py
+t python3 eat_t.py
+t python3 tap_t.py
 if [ "$1" = all ]; then t python3 diag_t.py; for m in modern apollo shuttle; do t python3 rk4.py $m; done; t python3 rk2.py; fi
 [ $bad = 0 ] && echo "ALL GOOD" || echo "SOMETHING NEEDS A LOOK"
 exit $bad
