@@ -10,6 +10,7 @@ First time: `npm install && pip install playwright && playwright install chromiu
 - `arc_t.py`: arcade alone, with tickets and prizes. `arc2.py`: arcade with two and three players.
 - `house.py`: pictures of the house inside and out, plus the TV, sofa, bath, lamps, bed and closet. `eat_t.py`: the house on a phone screen. `tap_t.py`: tapping the TV, lamp and bed.
 - `furn_t.py`: furniture store from buying to decorating, plus the package, taxi and puppy missions (add `'[390,760]'` for a phone). `furn2.py`: decorations with a friend and on linked devices.
+- `fw_t.py`: Christmas tree, fireworks, and the New Year show (uses a pretend clock)
 - `diag_t.py`: the game survives errors, saves problems, and runs the speed check.
 - `rk4.py modern|apollo|shuttle`: full Moon trip. `rk2.py`: two players in one rocket.
 - `draws.py`: how much is drawn in each area. `gv.py '[{"c":[camX,camY,camZ,lookX,lookY,lookZ]}]' name`: pictures from any spot.
