@@ -17,3 +17,4 @@ First time: `npm install && pip install playwright && playwright install chromiu
 - `draws.py`: how much is drawn in each area. `gv.py '[{"c":[camX,camY,camZ,lookX,lookY,lookZ]}]' name`: pictures from any spot.
 - `full.py`, `pet.py`, `mock.js`: shared helpers.
 - `older/`: scripts from earlier versions. They may need updating before they run. Run them from inside that folder.
+- `lx_t.py`: every new lake activity: road ends, parking, traffic, bus, volleyball, farm, campground, tractor and boat race.
