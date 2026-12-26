@@ -6,7 +6,7 @@ async def main():
         b=await p.chromium.launch(args=ns['ARGS']);pg=await (await b.new_context(viewport={'width':390,'height':760},has_touch=True)).new_page();errs=[]
         pg.on('pageerror',lambda x:errs.append(str(x)))
         await ns['prep'](pg);await pg.goto(ns['BASE']+'#debug');await pg.evaluate("localStorage.clear()");await pg.reload();await pg.wait_for_function('BOOT.ready',timeout=180000)
-        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
+        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#mapC .on');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
         J=pg.evaluate;await J("__dbg.setTod('day',true)");E="__dbg.enterInside(__dbg.DOORS.find(d=>d.I.key==='home'&&d.slot===%d))"
         await J(E%1);await pg.wait_for_timeout(2500);x,z=await J("[__dbg.INTS[0].x,__dbg.INTS[0].z]")
         async def go(px,pz): await J(f"(()=>{{const W=__dbg.W;W.x={x}+{px};W.z={z}+{pz};}})()");await pg.wait_for_timeout(900)

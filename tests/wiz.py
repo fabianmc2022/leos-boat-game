@@ -20,7 +20,7 @@ async def main():
             await pg.click('#wBack');await pg.wait_for_timeout(300);print(tag,'back ->',await pg.text_content('#w2Title'))
             await pg.click('#gSeg button[data-g=g]');await pg.wait_for_timeout(300);await pg.click('#w2Next');await pg.wait_for_timeout(300);await pg.click('#w2Next');await pg.wait_for_timeout(500)
             print(tag,'world step',await pg.is_visible('#wSolo'),'look',await J("localStorage.getItem('look')"))
-            await pg.click('#wSolo');await pg.wait_for_timeout(300);await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
+            await pg.click('#mapC .on');await pg.click('#wSolo');await pg.wait_for_timeout(300);await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
             # closet opens clothes page, Done returns
             await J("document.querySelector('#closetBtn').click()");await pg.wait_for_timeout(500);print(tag,'closet',await pg.text_content('#w2Title'),'back hidden',not await pg.is_visible('#wBack'),await pg.text_content('#w2Next'))
             await pg.click('#w2Next');await pg.wait_for_timeout(500);print(tag,'after done in game',await J("__dbg.S.mode"))

@@ -4,7 +4,7 @@ src=open('full.py').read().replace('asyncio.run(main())','');ns={};exec(src,ns)
 async def start(pg,name,col,slot):
     await pg.goto(ns['BASE']+'#debug');await pg.reload();await pg.wait_for_function('window.BOOT&&!BOOT.big',timeout=120000);await pg.wait_for_timeout(300)
     await pg.fill('#pName',name);await pg.click(f'.sw[data-c="{col}"]');await pg.click('#w1Form button[type=submit]');await pg.wait_for_timeout(300);await pg.click('#gSeg button[data-g=b]');await pg.wait_for_timeout(200);await pg.click('#w2Next');await pg.wait_for_timeout(200);await pg.click('#w2Next');await pg.wait_for_timeout(300)
-    await pg.wait_for_function("[...document.querySelectorAll('.wr')].some(b=>b.textContent.includes('Leo Ocean')&&!b.disabled)",timeout=60000);await pg.evaluate("[...document.querySelectorAll('.wr')].find(b=>b.textContent.includes('Leo Ocean')).click()");await pg.wait_for_timeout(900);await pg.click(f'#wzMap .hb[data-s="{slot}"]');await pg.wait_for_timeout(1200)
+    await pg.click('#mapC .on') if await pg.locator('#mapC').is_visible() else None;await pg.locator('.wr',has_text='Leo Ocean').click();await pg.wait_for_timeout(900);await pg.click(f'#wzMap .hb[data-s="{slot}"]');await pg.wait_for_timeout(1200)
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=ns['ARGS']);ctx=await b.new_context(viewport={'width':1024,'height':640})

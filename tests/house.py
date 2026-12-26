@@ -7,7 +7,7 @@ async def main():
         b=await p.chromium.launch(args=ns['ARGS']);pg=await (await b.new_context(viewport={'width':1024,'height':700})).new_page();errs=[]
         pg.on('pageerror',lambda x:errs.append(str(x)));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' and 'net::' not in m.text else None)
         await ns['prep'](pg);await pg.goto(ns['BASE']+'#debug');await pg.evaluate("localStorage.clear();localStorage.setItem('quality','high');localStorage.setItem('toys',JSON.stringify({yoyo:1,ball:1,teddy:1,robot:1,rocket:1,dino:1,crown:1,trophy:1}))");await pg.reload();await pg.wait_for_function('BOOT.ready',timeout=180000)
-        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500);print('ERR',[e[:300] for e in errs[:2]],await pg.evaluate("localStorage.getItem('diaglog')"))
+        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#mapC .on');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500);print('ERR',[e[:300] for e in errs[:2]],await pg.evaluate("localStorage.getItem('diaglog')"))
         J=pg.evaluate;await J("__dbg.setSeason('summer',true);__dbg.setTod('day',true);Object.assign(__dbg.PETS,{hamster:'Bo',fish:'Nemo',cat:'Mia'})")
         shots=[]
         async def shot(n): await pg.screenshot(path=f'H_{n}.png');shots.append(f'H_{n}.png')

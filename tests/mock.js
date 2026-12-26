@@ -5,10 +5,11 @@ window.supabase={createClient(){const bc=new BroadcastChannel('mock');const chan
  bc.onmessage=e=>{for(const c of chans)c._in(e.data);};
  const rd=()=>{const w2=JSON.parse(localStorage.getItem('mockW')||'null');if(w2){W.length=0;W.push(...w2);}const s2=JSON.parse(localStorage.getItem('mockS')||'null');if(s2){for(const k in seats)delete seats[k];Object.assign(seats,s2);}};
  return{rpc:async(fn,a)=>{rd();
-  if(fn==='list_worlds')return{data:W.map(w=>({id:w.id,name:w.name,players:(seats[w.id]||[]).length,colors:(seats[w.id]||[]).map(x=>x[1])})),error:null};
-  if(fn==='create_world'){if(W.some(w=>w.name.toLowerCase()===a.p_name.toLowerCase()))return{data:null,error:{message:'taken'}};const w={id:'w'+Date.now(),name:a.p_name};W.unshift(w);save();return{data:[w],error:null};}
-  if(fn==='join_world'){for(const k in seats)seats[k]=seats[k].filter(x=>x[0]!==a.p_token);const L=seats[a.p_world]=seats[a.p_world]||[];const taken=L.map(x=>x[1]);
-   if(L.length>=4)return{data:[{ok:false,reason:'full',colors:taken}],error:null};if(taken.includes(a.p_color))return{data:[{ok:false,reason:'color',colors:taken}],error:null};const used=L.map(x=>x[2]);let sl=(a.p_slot>=0&&a.p_slot<4&&!used.includes(a.p_slot))?a.p_slot:[0,1,2,3].find(q=>!used.includes(q));L.push([a.p_token,a.p_color,sl]);save();return{data:[{ok:true,reason:'',colors:taken,slot:sl}],error:null};}
+  if(fn==='list_worlds'){fn='list_worlds_map';a={p_map:'islands'};}if(fn==='create_world'){fn='create_world_map';a.p_map='islands';}
+  if(fn==='list_worlds_map')return{data:W.filter(w=>(w.map||'islands')===a.p_map).map(w=>({id:w.id,name:w.name,players:(seats[w.id]||[]).length,colors:(seats[w.id]||[]).map(x=>x[1])})),error:null};
+  if(fn==='create_world_map'){if(W.some(w=>w.name.toLowerCase()===a.p_name.toLowerCase()))return{data:null,error:{message:'taken'}};const w={id:'w'+Date.now(),name:a.p_name,map:a.p_map};W.unshift(w);save();return{data:[w],error:null};}
+  if(fn==='join_world'){for(const k in seats)seats[k]=seats[k].filter(x=>x[0]!==a.p_token);const L=seats[a.p_world]=seats[a.p_world]||[];const taken=L.map(x=>x[1]),lk=(W.find(w=>w.id===a.p_world)||{}).map==='lake',MX=lk?8:4,NS=lk?11:4;
+   if(L.length>=MX)return{data:[{ok:false,reason:'full',colors:taken}],error:null};if(taken.includes(a.p_color))return{data:[{ok:false,reason:'color',colors:taken}],error:null};const used=L.map(x=>x[2]);let sl=(a.p_slot>=0&&a.p_slot<NS&&!used.includes(a.p_slot))?a.p_slot:[...Array(NS).keys()].find(q=>!used.includes(q));L.push([a.p_token,a.p_color,sl]);save();return{data:[{ok:true,reason:'',colors:taken,slot:sl}],error:null};}
   if(fn==='move_home'){for(const k in seats){const L=seats[k],me=L.find(x=>x[0]===a.p_token);if(me){if(L.some(x=>x[0]!==a.p_token&&x[2]===a.p_slot))return{data:false,error:null};me[2]=a.p_slot;save();return{data:true,error:null};}}return{data:false,error:null};}
   if(fn==='new_progress'||fn==='get_progress'||fn==='save_progress'){if(!window.__prog)return{data:null,error:{message:'offline'}};const r=JSON.parse(await window.__prog(fn,JSON.stringify(a||{})));return{data:r,error:null};}
   if(fn==='heartbeat_world')return{data:true,error:null};

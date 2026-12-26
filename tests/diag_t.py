@@ -6,7 +6,7 @@ async def main():
         b=await p.chromium.launch(args=ns['ARGS']);ctx=await b.new_context(viewport={'width':1024,'height':768},has_touch=True);pg=await ctx.new_page();errs=[]
         pg.on('pageerror',lambda x:errs.append(str(x)))
         await ns['prep'](pg);await pg.goto(ns['BASE']+'#debug');await pg.evaluate("localStorage.clear()");await pg.reload();await pg.wait_for_function('BOOT.ready',timeout=180000)
-        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
+        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#mapC .on');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
         J=pg.evaluate
         # an error on every frame for a while: the loop must keep going and Leo must walk afterwards
         await J("(()=>{const f=__dbg.CAR,W=__dbg.W;window.__bang=0;const o=Object.getOwnPropertyDescriptor(W,'spd');let v=W.spd;Object.defineProperty(W,'spd',{configurable:true,get:()=>v,set:x=>{if(window.__bang<30){window.__bang++;throw new Error('test bang');}v=x;}});})()")

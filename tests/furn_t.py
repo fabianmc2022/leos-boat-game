@@ -12,7 +12,7 @@ async def main():
         b=await p.chromium.launch(args=ns['ARGS']);pg=await (await b.new_context(viewport={'width':VW[0],'height':VW[1]},has_touch=True)).new_page();errs=[]
         pg.on('pageerror',lambda x:errs.append(str(x)[:300]));pg.on('console',lambda m:errs.append(m.text[:400]) if (m.type=='error' and 'net::' not in m.text) or 'no room' in m.text else None)
         await ns['prep'](pg);await pg.goto(ns['BASE']+'#debug');await pg.evaluate("localStorage.clear();localStorage.setItem('quality','high');localStorage.setItem('coins','400')");await pg.reload();await pg.wait_for_function('BOOT.ready',timeout=180000)
-        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
+        await pg.fill('#pName','Leo');await pg.click('#w1Form button[type=submit]');await pg.click('#gSeg button[data-g=b]');await pg.click('#w2Next');await pg.click('#w2Next');await pg.click('#mapC .on');await pg.click('#wSolo');await pg.click('#wzMap .hb[data-s="1"]');await pg.wait_for_timeout(2500)
         J=pg.evaluate;await J("__dbg.setSeason('summer',true);__dbg.setTod('day',true)");shots=[]
         async def shot(n): await pg.screenshot(path=f'F_{n}.png');shots.append(n)
         F=await J("(()=>{const F=__dbg.FSTORE;return F&&{x:F.x,y:F.y,z:F.z,a:F.g.rotation.y,sd:F.sd,desk:F.desk,load:F.load}})()");print(F,errs[:3]);assert F

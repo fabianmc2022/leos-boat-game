@@ -8,6 +8,8 @@ ARGS = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blo
 async def prep(pg):
     errs = []
     await pg.add_init_script('try{delete Navigator.prototype.serviceWorker}catch(e){}')
+    import os
+    if os.environ.get('MAP')=='lake': await pg.add_init_script("try{if(!localStorage.getItem('map'))localStorage.setItem('map','lake')}catch(e){}")
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.route('**/three.min.js', lambda r: r.fulfill(body=THREE, content_type='application/javascript'))
     await pg.route('**/supabase.js', lambda r: r.fulfill(body=SB, content_type='application/javascript'))
@@ -52,17 +54,17 @@ async def main():
         await a.fill('#pName', 'Leo'); await a.click('.sw[data-c="4"]')
         await a.locator('.wr', has_text='Full Bay').click(force=True); await a.wait_for_timeout(300)
         print('full msg:', await a.text_content('#mpMsg'))
-        await a.locator('.wr', has_text='Leo Ocean').click(); await a.wait_for_timeout(600)
+        await a.click('#mapC .on') if await a.locator('#mapC').is_visible() else None;await a.locator('.wr', has_text='Leo Ocean').click(); await a.wait_for_timeout(600)
         print('A chip:', await a.text_content('#mpInfo'))
         c = await ctx.new_page(); ec = await prep(c)
         await c.set_viewport_size({'width': 390, 'height': 844})
         await c.goto(BASE); await c.wait_for_timeout(600)
         await c.click('#mpOpen'); await c.wait_for_timeout(400)
         await c.fill('#pName', 'Dad'); await c.click('.sw[data-c="4"]')
-        await c.locator('.wr', has_text='Leo Ocean').click(); await c.wait_for_timeout(400)
+        await c.click('#mapC .on') if await c.locator('#mapC').is_visible() else None;await c.locator('.wr', has_text='Leo Ocean').click(); await c.wait_for_timeout(400)
         print('B same colour msg:', await c.text_content('#mpMsg'), '| greyed:', await c.locator('.sw.taken').count())
         await c.screenshot(path='sheet-port.png')
-        await c.click('.sw[data-c="6"]'); await c.locator('.wr', has_text='Leo Ocean').click(); await c.wait_for_timeout(600)
+        await c.click('.sw[data-c="6"]'); await c.click('#mapC .on') if await c.locator('#mapC').is_visible() else None;await c.locator('.wr', has_text='Leo Ocean').click(); await c.wait_for_timeout(600)
         print('B chip:', await c.text_content('#mpInfo'))
         # 3) fire: put fire boat next to the burning island and spray
         await a.locator('.card').nth(3).click(); await a.wait_for_timeout(300)
