@@ -18,3 +18,5 @@ First time: `npm install && pip install playwright && playwright install chromiu
 - `full.py`, `pet.py`, `mock.js`: shared helpers.
 - `older/`: scripts from earlier versions. They may need updating before they run. Run them from inside that folder.
 - `lx_t.py`: every new lake activity: road ends, parking, traffic, bus, volleyball, farm, campground, tractor and boat race.
+- `gp_t.py`: GPS to every place, bus driver job, farm (`MAP=islands` too).
+- `wd_t.py`: chop, mine, gold, build, climb, take down, friends' buildings (lake map).
