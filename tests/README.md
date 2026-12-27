@@ -20,3 +20,4 @@ First time: `npm install && pip install playwright && playwright install chromiu
 - `lx_t.py`: every new lake activity: road ends, parking, traffic, bus, volleyball, farm, campground, tractor and boat race.
 - `gp_t.py`: GPS to every place, bus driver job, farm (`MAP=islands` too).
 - `wd_t.py`: chop, mine, gold, build, climb, take down, friends' buildings (lake map).
+- `tr_t.py`: train: clear track, platforms, ride, drive, crossings, friends (`MAP=islands` too).
