@@ -348,6 +348,16 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
 @media (orientation:portrait) and (min-width:601px){#stBar{top:calc(200px + var(--st))}body.car #stBar{top:calc(200px + var(--st))}body.steps #tip,body.car.steps #tip{top:calc(292px + var(--st))}#goBtn{left:calc(24px + var(--sl) + clamp(96px,24vmin,170px));top:calc(122px + var(--st))}}
 @media (orientation:landscape) and (max-height:500px){#goBtn{left:calc(108px + var(--sl));top:calc(72px + var(--st))}#stBar{padding:6px 38px 7px 14px;gap:4px;bottom:calc(8px + var(--sb))}#stBar b{font-size:16px}#stBar .ds i{width:24px;height:24px;line-height:24px;font-size:14px}body.steps #esWord{bottom:calc(74px + var(--sb))}#goList{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}#goDlg .sheet{gap:8px}#goHome,#goMis{min-height:42px}#hLook{right:calc(clamp(170px,27vw,235px) + var(--sr));bottom:calc(40% + var(--sb))}.hnd i{font-size:48px}}
 @media (orientation:landscape) and (max-height:350px){#goBtn{left:calc(130px + var(--sl))}}
+/* windows that scroll: a finger may land on a button and still move the list (button{touch-action:none} is for the driving controls); no window is taller than the screen, notch and home bar included */
+.dlg button,.pickD button,#fishBook button,#foodPick button,#homePick button,#petName button,#misPanel button,#chatPanel button{touch-action:pan-y}
+.dlg .sheet{max-height:min(88vh,calc(100dvh - 24px - var(--st) - var(--sb)))}
+#bdDlg .sheet,#furPick .sheet,#dcoDlg .sheet{max-height:calc(100dvh - 24px - var(--st) - var(--sb))}
+.pickD,#fishBook{padding:calc(12px + var(--st)) 12px calc(12px + var(--sb))}
+.pickD .sheet{max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.pickD .sheet,#fishBook .sheet{max-height:min(88vh,calc(100dvh - 24px - var(--st) - var(--sb)))}
+.dlg .sheet,.pickD .sheet,#fishBook .sheet,#goList,#misPanel,#chatPanel{overscroll-behavior:contain}
+/* centred while it fits, from the top when it does not (justify-content:center cut the top of the boat list off) */
+@media (orientation:landscape) and (max-height:500px){#menu,#wiz{justify-content:flex-start}#menu::before,#menu::after,#wiz::before,#wiz::after{content:"";flex:none}#menu::before,#wiz::before{margin:auto 0 -8px}#menu::after,#wiz::after{margin:-8px 0 auto}}
 </style>
 </head>
 <body>
@@ -656,7 +666,7 @@ async function syncPull(){const code=syncCode();if(!code)return;try{const rem=aw
   if(Object.keys(M.changed).length&&!S.started){let rl=0;try{rl=+sessionStorage.getItem('syRl')||0;}catch(e){}if(Date.now()-rl>15000){syncApply(M);try{sessionStorage.setItem('syRl',Date.now());}catch(e){}location.reload();return;}}
   await SY.sb().rpc('save_progress',{p_code:code,p_data:M.data,p_ts:M.ts});}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(SY.t);syncPush();}else if(Date.now()-(SY.last||0)>60000)syncSoon();});
-const BUILD='2026.12.30-4';
+const BUILD='2026.12.30-5';
 async function checkUpdate(){try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD)$('#upd').classList.remove('hide');}catch(e){}}
 const reloadGame=()=>{let done=false;const go=()=>{if(!done){done=true;location.reload();}};setTimeout(go,1500);try{if(window.caches)caches.delete('leo-pages-v1').finally(go);else go();}catch(e){go();}};
 $('#upd').onclick=reloadGame;
@@ -4435,7 +4445,7 @@ function dcRender(){$('#fuCoins').textContent=`🪙 ${COINS}`;$('#fuTabs').inner
  $('#fuList').innerHTML=Object.keys(DK).filter(k=>DK[k].cat===DECO.cat).map(k=>{const D=DK[k],n=k==='fworks'?FW.n:k==='telescope'?+SCOPE.own:DECO.L.filter(q=>q.k===k).length;return`<button type="button" data-k="${k}" class="${DECO.sel===k?'on':''}"><img alt="" src="${decoThumb(k)}"><b>${D.n}</b><small class="${COINS<D.p?'no':''}">${D.p} 🪙</small>${n?`<i>${n}</i>`:''}</button>`;}).join('');
  const D=DK[DECO.sel],b=$('#fuBuy'),own=D.t==='yard'?SCOPE.own:(D.t==='paint'||D.t==='lay'||D.t==='garland')&&DECO.L.some(q=>q.k===DECO.sel);b.disabled=COINS<D.p||own;b.textContent=own?`You already have the ${D.n.toLowerCase()}`:COINS<D.p?`${D.n}: ${D.p-COINS} more coins to go. Do a mission! 📋`:`Buy ${D.n} · ${D.p} 🪙`;}
 $('#fuX').onclick=()=>$('#furPick').classList.add('hide');
-$('#fuTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;DECO.cat=b.dataset.c;DECO.sel=Object.keys(DK).find(k=>DK[k].cat===DECO.cat);dcRender();};
+$('#fuTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;DECO.cat=b.dataset.c;DECO.sel=Object.keys(DK).find(k=>DK[k].cat===DECO.cat);dcRender();$('#furPick .sheet').scrollTop=0;};
 $('#fuList').onclick=e=>{const b=e.target.closest('button');if(!b)return;DECO.sel=b.dataset.k;const D=DK[DECO.sel];dcRender();tone([660],'sine',.07,.03,2200);esSay(D.es,D.n,{cd:0});};
 $('#fuBuy').onclick=()=>{const k=DECO.sel,D=DK[k];if(!D||COINS<D.p||$('#fuBuy').disabled)return;if(D.t==='fw'){if(FW.n>90){tip('You have lots of fireworks already! Launch some first 🎆',2.5);return;}spendCoins(D.p);FW.n+=5;store.set('fworks',String(FW.n));dcRender();$('#furPick').classList.add('hide');tone([784,988,1175,1568],'triangle',.3,.05,3800);showCard('🎆','You bought 5 fireworks!',`${COINS} coins left`);esSay('¡Comprado!','Bought!',{cd:0});setTimeout(()=>tip('Go outside and tap Fireworks to launch one! 🎆',4.5),1500);return;}
  if(D.t==='yard'){if(SCOPE.own)return;spendCoins(D.p);SCOPE.own=true;store.set('scope','1');SCOPE.ct=0;dcRender();$('#furPick').classList.add('hide');tone([784,988,1175,1568],'triangle',.3,.05,3800);showCard('🔭','You bought a telescope!',`${COINS} coins left`);esSay('¡Un telescopio!','A telescope!',{cd:0});setTimeout(()=>tip('It is waiting in your front yard! 🔭🏠',5),1500);return;}
@@ -4870,7 +4880,7 @@ function wdTick(dt,t){if(!LK||!WD.H.length)return;wdSeason();const v=viewPos(),h
 function wdArms(dt){if(!LK)return;if(FARM.milk&&W.on)me.userData.arms.forEach((a,i)=>{a.rotation.x=1.05+Math.sin(FARM.milk.j*6+i*3)*.25;});const A=WD.act;if(!A){if(WD.tool&&(WD.ti=(WD.ti||0)+dt)>1.6)wdToolOff();return;}WD.ti=0;if(!W.on||W.play||W.swim){WD.act=null;wdToolOff();return;}A.t+=dt;const q=A.t/.5,u=me.userData,sw=q<.45?1.2+q/.45*1.5:q<.62?2.7-(q-.45)/.17*2.1:.6+(q-.62)/.38*.6;u.arms[1].rotation.x=sw;u.arms[0].rotation.x=sw*.9;u.arms[0].rotation.z=.25;u.arms[1].rotation.z=-.12;if(u.elbows)u.elbows.forEach(e=>e.rotation.x=.25);me.rotation.y=W.h;
  if(!A.hit&&q>.6){A.hit=true;const{e,D}=A.b,dx=W.x-e.x,dz=W.z-e.z,l=Math.hypot(dx,dz)||1;if(e.g>.9&&!e.f){e.hp--;wdChips(e.x+dx/l*e.r,e.y+.9,e.z+dz/l*e.r,A.tree?0:e.k==='gem'?2:e.k==='gold'?4:1,5);tone(A.tree?[210,150]:[1250,1900],A.tree?'square':'triangle',.16,A.tree?.07:.04,A.tree?800:4200);if(e.hp<=0)wdBreak(A.b);else wdPose(D,e);}}if(q>=1)WD.act=null;}
 $('#wdBtn').onclick=bdOpen;$('#bdClose').onclick=()=>$('#bdDlg').classList.add('hide');$('#bdDlg').onclick=e=>{if(e.target.id==='bdDlg')$('#bdDlg').classList.add('hide');};
-$('#bdTabs').onclick=e=>{const b=e.target.closest('button');if(b){WD.tab=+b.dataset.t;bdMenu();}};
+$('#bdTabs').onclick=e=>{const b=e.target.closest('button');if(b){WD.tab=+b.dataset.t;bdMenu();$('#bdDlg .sheet').scrollTop=0;}};
 $('#bdList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,B=BK[k];if(!bdCan(k)){const n=[WD.res.w<B.w?`${B.w-WD.res.w} more 🪵`:'',WD.res.s<B.s?`${B.s-WD.res.s} more 🪨`:''].filter(Boolean).join(' and ');tip(`You need ${n}. Chop trees and mine rocks!`,3);esSay('Falta madera o piedra','Need more wood or stone',{cd:0});return;}$('#bdDlg').classList.add('hide');esSay(B.es,B.n,{cd:0});bdStart(k);};
 $('#bdEdit').onclick=()=>{$('#bdDlg').classList.add('hide');WD.edit=true;tip('Walk up to something you built',2.5);};
 /* ==== the steam train: round the lake on the beach map, on a bridge over the sea round the main island on the other ==== */
@@ -5400,6 +5410,9 @@ function goTo(p,es,n){if(!p||!goCan())return;$('#goDlg').classList.add('hide');W
   Object.assign(W,{x:p.x,z:p.z,y:p.y+.05,vx:0,vz:0,vy:0,spd:0,h:p.h,camYaw:p.h,doorCD:1});CAMO.yaw=CAMO.pitch=0;camPos.set(W.x+Math.sin(p.h)*6.5,W.y+4,W.z+Math.cos(p.h)*6.5);camLook.init=false;cullT=0;FARV.t=0;TRL.P=null;TRL.cd=0;if(es)esSay(es,n,{cd:0});},260);}
 function goOpen(){if(!goCan())return;initAudio();const V=misVeh(),L=GOP.map((q,i)=>({q,i,s:goSpot(q[0])})).filter(o=>o.s);GO.L=L;GO.V=V&&V.id!=='dock'?V:null;$('#goMis').classList.toggle('hide',!GO.V);if(GO.V)$('#goMis').textContent=`${V.e} My mission: ${V.n}`;
  $('#goList').innerHTML=L.map((o,k)=>`<button type="button" data-k="${k}"><span class="gp" style="background-position:${(o.i%4)*100/3}% ${(o.i>>2)*100/3}%"></span><b>${o.q[1]} ${o.q[2]}</b></button>`).join('');$('#goDlg').classList.remove('hide');}
+/* a window opens at its top, not where it was left the last time */
+{const mo=new MutationObserver(L=>{for(const m of L)if(/\bhide\b/.test(m.oldValue||'')&&!m.target.classList.contains('hide'))for(const e of[m.target,...m.target.querySelectorAll('.sheet,#goList')])if(e.scrollTop)e.scrollTop=0;});
+ document.querySelectorAll('.dlg,.pickD,#fishBook,#foodPick,#homePick,#misPanel,#chatPanel,#menu').forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));}
 const GO={L:[],V:null};$('#goBtn').onclick=goOpen;$('#goX').onclick=()=>$('#goDlg').classList.add('hide');
 $('#goList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=GO.L[+b.dataset.k];if(o)goTo(goFree(o.s),o.q[3],o.q[2]);};
 $('#goHome').onclick=()=>{const p=homeSpot(),g=groundAt(p.x,p.z);goTo({...p,y:g?g.y:1},'mi casa','my home');};
