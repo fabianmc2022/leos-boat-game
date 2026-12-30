@@ -346,7 +346,7 @@ body.nofuel #fuel>svg,body.nofuel #fuelBar{display:none}
 @media (orientation:portrait){#goBtn{left:calc(14px + var(--sl));top:calc(92px + var(--st) + clamp(96px,24vmin,170px))}#stBar{bottom:auto;top:calc(120px + var(--st))}body.steps #tip{top:calc(252px + var(--st))}body.car #stBar{top:calc(184px + var(--st))}body.car.steps #tip{top:calc(270px + var(--st))}#hLook{bottom:calc(42% + var(--sb))}}
 @media (orientation:portrait) and (max-width:600px){#stBar{left:auto;right:calc(10px + var(--sr,0px));transform:none;padding:8px 38px 8px 12px;max-width:calc(100vw - 122px)}#stBar b{font-size:16px}#stBar u{font-size:13px;padding:2px 8px}#stBar .ds{gap:5px}#stBar .ds i{width:26px;height:26px;line-height:26px;font-size:15px}}
 @media (orientation:portrait) and (min-width:601px){#stBar{top:calc(200px + var(--st))}body.car #stBar{top:calc(200px + var(--st))}body.steps #tip,body.car.steps #tip{top:calc(292px + var(--st))}#goBtn{left:calc(24px + var(--sl) + clamp(96px,24vmin,170px));top:calc(122px + var(--st))}}
-@media (orientation:landscape) and (max-height:500px){#goBtn{left:calc(108px + var(--sl));top:calc(72px + var(--st))}#stBar{padding:6px 38px 7px 14px;gap:4px;bottom:calc(8px + var(--sb))}#stBar b{font-size:16px}#stBar .ds i{width:24px;height:24px;line-height:24px;font-size:14px}body.steps #esWord{bottom:calc(74px + var(--sb))}#goList{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}#goDlg .sheet{gap:8px}#goHome,#goMis{min-height:42px}#hLook{bottom:calc(40% + var(--sb))}.hnd i{font-size:48px}}
+@media (orientation:landscape) and (max-height:500px){#goBtn{left:calc(108px + var(--sl));top:calc(72px + var(--st))}#stBar{padding:6px 38px 7px 14px;gap:4px;bottom:calc(8px + var(--sb))}#stBar b{font-size:16px}#stBar .ds i{width:24px;height:24px;line-height:24px;font-size:14px}body.steps #esWord{bottom:calc(74px + var(--sb))}#goList{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}#goDlg .sheet{gap:8px}#goHome,#goMis{min-height:42px}#hLook{right:calc(clamp(170px,27vw,235px) + var(--sr));bottom:calc(40% + var(--sb))}.hnd i{font-size:48px}}
 @media (orientation:landscape) and (max-height:350px){#goBtn{left:calc(130px + var(--sl))}}
 </style>
 </head>
@@ -2883,7 +2883,7 @@ function buildArcade(){const cand=[],Wb=16,Db=12,avoid=[CSTORE,HOTDOG,PG,CAMP,PE
  cabs.forEach((C,i)=>sol(-4.6+i*4.6,-Db/2+1.15,.8,.85));sol(cX,1.2,.6,2.35);sol(Wb/2-.55,1.2,.4,2.7);sol(-4.8,3.6,1.15,.35);
  const pz=W2(cX-1.5,1.2);ARCADE={x:c.x,z:c.z,y,g,rf,inn:false,cabs,prize:{x:pz.x,z:pz.z},bc,bt};g.userData.es=['la sala de juegos','the arcade'];arcBoard();}
 function arcTick(){if(!ARCADE)return;const b=$('#arcBtn'),pb=$('#prizeBtn'),v=viewPos();if(ARC.open||Math.hypot(v[0]-ARCADE.x,v[1]-ARCADE.z)>60){b.classList.add('hide');pb.classList.add('hide');return;}
- const free=W.on&&!W.inside&&!W.carry&&!W.act&&!W.camp&&!CAR.on;let best=null,bd=1.7;if(free)for(const C of ARCADE.cabs){const d=Math.hypot(W.x-C.x,W.z-C.z);if(d<bd){bd=d;best=C;}}
+ const free=W.on&&!W.inside&&!(W.carry&&W.carry.id==='box')&&!W.act&&!W.camp&&!CAR.on;let best=null,bd=1.7;if(free)for(const C of ARCADE.cabs){const d=Math.hypot(W.x-C.x,W.z-C.z);if(d<bd){bd=d;best=C;}}
  ARC.near=best;if(best){const t=`Play ${best.g.n}`,sp=b.querySelector('span:last-child');if(sp.textContent!==t)sp.textContent=t;b.querySelector('.emo').textContent=best.g.e;}
  if(!!best===b.classList.contains('hide'))b.classList.toggle('hide',!best);const okP=free&&Math.hypot(W.x-ARCADE.prize.x,W.z-ARCADE.prize.z)<2.2;if(okP===pb.classList.contains('hide'))pb.classList.toggle('hide',!okP);}
 /* ---- the arcade screen ---- */
@@ -3289,7 +3289,8 @@ function rkSetModel(id){const R=ROCKET;if(!R.models||!R.models[id])id='modern';i
 function renderRkPick(){$('#rkList').innerHTML=Object.keys(RKMODELS).map(k=>{const M=RKMODELS[k];return`<button type="button" data-m="${k}" class="${ROCKET.mid===k?'on':''}"><span class="e">${M.e}</span><b>${M.n}</b><small>${M.d}</small></button>`;}).join('');}
 $('#rkList').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;initAudio();$('#rkPick').classList.add('hide');const m=b.dataset.m;if(m!==ROCKET.mid){fadeDip();rkSetModel(m);tip(`${RKMODELS[m].n} is on the pad! 🚀`,2);}esSay('¡'+RKMODELS[m].es[0][0].toUpperCase()+RKMODELS[m].es[0].slice(1)+'!',RKMODELS[m].es[1],{cd:0});setTimeout(()=>rkLaunch('up'),m!==ROCKET.mid?500:200);};
 $('#rkPickX').onclick=()=>$('#rkPick').classList.add('hide');
-$('#arcBtn').onclick=()=>{if(ARC.near)arcOpen(ARC.near.g);};
+/* with food in hand (the hot dog of the first tasks): eat it up, then play */
+$('#arcBtn').onclick=()=>{if(!ARC.near)return;if(W.carry){const f=FOODS.find(q=>q.id===W.carry.id);S.hunger=Math.min(100,S.hunger+(f?f.fill:15));store.set('hunger',S.hunger.toFixed(0));dropCarry();}arcOpen(ARC.near.g);};
 $('#prizeBtn').onclick=()=>{initAudio();arcPrizes();$('#prizeDlg').classList.remove('hide');};
 $('#przX').onclick=()=>$('#prizeDlg').classList.add('hide');
 $('#przList').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b||b.disabled)return;const P=PRIZES.find(p=>p[0]===b.dataset.id);if(!P||ARC.tk<P[3])return;ARC.tk-=P[3];arcSaveTk();ARC.toys[P[0]]=(ARC.toys[P[0]]|0)+1;store.set('toys',JSON.stringify(ARC.toys));arcPrizes();arcBoard();
