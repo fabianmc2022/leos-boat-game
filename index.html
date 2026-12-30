@@ -3975,14 +3975,15 @@ function washStep(dt,t,d,K,ud){if(!mudCar(d)){if(!WASH.said&&Math.abs(CAR.x-WASH
   if(WASH.st===0)M.P.forEach(q=>{if(q.p.z*cs>WASH.gz-.2)q.f=Math.min(1,q.f+dt*3.5);});else if(WASH.st===1){M.P.forEach(q=>{if(q.p.z*cs<WASH.gz)q.f=Math.max(0,q.f-dt*4);});MUD.v[d.id]=WASH.m0*(1-sm);}
   if((WASH.pop-=dt)<0){WASH.pop=WASH.st===0?.13:.3;if(WASH.st===0)tone([500+Math.random()*700],'sine',.17,.022,4000);}
   if(k>=1){if(WASH.st===1){MUD.v[d.id]=0;M.P.forEach(q=>q.f=0);}WASH.st++;WASH.t=0;if(WASH.st<3){WASH.ph='ask';}else washPaid(d);}}
+ if(WASH.ph==='shine'&&WASH.t>1.7)washEnd();
  if(M.foam){const on=M.P.some(q=>q.f>0);M.foam.visible=on;if(on){M.P.forEach((q,i)=>{const s=Math.max(.0001,q.s*q.f*(1+Math.sin(t*3+i)*.08));WASHM.makeScale(s,s*.85,s);WASHM.setPosition(q.p.x+q.n.x*.05,q.p.y+q.n.y*.05,q.p.z+q.n.z*.05);M.foam.setMatrixAt(i,WASHM);});M.foam.instanceMatrix.needsUpdate=true;}}
  const lit=S.lights&&S.night;vehLights(ud,lit,true);const fl=Math.floor(t*6)%2;ud.flash.forEach(([m,c],i)=>m.material.emissive.setHex(S.siren&&(d.id==='firetruck'?fl===0:fl===i%2)?c:0));HSPOT.intensity=0;
  /* the camera looks from the side in front, so the whole wash can be seen */
- const a=innerWidth/innerHeight,z=Math.max(1,d.len/5.4)*(a<.8?1.55:a<1.2?1.2:1),fz=-Math.cos(WASH.h);tmp.set(WASHP.x+6.9*z,CEN.y+3.1*z,WASHP.z+fz*5.9*z);camPos.lerp(tmp,1-Math.exp(-dt*3));camera.position.copy(camPos);camera.lookAt(WASHP.x,CEN.y+1.7,WASHP.z);
+ const a=innerWidth/innerHeight,z=Math.max(1,d.len/5.4)*(a<.8?1.55:a<1.2?1.2:1),fz=-Math.cos(WASH.h);tmp.set(WASHP.x+6.9*z,CEN.y+3.1*z,WASHP.z+fz*5.9*z);camPos.lerp(tmp,1-Math.exp(-dt*3));camera.position.copy(camPos);{const q=a>1.2?1.2*z:0;camera.lookAt(WASHP.x+fz*.65*q,CEN.y+(a<.8?.1:1.2),WASHP.z-.76*q);}
  if(Math.abs(camera.fov-60)>.1){camera.fov=60;camera.updateProjectionMatrix();}$('#kn').textContent='0';hemi.intensity=S.night?.3:.75;$('#outBtn').classList.toggle('hide',WASH.ph==='run');drawMap();
  if(AC){const n=AC.currentTime,run=WASH.ph==='run';eng.frequency.setTargetAtTime(run&&WASH.st===2?120:40,n,.2);engG.gain.setTargetAtTime(run&&WASH.st===2?.07:.03,n,.2);waterG.gain.setTargetAtTime(run?[.03,.14,.05][WASH.st]:0,n,.1);}
  return true;}
-function washPaid(d){const c=WASH.m0>.6?5:WASH.m0>.12?2:0;MUD.v[d.id]=0;MUD.told=false;if(c){addCoins(c);coinPop(c);}hearts(CAR.x,CAR.y+2.2,CAR.z);hearts(CAR.x,CAR.y+1.6,CAR.z+1);tone([659,784,988,1318],'triangle',.35,.06,3800);tip(c?`Shiny and clean! +${c} coins ✨`:'Shiny! It was clean already, so no coins this time ✨',3);esSay('¡Brillante!','Shiny!',{cd:0});washEnd();}
+function washPaid(d){const c=WASH.m0>.6?5:WASH.m0>.12?2:0;MUD.v[d.id]=0;MUD.told=false;if(c){addCoins(c);coinPop(c);}hearts(CAR.x,CAR.y+2.2,CAR.z);hearts(CAR.x,CAR.y+1.6,CAR.z+1);tone([659,784,988,1318],'triangle',.35,.06,3800);tip(c?`Shiny and clean! +${c} coins ✨`:'Shiny! It was clean already, so no coins this time ✨',3);esSay('¡Brillante!','Shiny!',{cd:0});WASH.ph='shine';}
 /* every frame: the button, the mud that shows on Leo's car, the arch and its brushes */
 function washTick(dt,t){const b=$('#washBtn'),ask=WASH.ph==='ask'&&CAR.on;b.classList.toggle('hide',!ask);if(ask&&b.dataset.k!==''+WASH.st){b.dataset.k=''+WASH.st;b.querySelector('.emo').textContent=WASHB[WASH.st][0];b.querySelector('span:last-child').textContent=WASHB[WASH.st][1];}if(WASH.ph&&!CAR.on)washEnd();
  if(CAR.id&&mudCar(CAR.d)){const m=MUD.v[CAR.id]||0;if(m>.01||MUD.k[CAR.id]&&!MUD.k[CAR.id].mesh)mudBuild(CAR.d,2);mudShow(CAR.id,m);}
