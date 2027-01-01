@@ -1,0 +1,5 @@
+(async()=>{const R=[];if(W.play)endPlay();setSeason('winter',true);SNT.int=null;SNT.intro=1000;const day=tyDay();const T=(u,s)=>({u,k:'xtree',s,x:-1.6,z:-3.9,r:0});const go=async(l,L,pr)=>{DECO.L=L;TY.pr={n:0,last:day-1,at:0,...pr};TY.c=0;await sl(900);R.push(l+': '+TY.pr.n);};
+await go('no tree',[]);await go('stored',[T('a','away')]);await go('in the truck',[T('a','truck')]);await go('one',[T('a','home')]);await go('two trees',[T('a','home'),{...T('b','home'),x:3}]);await go('same day again',[T('a','home')],{last:day});await go('too soon',[T('a','home')],{at:Date.now()/1000-60});await go('3 waiting',[T('a','home')],{n:3});
+setSeason('summer',true);await sl(400);await go('summer',[T('a','home')]);setSeason('winter',true);await sl(300);setTod('day',true);await go('always day',[T('a','home')]);
+const o=TOD.off;TY.pr={n:0,last:tyDay(),at:0};TOD.off+=1200*(1-todPhase())+20;await sl(900);R.push('after a night, phase '+todPhase().toFixed(2)+': '+TY.pr.n);TOD.off=o;
+TY.pr.at=Date.now()/1000;return R.join('\n')})()

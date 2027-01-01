@@ -1,0 +1,5 @@
+(async()=>{const R=[],L=()=>[1,2,3].map(i=>TY.b[i-1]&&TY.b[i-1].t).join('|'),D=()=>[DECO.b1,DECO.b2,DECO.b3].map(b=>b&&b.t).join('|');if(W.play)endPlay();setSeason('winter',true);setTod('day',true);SNT.int=null;SNT.intro=1000;SNT.skip=sntVisit();
+DECO.L=[{u:'t1',k:'xtree',s:'home',x:-1.6,z:-3.9,r:0}];DECO.sig='';TY.own={};TY.pr={n:0,last:-1,at:0};enterInside(DOORS.find(q=>q.I===HOMEI&&q.slot===mySlot()));await sl(3200);R.push('presents '+TY.pr.n+' '+JSON.stringify(TY.sp),'day '+tyDay());
+W.x=HOMEI.x+(TY.sp[0]||[0,0])[0]+.5;W.z=HOMEI.z+(TY.sp[0]||[0,0])[1]+.6;await sl(700);R.push('near '+D()+' # '+L());TY.c=99;
+for(let k=0;k<7;k++){TY.pr.n=1;await sl(300);if(!DECO.b1||DECO.b1.t!=='Open present'){R.push(k+' no open: '+D());}tyOpen();await sl(5200);R.push(k+' '+(TY.o&&TY.o.id)+' own '+Object.keys(TY.own).length+' | '+L()+' coins '+COINS+(TY.op?' OP!':'' ));}
+W.x=HOMEI.x+TYBOX.x+.3;W.z=HOMEI.z+TYBOX.z-1;await sl(500);R.push('box '+L());tyPick();await sl(300);R.push('dlg '+$('#tyList').children.length+' '+!$('#tyDlg').classList.contains('hide'));return R.join('\n')})()
