@@ -3030,7 +3030,7 @@ function tpRun(n,dt,D){const sp=TP.t<.7?.6:TP.t<6?3.6:TP.t<10?2.5:1.2;let ax=TP.
  for(const o of[0,.45,-.45,.9,-.9,1.4,-1.4,2,-2]){const a=a0+o*TP.sd;if(!ok(a))continue;if(o)TP.sd=o*TP.sd>0?1:-1;const h=a+Math.PI;TP.h+=Math.atan2(Math.sin(h-TP.h),Math.cos(h-TP.h))*Math.min(1,dt*9);TP.x+=Math.sin(a)*sp*dt;TP.z+=Math.cos(a)*sp*dt;return;}}
 /* the robber in a mission for two, the same on every screen: n.x and n.z are where he would walk round by himself */
 function tpNpc(n,mm,dt,t){const M={...mm,own:mm.own},H=tpWho(M,2),X=H?null:tpWho(M,1);let x=n.x,z=n.z,v=3,h=null,s='Robber!';const px=n.fr?x:n.px,pz=n.fr?z:n.pz;n.fr=0;
- if(H){const w=H.me?{x:W.x,z:W.z,h:W.h}:{x:H.p.wx,z:H.p.wz,h:H.p.wh};x=w.x+Math.sin(w.h)*.95+Math.cos(w.h)*.35;z=w.z+Math.cos(w.h)*.95-Math.sin(w.h)*.35;v=9;s='Caught!';h=w.h;}
+ if(H){const w=H.me?{x:W.x,z:W.z,h:W.h}:{x:H.p.wx,z:H.p.wz,h:H.p.wh};x=w.x+Math.sin(w.h)*.6+Math.cos(w.h)*.8;z=w.z+Math.cos(w.h)*.6-Math.sin(w.h)*.8;v=9;s='Caught!';h=w.h;}
  else if(X){x=X.me?TP.x:X.p.tp[2];z=X.me?TP.z:X.p.tp[3];h=X.me?TP.h:X.p.tp[4];v=X.me?99:8;}
  const dx=x-px,dz=z-pz,d=Math.hypot(dx,dz),q=d>40||d<.001?1:Math.min(1,v*dt/d);n.x=n.px=px+dx*q;n.z=n.pz=pz+dz*q;const m=n.m,g=groundAt(n.x,n.z),mv=d*q/Math.max(dt,.001);m.position.set(n.x,g?g.y:H&&H.me?W.y:CEN.y,n.z);
  const th=h!==null&&(mv<.3||X)?h:mv>.3?Math.atan2(-dx,-dz):m.rotation.y;m.rotation.y+=Math.atan2(Math.sin(th-m.rotation.y),Math.cos(th-m.rotation.y))*Math.min(1,dt*9);n.ph=(n.ph||0)+dt*Math.min(mv,7)*2.4;animWalker(m,n.ph,Math.min(1,mv/3));const u=m.userData;
